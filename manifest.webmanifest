@@ -1,0 +1,12 @@
+{
+  "name": "كشف الرواتب",
+  "short_name": "الرواتب",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#064e3b",
+  "theme_color": "#0f766e",
+  "description": "تطبيق كشف الرواتب وإدارة بيانات الموظفين"
+}
