@@ -1466,21 +1466,7 @@ apply();renderAll();
 mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","title","aria-label","alt","value"]});
 })();
 </script>
-<!-- القسم 09: اختيار الموظف وشاشة البداية والمشاركة وأيقونات التنقل -->
-<script>
-(function(){
-var inp=document.getElementById("emp"),wrap=document.createElement("div"),sel=document.createElement("select");
-wrap.className="row";wrap.style.alignItems="stretch";sel.id="empPick";sel.style.cssText="width:auto;flex:none;max-width:44%;padding-inline:12px";
-inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(inp);wrap.appendChild(sel);
-function fill(){
-  sel.innerHTML="<option value=''>👥 ▾</option>";
-  S.emps.forEach(function(n){var o=document.createElement("option");o.value=n;o.textContent=n;sel.appendChild(o)});
-}
-sel.onchange=function(){if(sel.value){inp.value=sel.value;inp.dispatchEvent(new Event("input",{bubbles:true}))}sel.value=""};
-var _r=renderAll;renderAll=function(){_r();fill()};
-fill();
-})();
-</script>
+<!-- تم حذف قائمة الموظفين القديمة المنفصلة؛ الاختيار أصبح من المثلث داخل خانة الاسم -->
 <script>
 (function(){
 var d=document.getElementById("splash"),dismissed=false;
