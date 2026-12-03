@@ -5,6 +5,8 @@ on:
   push:
     paths:
       - "index.html"
+      - "sw.js"
+      - "qrcode.min.js"
       - "desktop/**"
       - "package.json"
       - ".github/workflows/build-windows.yml"
