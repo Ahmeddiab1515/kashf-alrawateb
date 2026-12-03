@@ -21,6 +21,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Run desktop end-to-end tests
+        run: npm run test:desktop
       - name: Build Windows installer and portable EXE
         run: npm run dist:win
       - name: Smoke-test packaged Windows app
