@@ -6,6 +6,12 @@ const assert = require("node:assert/strict");
 
 (async () => {
   const root = path.resolve(__dirname, "..");
+  const iconPath = path.join(root, "assets", "harhash.ico");
+  assert.ok(fs.existsSync(iconPath), "HARHASH Windows icon must be bundled");
+  const iconHeader = fs.readFileSync(iconPath);
+  assert.equal(iconHeader.readUInt16LE(0), 0, "Windows icon reserved header");
+  assert.equal(iconHeader.readUInt16LE(2), 1, "Windows icon type");
+  assert.ok(iconHeader.readUInt16LE(4) >= 1, "Windows icon must contain at least one image");
   const app = await electron.launch({
     args: [root],
     headless: true,
