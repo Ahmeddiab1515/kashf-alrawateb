@@ -51,12 +51,24 @@ const assert = require("node:assert/strict");
     assert.match(calculated.replace(/,/g, ""), /1833\.33/);
     await page.locator("#transfer").click();
     assert.match(await page.locator("#msg").innerText(), /تم الحفظ في الأرشيف/);
+    // A second record exercises partial receipt and same-employee accumulation.
+    await page.locator("#emp").fill("موظف اختبار");
+    await page.locator("#dt").fill("2026-12-03");
+    await page.locator("#sal").selectOption("2000");
+    await page.locator("#adv").selectOption("");
+    await page.locator("#abs").selectOption("");
+    await page.locator("#partRecv").click();
+    await page.locator("#recvAmountInput").fill("500");
+    await page.locator("#transfer").click();
+    assert.match(await page.locator("#msg").innerText(), /تمت الإضافة على نفس الاسم/);
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("salary_preview_v1")));
     assert.equal(saved.co, "شركة اختبار Windows");
-    assert.equal(saved.rows.length, 1);
+    assert.equal(saved.rows.length, 2);
     assert.equal(saved.rows[0].name, "موظف اختبار");
     assert.equal(saved.rows[0].advDt, "2026-12-02");
     assert.equal(saved.rows[0].recv, "لا");
+    assert.equal(saved.rows[1].recv, "جزئي");
+    assert.equal(saved.rows[1].receivedAmount, 500);
 
     // Archive rendering, search, and employee list summary.
     await page.locator('nav button[data-t="1"]').click();
@@ -113,8 +125,10 @@ const assert = require("node:assert/strict");
     const currency = page.locator("#currencySelect");
     await currency.selectOption("USD");
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("salary_preview_v1")).cfg.currency), "USD");
+    await page.locator("#langFontToggle").click();
     await page.locator("#lEn").click();
     assert.equal(await page.locator("html").getAttribute("lang"), "en");
+    await page.locator("#langFontToggle").click();
     await page.locator("#lAr").click();
     assert.equal(await page.locator("html").getAttribute("lang"), "ar");
 
