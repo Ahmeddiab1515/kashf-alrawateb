@@ -1,6 +1,6 @@
 /* Minimal same-origin service worker for the payroll app */
 const CACHE = "kashf-alrawateb-shell-v1";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest"];
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./qrcode.min.js"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
