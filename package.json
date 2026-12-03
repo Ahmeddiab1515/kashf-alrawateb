@@ -7,11 +7,13 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --win nsis portable --publish never"
+    "dist:win": "electron-builder --win nsis portable --publish never",
+    "test:desktop": "node tests/desktop-e2e.cjs"
   },
   "devDependencies": {
     "electron": "^39.2.7",
-    "electron-builder": "^26.0.12"
+    "electron-builder": "^26.0.12",
+    "playwright-core": "^1.57.0"
   },
   "build": {
     "appId": "com.ahmeddiab1515.kashfalrawateb",
