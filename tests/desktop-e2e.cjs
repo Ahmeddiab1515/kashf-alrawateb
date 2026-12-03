@@ -86,13 +86,23 @@ const assert = require("node:assert/strict");
     assert.ok((await page.locator("#excelPreviewTable").innerText()).includes("موظف اختبار"));
     await page.locator("#excelSheet1").click();
     assert.ok((await page.locator("#excelPreviewTable").innerText()).includes("2026-12-03"));
-    const excelDownloadPromise = page.waitForEvent("download", { timeout: 20000 });
+    await page.evaluate(() => {
+      window.__outFileCapture = null;
+      window.outFile = (name, data) => {
+        const bytes = data instanceof Blob ? null : (data instanceof ArrayBuffer ? new Uint8Array(data) : ArrayBuffer.isView(data) ? new Uint8Array(data.buffer, data.byteOffset, data.byteLength) : null);
+        window.__outFileCapture = { name, size: data && (data.size || data.byteLength || data.length) || 0, signature: bytes ? Array.from(bytes.slice(0, 4)) : [] };
+      };
+    });
     await page.locator("#excelPreviewSave").click();
-    const excelDownload = await excelDownloadPromise;
-    assert.match(excelDownload.suggestedFilename(), /\.xlsx$/i);
+    await page.waitForFunction(() => window.__outFileCapture && /\\.xlsx$/i.test(window.__outFileCapture.name), null, { timeout: 20000 });
+    const excelExport = await page.evaluate(() => window.__outFileCapture);
+    assert.ok(excelExport.size > 1000, "Excel export should contain a non-empty workbook");
+    assert.deepEqual(excelExport.signature.slice(0, 2), [80, 75], "XLSX should be a ZIP-based workbook");
 
-    // Protected employee QR: password confirmation, encryption, and QR image rendering.
+    // Protected employee QR must work without any external network request.
+    await page.route("https://**/*", route => route.abort());
     await page.locator('nav button[data-t="2"]').click();
+    assert.equal(await page.evaluate(() => typeof window.QRCode), "undefined", "QR library should load on demand");
     const workerQr = page.locator("#elist .emp button").filter({ hasText: "QR العامل" }).first();
     await workerQr.click();
     await page.locator("#qrOverlay").waitFor({ state: "visible", timeout: 10000 });
@@ -115,26 +125,44 @@ const assert = require("node:assert/strict");
     await page.locator("#appHeaderQrClose").click();
 
     // PDF generation and file export.
-    const pdfDownloadPromise = page.waitForEvent("download", { timeout: 30000 });
+    await page.evaluate(() => {
+      window.open = () => null;
+      window.__pdfCapture = null;
+      window.outFile = (name, data) => {
+        window.__pdfCapture = { name, size: data && (data.size || data.byteLength || data.length) || 0 };
+      };
+    });
     await page.locator("#pd").click();
-    const pdfDownload = await pdfDownloadPromise;
-    assert.match(pdfDownload.suggestedFilename(), /\.pdf$/i);
+    await page.waitForFunction(() => window.__pdfCapture && /\\.pdf$/i.test(window.__pdfCapture.name), null, { timeout: 30000 });
+    const pdfExport = await page.evaluate(() => window.__pdfCapture);
+    assert.ok(pdfExport.size > 1000, "PDF export should contain data");
 
     // Manual backup creation and restore confirmation.
     await page.locator('nav button[data-t="3"]').click();
-    const backupDownloadPromise = page.waitForEvent("download", { timeout: 20000 });
+    await page.evaluate(() => {
+      window.__backupCapture = null;
+      const originalClick = HTMLAnchorElement.prototype.click;
+      HTMLAnchorElement.prototype.click = function() {
+        if (this.download && /\\.json$/i.test(this.download)) {
+          const href = this.href, name = this.download;
+          fetch(href).then(response => response.blob()).then(blob => blob.arrayBuffer()).then(buffer => {
+            const bytes = new Uint8Array(buffer);
+            let binary = "";
+            for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+            window.__backupCapture = { name, base64: btoa(binary) };
+          });
+          return;
+        }
+        return originalClick.call(this);
+      };
+    });
     await page.locator("#makeBackup").click();
-    const backupDownload = await backupDownloadPromise;
-    assert.match(backupDownload.suggestedFilename(), /\.json$/i);
+    await page.waitForFunction(() => window.__backupCapture && window.__backupCapture.base64, null, { timeout: 20000 });
+    const backup = await page.evaluate(() => window.__backupCapture);
+    assert.match(backup.name, /\\.json$/i);
     const snapshot = await page.evaluate(() => JSON.parse(localStorage.getItem("salary_preview_v1")));
     const restorePath = path.join(os.tmpdir(), "salary-test-restore.json");
-    fs.writeFileSync(restorePath, JSON.stringify({
-      app: "salary-app",
-      backupVersion: 1,
-      createdAt: new Date().toISOString(),
-      state: snapshot,
-      pdfs: []
-    }));
+    fs.writeFileSync(restorePath, Buffer.from(backup.base64, "base64"));
     await page.locator("#newName").fill("موظف مؤقت");
     await page.locator("#addEmp").click();
     page.once("dialog", dialog => dialog.accept());
