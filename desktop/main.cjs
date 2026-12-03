@@ -17,6 +17,12 @@ function createWindow() {
     }
   });
   win.loadFile(path.join(__dirname, "..", "index.html"));
+  win.webContents.on("did-finish-load", () => {
+    win.webContents.executeJavaScript(
+      'document.documentElement.classList.add("desktop-app")'
+    );
+  });
+  win.maximize();
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith("https://") || url.startsWith("http://")) shell.openExternal(url);
     return { action: "deny" };
