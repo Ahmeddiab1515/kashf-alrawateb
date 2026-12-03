@@ -434,7 +434,33 @@ html[lang="en"] #t0 #emp::placeholder{font-size:12px}
 var KEY="salary_preview_v1",S={emps:[],rows:[],co:"GCC"},recv="لا",recvAmount=0,openG={};
 // [04] أدوات عامة والتخزين المحلي والتهيئة
 function $(i){return document.getElementById(i)}
-function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.rows)S=d}catch(e){}}
+function normalizeState(d){
+  var defaults={emps:[],rows:[],co:"GCC",cfg:{},photos:{},qrPhotos:{},qrIds:{}};
+  S=Object.assign(defaults,d&&typeof d==="object"&&!Array.isArray(d)?d:{});
+  if(!Array.isArray(S.rows))S.rows=[];
+  if(!Array.isArray(S.emps))S.emps=[];
+  if(!S.emps.length&&S.rows.length){
+    var seen={};
+    S.rows.forEach(function(r){
+      if(!r||r.name==null)return;
+      var name=String(r.name).trim(),key=nk(name);
+      if(key&&!seen[key]){seen[key]=1;S.emps.push(name)}
+    });
+  }
+  if(typeof S.co!=="string")S.co=String(S.co||"GCC");
+  if(!S.cfg||typeof S.cfg!=="object"||Array.isArray(S.cfg))S.cfg={};
+  if(!S.photos||typeof S.photos!=="object"||Array.isArray(S.photos))S.photos={};
+  if(!S.qrPhotos||typeof S.qrPhotos!=="object"||Array.isArray(S.qrPhotos))S.qrPhotos={};
+  if(!S.qrIds||typeof S.qrIds!=="object"||Array.isArray(S.qrIds))S.qrIds={};
+}
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY),d=raw?JSON.parse(raw):null;
+    normalizeState(d);
+  }catch(e){
+    normalizeState(null);
+  }
+}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){alert("تعذر حفظ البيانات على هذا الجهاز. تأكد من وجود مساحة تخزين متاحة ثم حاول مرة أخرى.");return false}}
 function r2(n){return Math.round(n*100)/100}
 function dedOf(r){return r.rate>0?r2(r.rate*r.abs):r2(r.sal/30*r.abs)}
