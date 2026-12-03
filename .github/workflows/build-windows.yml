@@ -28,6 +28,28 @@ jobs:
         run: npm run test:desktop
       - name: Build Windows installer and portable EXE
         run: npm run dist:win
+      - name: Verify installer desktop shortcut and HARHASH icon
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "assets/harhash.ico")) { throw "HARHASH icon file is missing." }
+          $installer = Get-ChildItem "dist" -Filter "*Setup*.exe" | Select-Object -First 1
+          if (-not $installer) { throw "NSIS installer was not generated." }
+          $installDir = Join-Path $env:RUNNER_TEMP "kashf-alrawateb-installed"
+          Start-Process -FilePath $installer.FullName -ArgumentList @("/S", "/D=$installDir") -Wait
+          $appExe = Get-ChildItem $installDir -Filter "*.exe" | Where-Object { $_.Name -notmatch "uninstaller|setup" } | Select-Object -First 1
+          if (-not $appExe) { throw "Installed application executable was not found." }
+          $desktop = [Environment]::GetFolderPath("Desktop")
+          $shell = New-Object -ComObject WScript.Shell
+          $shortcut = $null
+          foreach ($file in (Get-ChildItem $desktop -Filter "*.lnk")) {
+            $candidate = $shell.CreateShortcut($file.FullName)
+            if ($candidate.TargetPath -eq $appExe.FullName) { $shortcut = $candidate; break }
+          }
+          if (-not $shortcut) { throw "Installer did not create a desktop shortcut pointing to the app." }
+          if ($shortcut.IconLocation -and $shortcut.IconLocation -notmatch [regex]::Escape($appExe.FullName)) {
+            throw "Desktop shortcut icon does not point to the HARHASH-branded application executable."
+          }
+
       - name: Smoke-test packaged Windows app
         shell: pwsh
         run: |
