@@ -91,6 +91,29 @@ const assert = require("node:assert/strict");
     const excelDownload = await excelDownloadPromise;
     assert.match(excelDownload.suggestedFilename(), /\.xlsx$/i);
 
+    // Protected employee QR: password confirmation, encryption, and QR image rendering.
+    await page.locator('nav button[data-t="2"]').click();
+    const workerQr = page.locator("#elist .emp button").filter({ hasText: "QR العامل" }).first();
+    await workerQr.click();
+    await page.locator("#qrOverlay").waitFor({ state: "visible", timeout: 10000 });
+    await page.locator("#qrNewPass").fill("WorkerQR123");
+    await page.locator("#qrCreate").click();
+    assert.match(await page.locator("#qrPassLabel").innerText(), /تأكيد كلمة المرور/);
+    await page.locator("#qrNewPass").fill("WorkerQR123");
+    await page.locator("#qrCreate").click();
+    await page.locator("#qrProtectedResult").waitFor({ state: "visible", timeout: 30000 });
+    await page.locator("#qrCanvas canvas, #qrCanvas img").first().waitFor({ state: "visible", timeout: 15000 });
+    assert.ok(await page.locator("#qrCanvas canvas, #qrCanvas img").count() > 0);
+    assert.equal(await page.locator("#qrNewPass").isDisabled(), true);
+    await page.locator("#qrOverlay .qr-close").click();
+
+    // Header app QR renders independently.
+    await page.locator("#appHeaderQrButton").click();
+    await page.locator("#appHeaderQrOverlay").waitFor({ state: "visible", timeout: 10000 });
+    await page.locator("#appHeaderQrCode canvas, #appHeaderQrCode img").first().waitFor({ state: "visible", timeout: 30000 });
+    assert.ok(await page.locator("#appHeaderQrCode canvas, #appHeaderQrCode img").count() > 0);
+    await page.locator("#appHeaderQrClose").click();
+
     // PDF generation and file export.
     const pdfDownloadPromise = page.waitForEvent("download", { timeout: 30000 });
     await page.locator("#pd").click();
