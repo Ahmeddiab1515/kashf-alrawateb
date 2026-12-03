@@ -109,6 +109,7 @@ const assert = require("node:assert/strict");
     await page.route("https://**/*", route => route.abort());
     await page.locator('nav button[data-t="2"]').click();
     assert.equal(await page.evaluate(() => typeof window.QRCode), "undefined", "QR library should load on demand");
+    await page.locator("#elist .emp-name").first().click();
     const workerQr = page.locator("#elist .emp button").filter({ hasText: "QR العامل" }).first();
     await workerQr.click();
     await page.locator("#qrOverlay").waitFor({ state: "visible", timeout: 10000 });
