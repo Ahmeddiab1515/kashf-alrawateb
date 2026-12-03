@@ -28,13 +28,15 @@
       "sw.js",
       "package.json",
       "node_modules/**/*",
-      "qrcode.min.js"
+      "qrcode.min.js",
+      "assets/**/*"
     ],
     "win": {
       "target": [
         "nsis",
         "portable"
-      ]
+      ],
+      "icon": "assets/harhash.ico"
     },
     "nsis": {
       "oneClick": false,
