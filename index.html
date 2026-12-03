@@ -561,7 +561,7 @@ function confirmEmployeeClear(name,amount,onYes){
 }
 function matchG(g,q){
   if(!q)return true;
-  var hay=nk([g.name,g.sal,g.adv,g.abs,g.net,g.pend?"لم يستلم المتبقي":"",g.rec?"مستلم تم استلام":"",g.recs.map(function(x){return x.r.date}).join(" ")].join(" "));
+  var hay=nk([g.name,g.sal,g.adv,g.abs,g.net,g.pend?"لم يستلم المتبقي":"",g.rec?"مستلم تم استلام":"",g.recs.map(function(x){return [x.r.date,x.r.advDt||""] .join(" ")}).join(" ")].join(" "));
   return q.split(" ").every(function(t){return !t||hay.indexOf(t)>-1});
 }
 // [05] بناء وعرض الأرشيف
@@ -583,7 +583,8 @@ function renderArch(){
     [g.sal,g.adv,g.abs,g.net].forEach(function(v){td(tr,v)});tb.appendChild(tr);
     if(openG[g.key])g.recs.forEach(function(x){
       var r=x.r,sr=document.createElement("tr");sr.className="sub";
-      var c1=td(sr,r.date),bx=document.createElement("div"),p=document.createElement("button"),d=document.createElement("button");
+      var c1=td(sr,r.date),advDate=document.createElement("small"),bx=document.createElement("div"),p=document.createElement("button"),d=document.createElement("button");
+      advDate.textContent="تاريخ السلفة: "+(r.advDt||"—");advDate.style.cssText="display:block;margin-top:4px;color:var(--mut);font-size:11px";c1.appendChild(advDate);
       bx.style.cssText="display:flex;gap:6px;margin-top:5px;flex-wrap:wrap;justify-content:center";
       p.className="pill"+(r.recv==="نعم"?" y":"");p.textContent=r.recv==="نعم"?"تم التسليم":r.recv==="جزئي"?"تم استلام جزء":"لم يتم التسليم";
       p.onclick=function(){r.recv=r.recv==="نعم"?"لا":"نعم";delete r.receivedAmount;save();renderAll();if(r.recv==="نعم"){var employeeRows=S.rows.filter(function(row){return nk(row.name)===nk(r.name)}),allReceived=employeeRows.length>0&&employeeRows.every(function(row){return row.recv==="نعم"}),totalDue=r2(employeeRows.reduce(function(sum,row){return sum+netForRow(row)},0));if(allReceived&&totalDue>0){confirmEmployeeClear(r.name,totalDue,function(){S.rows=S.rows.filter(function(row){return nk(row.name)!==nk(r.name)});save();renderAll()})}}};
