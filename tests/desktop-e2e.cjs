@@ -19,6 +19,7 @@ const assert = require("node:assert/strict");
   try {
     await page.waitForLoadState("domcontentloaded");
     await page.locator("#splash").waitFor({ state: "hidden", timeout: 20000 }).catch(() => {});
+    await page.waitForTimeout(1000);
     const skip = page.locator("#skipOldBackup");
     if (await skip.isVisible().catch(() => false)) await skip.click();
 
@@ -86,8 +87,8 @@ const assert = require("node:assert/strict");
 
     // Manual backup creation and restore confirmation.
     await page.locator('nav button[data-t="3"]').click();
-    await page.locator("#makeBackup").click();
     const backupDownloadPromise = page.waitForEvent("download", { timeout: 20000 });
+    await page.locator("#makeBackup").click();
     const backupDownload = await backupDownloadPromise;
     assert.match(backupDownload.suggestedFilename(), /\.json$/i);
     const snapshot = await page.evaluate(() => JSON.parse(localStorage.getItem("salary_preview_v1")));
