@@ -10,6 +10,7 @@ function createWindow() {
     autoHideMenuBar: true,
     backgroundColor: "#064e3b",
     title: "كشف الرواتب",
+    icon: path.join(__dirname, "..", "assets", "harhash.ico"),
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
