@@ -8,6 +8,7 @@ on:
       - "desktop/**"
       - "package.json"
       - ".github/workflows/build-windows.yml"
+      - "tests/**"
 
 jobs:
   build:
