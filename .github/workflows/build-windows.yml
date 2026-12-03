@@ -23,6 +23,17 @@ jobs:
         run: npm install
       - name: Build Windows installer and portable EXE
         run: npm run dist:win
+      - name: Smoke-test packaged Windows app
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem "dist/win-unpacked" -Filter "*.exe" | Where-Object { $_.Name -notmatch "uninstaller|setup" } | Select-Object -First 1
+          if (-not $exe) { throw "Packaged application executable was not found." }
+          $process = Start-Process -FilePath $exe.FullName -WorkingDirectory $exe.DirectoryName -PassThru
+          Start-Sleep -Seconds 12
+          $process.Refresh()
+          if ($process.HasExited) { throw "Application exited during startup with code $($process.ExitCode)." }
+          Stop-Process -Id $process.Id -Force
+
       - name: Upload Windows app
         uses: actions/upload-artifact@v4
         with:
