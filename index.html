@@ -812,7 +812,7 @@ function exportPdf(){
   if(!window.html2canvas||!window.jspdf){say("xmsg","مكتبة الـPDF لم تُحمّل","bad");return}
   var preview=window.open("about:blank","_blank");
   say("xmsg","جاري تجهيز معاينة الـPDF…");
-  var gs=fgrp(),per=17,pages=Math.ceil(gs.length/per),t=sums(gs),i=0,host=document.createElement("div");
+  var gs=fgrp(),per=13,pages=Math.ceil(gs.length/per),t=sums(gs),i=0,host=document.createElement("div");
   t.cnt=gs.length;host.style.cssText="position:fixed;left:-10000px;top:0";document.body.appendChild(host);
   var pdf=new window.jspdf.jsPDF({unit:"pt",format:"a4"}),pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();
   function next(){
