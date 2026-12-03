@@ -94,7 +94,7 @@ const assert = require("node:assert/strict");
       };
     });
     await page.locator("#excelPreviewSave").click();
-    await page.waitForFunction(() => window.__outFileCapture && /\\.xlsx$/i.test(window.__outFileCapture.name), null, { timeout: 20000 });
+    await page.waitForFunction(() => window.__outFileCapture && /\.xlsx$/i.test(window.__outFileCapture.name), null, { timeout: 20000 });
     const excelExport = await page.evaluate(() => window.__outFileCapture);
     assert.ok(excelExport.size > 1000, "Excel export should contain a non-empty workbook");
     assert.deepEqual(excelExport.signature.slice(0, 2), [80, 75], "XLSX should be a ZIP-based workbook");
@@ -133,7 +133,7 @@ const assert = require("node:assert/strict");
       };
     });
     await page.locator("#pd").click();
-    await page.waitForFunction(() => window.__pdfCapture && /\\.pdf$/i.test(window.__pdfCapture.name), null, { timeout: 30000 });
+    await page.waitForFunction(() => window.__pdfCapture && /\.pdf$/i.test(window.__pdfCapture.name), null, { timeout: 30000 });
     const pdfExport = await page.evaluate(() => window.__pdfCapture);
     assert.ok(pdfExport.size > 1000, "PDF export should contain data");
 
@@ -143,7 +143,7 @@ const assert = require("node:assert/strict");
       window.__backupCapture = null;
       const originalClick = HTMLAnchorElement.prototype.click;
       HTMLAnchorElement.prototype.click = function() {
-        if (this.download && /\\.json$/i.test(this.download)) {
+        if (this.download && /\.json$/i.test(this.download)) {
           const href = this.href, name = this.download;
           fetch(href).then(response => response.blob()).then(blob => blob.arrayBuffer()).then(buffer => {
             const bytes = new Uint8Array(buffer);
@@ -159,7 +159,7 @@ const assert = require("node:assert/strict");
     await page.locator("#makeBackup").click();
     await page.waitForFunction(() => window.__backupCapture && window.__backupCapture.base64, null, { timeout: 20000 });
     const backup = await page.evaluate(() => window.__backupCapture);
-    assert.match(backup.name, /\\.json$/i);
+    assert.match(backup.name, /\.json$/i);
     const snapshot = await page.evaluate(() => JSON.parse(localStorage.getItem("salary_preview_v1")));
     const restorePath = path.join(os.tmpdir(), "salary-test-restore.json");
     fs.writeFileSync(restorePath, Buffer.from(backup.base64, "base64"));
