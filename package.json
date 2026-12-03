@@ -1,0 +1,29 @@
+{
+  "name": "kashf-alrawateb-desktop",
+  "version": "1.0.0",
+  "description": "نسخة سطح المكتب من تطبيق كشف الرواتب",
+  "main": "desktop/main.cjs",
+  "author": "Ahmeddiab1515",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.ahmeddiab1515.kashfalrawateb",
+    "productName": "كشف الرواتب",
+    "directories": { "output": "dist" },
+    "files": ["desktop/**/*", "index.html", "manifest.webmanifest", "sw.js", "package.json"],
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
