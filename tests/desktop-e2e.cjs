@@ -179,8 +179,14 @@ const assert = require("node:assert/strict");
     const snapshot = await page.evaluate(() => JSON.parse(localStorage.getItem("salary_preview_v1")));
     const restorePath = path.join(os.tmpdir(), "salary-test-restore.json");
     fs.writeFileSync(restorePath, Buffer.from(backup.base64, "base64"));
+    // Add a temporary employee on the employees tab, where the form is visible.
+    await page.locator('nav button[data-t="2"]').click();
+    await page.locator("#newName").waitFor({ state: "visible", timeout: 10000 });
     await page.locator("#newName").fill("موظف مؤقت");
     await page.locator("#addEmp").click();
+    // Restore is handled from the settings tab.
+    await page.locator('nav button[data-t="3"]').click();
+    await page.locator("#backupFile").waitFor({ state: "visible", timeout: 10000 });
     page.once("dialog", dialog => dialog.accept());
     await page.locator("#backupFile").setInputFiles(restorePath);
     await page.waitForFunction(() => (document.querySelector("#backupMsg")?.textContent || "").includes("تمت استعادة النسخة الاحتياطية بنجاح"), null, { timeout: 20000 });
