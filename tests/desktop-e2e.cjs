@@ -106,10 +106,11 @@ const assert = require("node:assert/strict");
     assert.deepEqual(excelExport.signature.slice(0, 2), [80, 75], "XLSX should be a ZIP-based workbook");
 
     // Protected employee QR must work without any external network request.
-    // Clear the previous no-results search before reopening the employee list.
+    // Open the employee list before clearing its search field (it is hidden on the archive tab).
+    await page.locator('nav button[data-t="2"]').click();
+    await page.locator("#employeesSearch").waitFor({ state: "visible", timeout: 10000 });
     await page.locator("#employeesSearch").fill("");
     await page.route("https://**/*", route => route.abort());
-    await page.locator('nav button[data-t="2"]').click();
     await page.locator("#elist .emp:visible").first().waitFor({ state: "visible", timeout: 10000 });
     assert.equal(await page.evaluate(() => typeof window.QRCode), "undefined", "QR library should load on demand");
     await page.locator("#elist .emp-name:visible").first().click();
