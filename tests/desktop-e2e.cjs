@@ -136,6 +136,10 @@ const assert = require("node:assert/strict");
     assert.ok(await page.locator("#appHeaderQrCode canvas:visible, #appHeaderQrCode img:visible").count() > 0, "Header QR image should be visible");
     await page.locator("#appHeaderQrClose").click();
 
+    // PDF export controls live on the archive tab; return there after QR checks.
+    await page.locator('nav button[data-t="1"]').click();
+    await page.locator("#pd").waitFor({ state: "visible", timeout: 10000 });
+
     // PDF generation and file export.
     await page.evaluate(() => {
       window.open = () => null;
