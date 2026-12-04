@@ -184,9 +184,10 @@ const assert = require("node:assert/strict");
     await page.locator("#newName").waitFor({ state: "visible", timeout: 10000 });
     await page.locator("#newName").fill("موظف مؤقت");
     await page.locator("#addEmp").click();
-    // Restore is handled from the settings tab.
+    // Restore is handled from the settings tab. The file input is intentionally hidden;
+    // Playwright can populate it directly, which dispatches the real change handler.
     await page.locator('nav button[data-t="3"]').click();
-    await page.locator("#backupFile").waitFor({ state: "visible", timeout: 10000 });
+    await page.locator("#restoreBackup").waitFor({ state: "visible", timeout: 10000 });
     page.once("dialog", dialog => dialog.accept());
     await page.locator("#backupFile").setInputFiles(restorePath);
     await page.waitForFunction(() => (document.querySelector("#backupMsg")?.textContent || "").includes("تمت استعادة النسخة الاحتياطية بنجاح"), null, { timeout: 20000 });
