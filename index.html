@@ -1159,8 +1159,22 @@ function showExcelPreview(wb,name){
     var buttons=[$("excelSheet0"),$("excelSheet1")];
     buttons.forEach(function(b,k){b.style.background=k===i?"#dcefe6":"#d1fae5";b.style.color=k===i?"#064e3b":"#14532d"});
     var table=$("excelPreviewTable").querySelector("table");
-    if(table)table.style.cssText="border-collapse:collapse;min-width:100%;font-size:13px;white-space:nowrap";
-    $("excelPreviewTable").querySelectorAll("td,th").forEach(function(c){c.style.cssText="border:1px solid #a7d9c7;padding:7px;text-align:right"});
+    if(table){
+      table.style.cssText="border-collapse:separate;border-spacing:0;min-width:100%;width:max-content;font-size:16px;line-height:1.7;white-space:nowrap;color:#172b25;background:#fff;font-family:Arial,Tahoma,sans-serif";
+      table.querySelectorAll("tr").forEach(function(row,ri){
+        row.style.minHeight=ri===0?"54px":"48px";
+        row.querySelectorAll("td,th").forEach(function(c,ci){
+          c.style.cssText="border:1px solid #b7cfc4;padding:13px 14px;text-align:right;vertical-align:middle;font-size:16px;font-weight:500;color:#172b25;background:"+(ri===0?"#075e49":(ri%2===0?"#f0f7f3":"#ffffff"))+";min-width:90px;white-space:nowrap";
+          if(ri===0){c.style.color="#ffffff";c.style.fontWeight="800";c.style.fontSize="16px";c.style.borderColor="#064e3b"}
+        });
+        var first=row.querySelector("td,th");
+        if(ri>0&&first&&/الإجمالي|مجموع|إجمالي|Total|Sum/i.test(first.textContent||"")){
+          row.querySelectorAll("td,th").forEach(function(c){c.style.background="#d9eee3";c.style.color="#064e3b";c.style.fontWeight="800";c.style.borderTop="2px solid #16834a"});
+        }
+      });
+    }
+    $("excelPreviewTable").style.color="#172b25";
+    $("excelPreviewTable").style.background="#ffffff";
   }
   $("excelSheet0").onclick=function(){showSheet(0)};
   $("excelSheet1").onclick=function(){showSheet(1)};
