@@ -89,3 +89,46 @@ body main #t1 #arch tr.sub td{
 body main #t1 #arch tr.sub td{
   border:1px solid #444444!important;
 }
+
+
+/* الأرشيف: دمج البحث والجدول وتفاصيل القيود مع خلفية الشاشة الرئيسية */
+body main section#t1.tab > div.card{
+  background:transparent!important;
+  background-color:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+body main #t1 .sbox,
+body main #t1 .sbox input#q{
+  background:transparent!important;
+  background-color:transparent!important;
+}
+body main #t1 .wrap,
+body main #t1 .wrap table,
+body main #t1 .wrap thead,
+body main #t1 .wrap tbody,
+body main #t1 .wrap tfoot,
+body main #t1 .wrap th,
+body main #t1 .wrap td,
+body main #t1 #arch tr:not(.sub),
+body main #t1 #arch tr:not(.sub) td,
+body main #t1 #arch tr.sub,
+body main #t1 #arch tr.sub td,
+body main #t1 #tot tr,
+body main #t1 #tot td{
+  background:transparent!important;
+  background-color:transparent!important;
+}
+body main #t1 #arch tr:not(.sub){
+  border:1px solid #444444!important;
+  box-shadow:none!important;
+}
+body main #t1 #arch tr.sub{
+  border:1px solid #666666!important;
+  border-radius:12px!important;
+  box-shadow:none!important;
+}
+body main #t1 #tot tr{
+  border:1px solid #444444!important;
+  box-shadow:none!important;
+}
