@@ -27,14 +27,28 @@ const server = http.createServer((req, res) => {
   const failedLocalResponses = [];
   page.on("pageerror", error => pageErrors.push(error.message));
   page.on("response", response => {
-    if (response.url().startsWith("http://127.0.0.1:4173/") && response.status() >= 400) {
-      failedLocalResponses.push({ status: response.status(), url: response.url() });
+    const url = response.url();
+    // The app intentionally tries optional local copies first, then falls back to CDN sources.
+    // A missing local node_modules copy is expected in this static GitHub Pages project.
+    if (url.startsWith("http://127.0.0.1:4173/") &&
+        response.status() >= 400 &&
+        !new URL(url).pathname.startsWith("/node_modules/")) {
+      failedLocalResponses.push({ status: response.status(), url });
     }
   });
   try {
     const response = await page.goto("http://127.0.0.1:4173/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
     if (!response || !response.ok()) throw new Error("The app's main page did not load successfully.");
-    await page.waitForTimeout(5000);
+    const libraries = await page.evaluate(async () => {
+      try {
+        await window.salaryLibrariesReady;
+        return { loaded: window.salaryLibrariesLoaded === true };
+      } catch (error) {
+        return { loaded: false, error: error.message };
+      }
+    });
+    if (!libraries.loaded) throw new Error("Export libraries did not load: " + JSON.stringify(libraries));
+    await page.waitForTimeout(1000);
     const snapshot = await page.evaluate(() => ({
       title: document.title,
       bodyTextLength: (document.body?.innerText || "").trim().length,
