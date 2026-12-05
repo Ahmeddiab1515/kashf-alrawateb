@@ -2684,6 +2684,14 @@ html.desktop-app input,html.desktop-app select{max-width:100%;min-width:0}
 @media(max-width:1100px){
  html.desktop-app main{padding:14px!important}
 }
+
+/* إزالة الخلفيات الرمادية من صفحات الأرشيف والموظفين والإعدادات فقط */
+<style id="remove-gray-backdrops-other-tabs">
+#t1, #t2, #t3 { background:transparent!important; }
+#t1 .card, #t2 .card, #t3 .card {
+  background:transparent!important;
+}
+</style>
 </style>
 </body>
 </html>
