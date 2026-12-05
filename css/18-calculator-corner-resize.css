@@ -1,5 +1,0 @@
-
-#clsheet .clc{position:relative;overflow:visible;max-height:none;transform:none;transform-origin:top right}
-#clsheet .clh{padding-right:30px}
-#clsheet .cl-resize-handle{position:absolute;top:5px;right:5px;width:26px;height:26px;min-width:26px;padding:3px!important;border:1px solid var(--bd)!important;border-radius:8px!important;background:var(--bg)!important;color:var(--mut)!important;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:nwse-resize;z-index:3}
-#clsheet .cl-resize-handle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
