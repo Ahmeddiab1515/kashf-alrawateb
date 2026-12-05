@@ -1,0 +1,58 @@
+
+:root{
+  --bg:#ecfdf5;
+  --card:#ffffff!important;
+  --tx:#12382f!important;
+  --mut:#285e4e!important;
+  --bd:#a7d9c7!important;
+  --head:#d1fae5!important;
+  --net:#e6f4ef!important;
+}
+:root[data-theme="dark"]{
+  --bg:#071b17;
+  --card:#0d3027!important;
+  --tx:#e6f4ef!important;
+  --mut:#a7d9c7!important;
+  --bd:#24594c!important;
+  --head:#123d35!important;
+  --net:#123d35!important;
+}
+body{
+  background:var(--bg)!important;
+  color:var(--tx)!important;
+}
+main,.tab{color:var(--tx)}
+.card,.entry-card,.entry-section,.employees-list-card{
+  border-color:var(--bd)!important;
+  color:var(--tx);
+}
+label,.entry-field label,.entry-intro p,
+small,.muted,.employees-overview-card span,
+.employee-company,.emp-summary,.emp-stat-label,.emp-record-label{
+  color:var(--mut)!important;
+}
+input,select,textarea{
+  color:var(--tx)!important;
+  background:var(--card)!important;
+  border-color:var(--bd)!important;
+}
+table th{background:var(--head)!important;color:var(--tx)!important}
+table td{color:var(--tx)}
+#t1 #arch td small,#t1 #arch td:not(:first-child)::before,
+#t1 #arch tr.sub td:not(:first-child)::before,#t1 #tot td small{
+  color:var(--mut)!important;
+}
+#t1 #tot tr,#t2 #elist .employee-face-cell.total{
+  background:var(--head)!important;color:var(--tx)!important;
+}
+#t2 .employees-count{background:#dcfce7!important;color:#14532d!important}
+#t2 .employees-overview-card b,#t2 #elist .employee-face-cell b,
+#t2 #elist .emp-stat-value{color:#0f766e!important}
+#t2 .employees-overview-card.dues b,
+#t2 #elist .employee-face-cell.deductions b{color:#92400e!important}
+:root[data-theme="dark"] #t2 .employees-overview-card b,
+:root[data-theme="dark"] #t2 #elist .employee-face-cell b,
+:root[data-theme="dark"] #t2 #elist .emp-stat-value{color:#5eead4!important}
+:root[data-theme="dark"] #t2 .employees-overview-card.dues b,
+:root[data-theme="dark"] #t2 #elist .employee-face-cell.deductions b{color:#fbbf24!important}
+#t0 .entry-card,#t0 .entry-section{background:transparent!important}
