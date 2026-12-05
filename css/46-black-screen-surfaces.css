@@ -6,6 +6,12 @@
 }
 
 /* شاشة الأرشيف: اجعل حاوية البحث والأرشيف سوداء رغم قواعد البطاقات الشفافة. */
+body main section#t1.tab,
+body main #t1{
+  background:#000000!important;
+  background-color:#000000!important;
+}
+
 body main #t1 > div.card{
   background:#000000!important;
   background-color:#000000!important;
