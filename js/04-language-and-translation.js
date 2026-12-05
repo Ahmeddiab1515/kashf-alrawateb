@@ -571,7 +571,7 @@ function apply(){
     var a=hx(c.color).join(",");r.style.setProperty("--head","rgba("+a+",.14)");r.style.setProperty("--net","rgba("+a+",.12)");
   }
   if(c.whiteBgApplied===true){delete c.whiteBgApplied;save()}
-  var pageBg=(c.bg||"#111111").toLowerCase();r.style.setProperty("--tx",pageBg==="#111111"?"#ffffff":"#000000");if(pageBg!=="#111111"&&pageBg!=="#064e3b"){pageBg="#111111";c.bg=pageBg;save()}if(Object.prototype.hasOwnProperty.call(c,"darkMode")){delete c.darkMode;save()}r.setAttribute("data-theme",pageBg==="#111111"?"dark":"light");r.style.setProperty("--bg",pageBg);r.style.backgroundColor=pageBg;document.body.style.backgroundColor=pageBg;
+  var pageBg=(c.bg||"#111111").toLowerCase();if(pageBg!=="#111111"&&pageBg!=="#064e3b"){pageBg="#111111";c.bg=pageBg;save()}r.style.setProperty("--tx",pageBg==="#111111"?"#ffffff":"#000000");if(Object.prototype.hasOwnProperty.call(c,"darkMode")){delete c.darkMode;save()}r.setAttribute("data-theme",pageBg==="#111111"?"dark":"light");r.style.setProperty("--bg",pageBg);r.style.backgroundColor=pageBg;document.body.style.backgroundColor=pageBg;
   var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content=pageBg;
   var f=c.font||"Tahoma";
   if(f!=="Tahoma"&&!document.getElementById("gf"+f)){var l=document.createElement("link");l.id="gf"+f;l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+f+"&display=swap";document.head.appendChild(l)}
