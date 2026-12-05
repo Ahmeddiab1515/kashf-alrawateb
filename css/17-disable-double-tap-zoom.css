@@ -1,0 +1,3 @@
+
+/* Disable double/triple-tap zoom while preserving pinch-to-zoom. */
+html,body{touch-action:manipulation}
