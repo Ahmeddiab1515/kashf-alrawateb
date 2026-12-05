@@ -2912,26 +2912,50 @@ body .go,body .clk button.eq{color:#fff!important}
 
 <!-- ألوان حالات استلام الراتب في شاشة الموظفين فقط -->
 <style id="employee-payment-status-colors">
+/* الاستلام الكامل يطابق لون خانة المجموع ويتبع ألوان الثيم */
 #t2 #elist .employee-face-cell.payment-status.received{
-  background:#e5f5e9!important;
-  border-color:#b7dfc2!important;
+  background:var(--head)!important;
+  border-color:var(--bd)!important;
 }
 #t2 #elist .employee-face-cell.payment-status.received b{
   color:#2563eb!important;
 }
-#t2 #elist .employee-face-cell.payment-status.partial{
-  background:#fff0f0!important;
-  border-color:#f3c1c1!important;
-}
-#t2 #elist .employee-face-cell.payment-status.partial b{
-  color:#c62828!important;
-}
+/* الجزئي وغير المستلم باللون الأحمر مع تباين مناسب */
+#t2 #elist .employee-face-cell.payment-status.partial,
 #t2 #elist .employee-face-cell.payment-status.unreceived{
   background:#fff0f0!important;
   border-color:#f3c1c1!important;
 }
+#t2 #elist .employee-face-cell.payment-status.partial b,
 #t2 #elist .employee-face-cell.payment-status.unreceived b{
   color:#c62828!important;
+}
+/* ألوان الحالات في الوضع الداكن */
+:root[data-theme="dark"] #t2 #elist .employee-face-cell.payment-status.received b{
+  color:#93c5fd!important;
+}
+:root[data-theme="dark"] #t2 #elist .employee-face-cell.payment-status.partial,
+:root[data-theme="dark"] #t2 #elist .employee-face-cell.payment-status.unreceived{
+  background:#4a2424!important;
+  border-color:#7f3b3b!important;
+}
+:root[data-theme="dark"] #t2 #elist .employee-face-cell.payment-status.partial b,
+:root[data-theme="dark"] #t2 #elist .employee-face-cell.payment-status.unreceived b{
+  color:#fca5a5!important;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #t2 #elist .employee-face-cell.payment-status.received b{
+    color:#93c5fd!important;
+  }
+  :root:not([data-theme="light"]) #t2 #elist .employee-face-cell.payment-status.partial,
+  :root:not([data-theme="light"]) #t2 #elist .employee-face-cell.payment-status.unreceived{
+    background:#4a2424!important;
+    border-color:#7f3b3b!important;
+  }
+  :root:not([data-theme="light"]) #t2 #elist .employee-face-cell.payment-status.partial b,
+  :root:not([data-theme="light"]) #t2 #elist .employee-face-cell.payment-status.unreceived b{
+    color:#fca5a5!important;
+  }
 }
 </style>
 </body>
