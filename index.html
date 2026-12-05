@@ -1018,7 +1018,7 @@ function renderEmps(){
     var company=document.createElement("span");company.className="employee-company";var companyLabel=document.createElement("span"),companyValue=document.createElement("span");companyLabel.textContent="الشركة: ";companyValue.setAttribute("data-no-translate","true");companyValue.textContent=S.co||"—";company.appendChild(companyLabel);company.appendChild(companyValue);face.appendChild(company);
     var moneyFace=document.createElement("div");moneyFace.className="employee-face-money";
     function faceCell(label,value,kind){var c=document.createElement("div");c.className="employee-face-cell"+(kind?" "+kind:"");var a=document.createElement("span"),v=document.createElement("b");a.textContent=label;v.textContent=value+" درهم";c.appendChild(a);c.appendChild(v);moneyFace.appendChild(c)}
-    faceCell("الراتب الأساسي",g.sal||0,"base");faceCell("السلف والغياب",(Number(g.adv)||0)+(Number(g.ded)||0),"deductions");faceCell("المجموع",g.net||0,"total");face.appendChild(moneyFace);d.appendChild(face);
+    faceCell("الراتب الأساسي",g.sal||0,"base");faceCell("السلف والغياب",(Number(g.adv)||0)+(Number(g.ded)||0),"deductions");faceCell("المجموع",g.net||0,"total");var paymentLabel=g.allReceived?"استلم الراتب":g.rec>0?"استلم جزءًا من الراتب":"لم يستلم الراتب";var paymentKind=g.allReceived?"received":g.rec>0?"partial":"unreceived";faceCell("حالة الاستلام",paymentLabel,paymentKind);face.appendChild(moneyFace);d.appendChild(face);
     var details=document.createElement("div");details.className="emp-details";details.hidden=!openG["emp:"+nk(n)];
     function section(title){var h=document.createElement("h3");h.className="emp-section-title";h.textContent=title;details.appendChild(h)}
     function stat(label,value,extra){var card=document.createElement("div");card.className="emp-stat"+(extra?" "+extra:"");var k=document.createElement("span"),v=document.createElement("b");k.textContent=label;v.textContent=value;k.className="emp-stat-label";v.className="emp-stat-value";card.appendChild(k);card.appendChild(v);return card}
@@ -1850,7 +1850,7 @@ function photoBtn(n){
   inp.onchange=function(){var f=inp.files[0];if(f)img2url(f,160,"image/jpeg",function(u){if(!u){alert("تعذر قراءة الصورة. جرّب صورة أخرى.");return}img2url(f,160,"image/jpeg",function(q){S.photos=S.photos||{};S.qrPhotos=S.qrPhotos||{};S.photos[nk(n)]=u;if(q)S.qrPhotos[nk(n)]=q;else delete S.qrPhotos[nk(n)];save();renderAll()},0.4)},0.85)};
   l.appendChild(inp);return l;
 }
-function decEmp(){var groups=grp();document.querySelectorAll("#elist .emp").forEach(function(d,i){var n=S.emps[i];if(n===undefined)return;var g=groups.filter(function(x){return x.key===nk(n)})[0];d.insertBefore(av(n),d.firstChild);var actions=document.createElement("div");actions.className="emp-photo-actions";actions.appendChild(photoBtn(n));if(g&&g.n>0){var status=document.createElement("span");status.className="emp-payment-status";status.textContent=g.allReceived?"تم الاستلام":"لم يتم الاستلام";status.style.cssText="display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;border-radius:9px;font-size:12px;font-weight:800;white-space:nowrap;background:"+(status.textContent==="تم الاستلام"?"#e5f5e9":"#fff0e8")+";color:"+(status.textContent==="تم الاستلام"?"#18743a":"#a94720");actions.appendChild(status)}var del=document.createElement("button");del.type="button";del.className="x";del.textContent="حذف";del.setAttribute("aria-label","حذف الموظف "+n);del.onclick=function(e){e.stopPropagation();if(!confirm("هل تريد حذف الموظف من القائمة؟ لن يتم حذف كشوفه المحفوظة."))return;var at=S.emps.findIndex(function(v){return nk(v)===nk(n)});if(at<0)return;S.emps.splice(at,1);save();renderAll()};actions.appendChild(del);d.insertBefore(actions,d.lastChild)})}
+function decEmp(){var groups=grp();document.querySelectorAll("#elist .emp").forEach(function(d,i){var n=S.emps[i];if(n===undefined)return;var g=groups.filter(function(x){return x.key===nk(n)})[0];d.insertBefore(av(n),d.firstChild);var actions=document.createElement("div");actions.className="emp-photo-actions";actions.appendChild(photoBtn(n));var del=document.createElement("button");del.type="button";del.className="x";del.textContent="حذف";del.setAttribute("aria-label","حذف الموظف "+n);del.onclick=function(e){e.stopPropagation();if(!confirm("هل تريد حذف الموظف من القائمة؟ لن يتم حذف كشوفه المحفوظة."))return;var at=S.emps.findIndex(function(v){return nk(v)===nk(n)});if(at<0)return;S.emps.splice(at,1);save();renderAll()};actions.appendChild(del);d.insertBefore(actions,d.lastChild)})}
 function decArch(){document.querySelectorAll("#arch button.nm").forEach(function(b){var n=b.textContent.slice(2);b.parentNode.insertBefore(av(n,1),b)})}
 function decForm(){
   var v=g("emp").value.trim(),w=g("fpw");
@@ -2554,7 +2554,7 @@ applyCurrencyText(document.body);
 #t2 #elist .emp-payment-status{margin-inline-start:auto}
 #t2 #elist .employee-face-summary{grid-column:1/-1;grid-row:3;min-width:0}
 #t2 #elist .employee-company{display:block;color:var(--mut);font-size:12px;margin-bottom:8px}
-#t2 #elist .employee-face-money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--bd);border-radius:13px;overflow:hidden;background:var(--bg)}
+#t2 #elist .employee-face-money{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--bd);border-radius:13px;overflow:hidden;background:var(--bg)}
 #t2 #elist .employee-face-summary .qr-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;width:100%}
 #t2 #elist .employee-face-summary .qr-actions button{flex:1 1 120px;min-height:40px}
 #t2 #elist .employee-face-cell{padding:10px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;text-align:center;border-inline-start:1px solid var(--bd)}
@@ -2564,6 +2564,13 @@ applyCurrencyText(document.body);
 #t2 #elist .employee-face-cell.deductions b{color:#b45309}
 #t2 #elist .employee-face-cell.total{background:var(--net)}
 #t2 #elist .employee-face-cell.total b{color:var(--ok);font-size:17px}
+#t2 #elist .employee-face-cell.payment-status.received{background:#e5f5e9}
+#t2 #elist .employee-face-cell.payment-status.received b{color:#18743a!important;font-size:13px}
+#t2 #elist .employee-face-cell.payment-status.partial{background:#fff7df}
+#t2 #elist .employee-face-cell.payment-status.partial b{color:#946200!important;font-size:12px}
+#t2 #elist .employee-face-cell.payment-status.unreceived{background:#fff0e8}
+#t2 #elist .employee-face-cell.payment-status.unreceived b{color:#a94720!important;font-size:13px}
+@media(max-width:420px){#t2 #elist .employee-face-money{grid-template-columns:repeat(2,minmax(0,1fr))}#t2 #elist .employee-face-cell{min-height:62px}}
 #t2 #elist .emp>.emp-details{grid-column:1/-1;grid-row:4;margin-top:0}
 #t2 #elist .emp-details .qr-actions{display:flex;gap:8px;flex-wrap:wrap}
 #t2 #elist .emp-details .qr-actions button{flex:1;min-width:120px;min-height:42px}
