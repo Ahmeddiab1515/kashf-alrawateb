@@ -13,7 +13,7 @@ body .bar :where(h1,h2,h3,h4,p,small,strong,b,span,a),
 body #splash,
 body #splash :where(h1,h2,h3,h4,p,small,strong,b,span),
 body #appHeaderQrButton{
-  color:#fff!important;
+  color:var(--tx)!important;
 }
 /* الحفاظ على ألوان أزرار الإجراءات المتوافقة مع خلفياتها */
 body button{color:var(--priTx)}
