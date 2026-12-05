@@ -1197,7 +1197,12 @@ function archiveBaseSalary(g){return g.recs&&g.recs.length?salaryForRow(g.recs[g
 // [06] إنشاء ملف Excel
 function exportXlsx(){
   if(noData())return;
-  if(typeof XLSX==="undefined"){say("xmsg","مكتبة الإكسل لم تُحمّل","bad");return}
+  if(window.salaryLibrariesReady&&!window.salaryLibrariesLoaded){
+    say("xmsg","جاري تحميل مكتبات التصدير، انتظر لحظة…");
+    window.salaryLibrariesReady.then(function(){exportXlsx()}).catch(function(){say("xmsg","تعذر تحميل مكتبة Excel. تحقق من اتصال الإنترنت ثم أعد المحاولة.","bad")});
+    return;
+  }
+  if(typeof XLSX==="undefined"){say("xmsg","مكتبة الإكسل لم تُحمّل. تحقق من اتصال الإنترنت ثم أعد المحاولة.","bad");return}
   var tx=window.appTranslate||function(v){return v},en=S.cfg&&S.cfg.lang==="en";
   var gs=fgrp(),t=sums(gs),n=gs.length,L=n+1,baseTotal=gs.reduce(function(a,g){return a+archiveBaseSalary(g)},0);
   var currencyCode=S.cfg&&S.cfg.currency||"AED",currencySymbol=window.salaryCurrencySymbol?window.salaryCurrencySymbol():"د.إ";
@@ -1232,7 +1237,12 @@ function pdfPage(rows,no,pages,t){
 // [06] إنشاء ملفات PDF
 function exportPdf(){
   if(noData())return;
-  if(!window.html2canvas||!window.jspdf){say("xmsg","مكتبة الـPDF لم تُحمّل","bad");return}
+  if(window.salaryLibrariesReady&&!window.salaryLibrariesLoaded){
+    say("xmsg","جاري تحميل مكتبات التصدير، انتظر لحظة…");
+    window.salaryLibrariesReady.then(function(){exportPdf()}).catch(function(){say("xmsg","تعذر تحميل مكتبات PDF. تحقق من اتصال الإنترنت ثم أعد المحاولة.","bad")});
+    return;
+  }
+  if(!window.html2canvas||!window.jspdf){say("xmsg","مكتبات PDF لم تُحمّل. تحقق من اتصال الإنترنت ثم أعد المحاولة.","bad");return}
   var preview=window.open("about:blank","_blank");
   say("xmsg","جاري تجهيز معاينة الـPDF…");
   var gs=fgrp(),per=17,pages=Math.ceil(gs.length/per),t=sums(gs),i=0,host=document.createElement("div");
