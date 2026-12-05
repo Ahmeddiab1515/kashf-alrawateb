@@ -102,3 +102,15 @@ body main #t1 .wrap table{
   border:0!important;
   box-shadow:none!important;
 }
+
+
+/* الإصلاح الفعلي: إزالة بطاقة الحاوية التي كانت ما زالت ترسم صندوقًا حول البحث والأرشيف. */
+body main section#t1 > div.card:not(.sprof){
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:0!important;
+}
