@@ -1182,6 +1182,7 @@ function showExcelPreview(wb,name){
     var head=table&&table.querySelector("tr");
     if(head)head.querySelectorAll("td,th").forEach(function(c){c.style.background="#d1fae5";c.style.color="#064e3b";c.style.fontWeight="700";c.style.fontSize="16px";c.style.position="sticky";c.style.top="0"});
     if(table)table.querySelectorAll("tr").forEach(function(r,i){if(i>0&&i%2===0)r.querySelectorAll("td,th").forEach(function(c){c.style.background="#f3f8f5"})});
+    overlay.querySelectorAll("*").forEach(function(el){el.style.setProperty("color","#000000","important");el.style.setProperty("-webkit-text-fill-color","#000000","important")});
   }
   $("excelSheet0").onclick=function(){showSheet(0)};
   $("excelSheet1").onclick=function(){showSheet(1)};
