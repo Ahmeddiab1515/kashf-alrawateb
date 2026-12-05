@@ -1,21 +1,21 @@
 
 :root{
-  --bg:#ecfdf5;
-  --card:#ffffff!important;
-  --tx:#12382f!important;
-  --mut:#285e4e!important;
-  --bd:#a7d9c7!important;
-  --head:#d1fae5!important;
-  --net:#e6f4ef!important;
-}
-:root[data-theme="dark"]{
-  --bg:#071b17;
+  --bg:#111111;
   --card:#0d3027!important;
   --tx:#e6f4ef!important;
   --mut:#a7d9c7!important;
   --bd:#24594c!important;
   --head:#123d35!important;
   --net:#123d35!important;
+}
+:root[data-theme="light"]{
+  --bg:#064e3b;
+  --card:#ffffff!important;
+  --tx:#12382f!important;
+  --mut:#285e4e!important;
+  --bd:#a7d9c7!important;
+  --head:#d1fae5!important;
+  --net:#e6f4ef!important;
 }
 body{
   background:var(--bg)!important;
