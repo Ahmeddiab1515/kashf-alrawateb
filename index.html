@@ -48,10 +48,10 @@ S وsave وrenderAll وshowTab؛ اختبر التطبيق بعد أي تعدي�
 
 <!-- القسم 02: التنسيقات الأساسية والثيم المتجاوب -->
 <style>
-:root{--bg:#ecfdf5;--card:#fff;--tx:#1b1f24;--mut:#0f766e;--bd:#a7d9c7;--pri:#1f5fa8;--priTx:#fff;--ok:#15803d;--bad:#b91c1c;--head:#d1fae5;--net:#e8f1fb;
+:root{--bg:#ecfdf5;--card:#fff;--tx:#1b1f24;--mut:#0f766e;--bd:#a7d9c7;--pri:#0f766e;--priTx:#fff;--ok:#15803d;--bad:#b91c1c;--head:#d1fae5;--net:#e8f1fb;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--card:#1d2229;--tx:#d1fae5;--mut:#86bca7;--bd:#3a424d;--pri:#5b9bd5;--priTx:#0b1118;--ok:#4ade80;--bad:#f87171;--head:#27303b;--net:#1f2b3a}}
-:root[data-theme="dark"]{--bg:#14171c;--card:#1d2229;--tx:#d1fae5;--mut:#86bca7;--bd:#3a424d;--pri:#5b9bd5;--priTx:#0b1118;--ok:#4ade80;--bad:#f87171;--head:#27303b;--net:#1f2b3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--card:#1d2229;--tx:#d1fae5;--mut:#86bca7;--bd:#24594c;--pri:#2dd4bf;--priTx:#071b17;--ok:#4ade80;--bad:#f87171;--head:#173c34;--net:#123d35}}
+:root[data-theme="dark"]{--bg:#14171c;--card:#1d2229;--tx:#d1fae5;--mut:#86bca7;--bd:#24594c;--pri:#2dd4bf;--priTx:#071b17;--ok:#4ade80;--bad:#f87171;--head:#173c34;--net:#123d35}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,Arial,sans-serif;font-size:16px;max-width:760px;margin-inline:auto;padding-bottom:84px}
@@ -115,7 +115,7 @@ button{border-radius:12px;background:var(--pri);color:var(--priTx)}
 .net b{font-size:36px;color:var(--pri);margin:2px 0}
 .stats{gap:12px}
 .stat{border-radius:16px;box-shadow:var(--sh);border:1px solid var(--bd);border-top:4px solid var(--pri);padding:14px 10px}
-.stat:nth-child(2){border-top-color:#6366f1}
+.stat:nth-child(2){border-top-color:#0d9488}
 .stat:nth-child(3){border-top-color:#f59e0b}
 .stat:nth-child(5){border-top-color:var(--ok)}
 .stat:nth-child(6){border-top-color:var(--bad)}
@@ -217,7 +217,7 @@ th{white-space:normal!important;line-height:1.3}
 #arch .sub td:first-child{text-align:center}
 #xl,#pd,#sh{font-size:13px;padding:11px 4px;white-space:nowrap}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two>div{min-width:0}.two select{padding-inline:8px}
-.fab{position:fixed;bottom:calc(104px + env(safe-area-inset-bottom,0px));inset-inline-end:16px;width:52px;height:52px;border-radius:50%!important;border:0;padding:0!important;display:none;align-items:center;justify-content:center;background:linear-gradient(135deg,#6366f1,#818cf8)!important;color:#fff!important;box-shadow:0 8px 20px rgba(99,102,241,.45);z-index:80}
+.fab{position:fixed;bottom:calc(104px + env(safe-area-inset-bottom,0px));inset-inline-end:16px;width:52px;height:52px;border-radius:50%!important;border:0;padding:0!important;display:none;align-items:center;justify-content:center;background:linear-gradient(135deg,#0d9488,#818cf8)!important;color:#fff!important;box-shadow:0 8px 20px rgba(99,102,241,.45);z-index:80}
 .fab svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fab:active{transform:scale(.93)}
 .cl{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
@@ -270,7 +270,7 @@ th{white-space:normal!important;line-height:1.3}
 .archive-action-label{position:relative;z-index:1;white-space:nowrap}
 .excel-action{--action:#16834a;--action-soft:rgba(22,131,74,.11)}
 .pdf-action{--action:#d64b45;--action-soft:rgba(214,75,69,.10)}
-.share-action{--action:#3974c6;--action-soft:rgba(57,116,198,.11)}
+.share-action{--action:#0d9488;--action-soft:rgba(57,116,198,.11)}
 @media(max-width:360px){.archive-actions{gap:6px}.archive-action{min-height:70px;padding:8px 3px!important}.archive-action-icon{width:32px;height:32px}.archive-action-label{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.archive-action,.archive-action-icon,.archive-action:before{transition:none}}
 
@@ -1842,10 +1842,10 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 .qr-panel{background:#fff;color:#17212b;border-radius:18px;width:min(100%,480px);max-height:88vh;overflow:auto;padding:18px;font-family:Tahoma,Arial,sans-serif}
 .qr-panel h2{margin:0 0 12px;color:#0f766e;font-size:19px}
 .qr-panel label{display:block;margin:10px 0 5px;font-size:13px}
-.qr-panel input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #ccd5d9;border-radius:10px;font-size:16px}
+.qr-panel input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #a7d9c7;border-radius:10px;font-size:16px}
 .qr-panel button{border:0;border-radius:10px;padding:10px 13px;background:#0f766e;color:#fff;font-size:14px;margin:5px 3px;cursor:pointer}
-.qr-panel button.secondary{background:#e7eef0;color:#20323a}
-.qr-panel .qr-close{float:left;background:#edf1f2;color:#20323a}
+.qr-panel button.secondary{background:#e6f4ef;color:#20323a}
+.qr-panel .qr-close{float:left;background:#e6f4ef;color:#20323a}
 .qr-code{display:flex;justify-content:center;padding:14px;background:#fff}
 .qr-note{font-size:12px;color:#0f766e;line-height:1.7}
 .qr-row{border-top:1px solid #d1fae5;padding:10px 0;font-size:13px;line-height:1.8}
@@ -1919,7 +1919,7 @@ function makePdf(name){
  var g=totals(name),rs=records(name),stamp=new Date(),date=today(),host=document.createElement("div");
  host.dir=en?"ltr":"rtl";
  host.style.cssText="position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#111;padding:34px;box-sizing:border-box;font-family:Tahoma,Arial,sans-serif";
- var html='<h2 style="color:#0f766e">'+tx("كشف حساب العامل")+'</h2><h3><span data-no-translate="true">'+escQ(name)+'</span></h3><p>'+tx("الشركة")+': <span data-no-translate="true">'+escQ(S.co||"")+'</span> | '+tx("تاريخ إصدار الكشف")+': '+date+'</p><hr><p>'+tx("عدد القيود")+': '+g.count+' | '+tx("الراتب الأساسي")+': '+g.sal+' '+tx("درهم")+' | '+tx("السلف")+': '+g.adv+' '+tx("درهم")+' | '+tx("الغياب")+': '+g.abs+' '+tx("يوم")+' | '+tx("خصم الغياب")+': '+g.ded+' '+tx("درهم")+'</p><h3>'+tx("المجموع بعد الخصم")+': '+g.net+' '+tx("درهم")+'</h3><p>'+tx("المستلم")+': '+g.rec+' '+tx("درهم")+' | '+tx("المتبقي")+': '+g.pend+' '+tx("درهم")+'</p><table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="background:#e5eeee"><th style="border:1px solid #86bca7;padding:7px">'+tx("التاريخ")+'</th><th style="border:1px solid #86bca7;padding:7px">'+tx("الراتب")+'</th><th style="border:1px solid #86bca7;padding:7px">'+tx("السلفة")+'</th><th style="border:1px solid #86bca7;padding:7px">'+tx("تاريخ السلفة")+'</th><th style="border:1px solid #86bca7;padding:7px">'+tx("الغياب")+'</th><th style="border:1px solid #86bca7;padding:7px">'+tx("خصم الغياب")+'</th><th style="border:1px solid #86bca7;padding:7px">'+tx("الصافي")+'</th><th style="border:1px solid #86bca7;padding:7px">'+tx("الحالة")+'</th></tr>';
+ var html='<h2 style="color:#0f766e">'+tx("كشف حساب العامل")+'</h2><h3><span data-no-translate="true">'+escQ(name)+'</span></h3><p>'+tx("الشركة")+': <span data-no-translate="true">'+escQ(S.co||"")+'</span> | '+tx("تاريخ إصدار الكشف")+': '+date+'</p><hr><p>'+tx("عدد القيود")+': '+g.count+' | '+tx("الراتب الأساسي")+': '+g.sal+' '+tx("درهم")+' | '+tx("السلف")+': '+g.adv+' '+tx("درهم")+' | '+tx("الغياب")+': '+g.abs+' '+tx("يوم")+' | '+tx("خصم الغياب")+': '+g.ded+' '+tx("درهم")+'</p><h3>'+tx("المجموع بعد الخصم")+': '+g.net+' '+tx("درهم")+'</h3><p>'+tx("المستلم")+': '+g.rec+' '+tx("درهم")+' | '+tx("المتبقي")+': '+g.pend+' '+tx("درهم")+'</p><table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="background:#e6f4ef"><th style="border:1px solid #86bca7;padding:7px">'+tx("التاريخ")+'</th><th style="border:1px solid #86bca7;padding:7px">'+tx("الراتب")+'</th><th style="border:1px solid #86bca7;padding:7px">'+tx("السلفة")+'</th><th style="border:1px solid #86bca7;padding:7px">'+tx("تاريخ السلفة")+'</th><th style="border:1px solid #86bca7;padding:7px">'+tx("الغياب")+'</th><th style="border:1px solid #86bca7;padding:7px">'+tx("خصم الغياب")+'</th><th style="border:1px solid #86bca7;padding:7px">'+tx("الصافي")+'</th><th style="border:1px solid #86bca7;padding:7px">'+tx("الحالة")+'</th></tr>';
  rs.forEach(function(r){html+='<tr>'+[r.date,salaryForRow(r),r.adv,r.advDt||"—",r.abs,dedOf(r),netForRow(r),tx(stRec(r))].map(function(v){return '<td style="border:1px solid #86bca7;padding:6px;text-align:center">'+escQ(v)+'</td>'}).join("")+'</tr>'});
  host.innerHTML=html+'</table><p style="margin-top:24px;color:#166534;font-size:11px">'+tx("تم إنشاء هذا الكشف من تطبيق كشف الرواتب.")+'</p>';
  document.body.appendChild(host);
@@ -2009,7 +2009,7 @@ function renderSharedCard(){
  var params=new URLSearchParams(location.search),packed=params.get("card");if(!packed)return;
  document.body.style.overflow="hidden";
  var shareLang=params.get("cl")==="en"?"en":"ar",shareEn=shareLang==="en";var root=document.createElement("div");root.id="sharedSalaryCard";root.setAttribute("data-no-translate","true");root.style.cssText="position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#f1f5f5;color:#17212b;padding:18px;box-sizing:border-box;direction:"+(shareEn?"ltr":"rtl")+";font-family:Tahoma,Arial,sans-serif";
- root.innerHTML='<style>@page{margin:12mm}@media print{html,body{margin:0!important;padding:0!important;background:#fff!important}body>*:not(#sharedSalaryCard){display:none!important}#sharedSalaryCard{position:static!important;inset:auto!important;width:auto!important;height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important;padding:0!important;margin:0!important;box-shadow:none!important}#sharedSalaryCard .no-print,#sharedActions{display:none!important}.share-card{max-width:none!important;width:auto!important;margin:0!important;box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.share-entry{break-inside:avoid;page-break-inside:avoid}}.share-card{max-width:680px;margin:0 auto;background:#fff;border:1px solid #dce6e6;border-radius:18px;padding:20px;box-shadow:0 8px 28px #1231}.share-card h1{font-size:23px;color:#0f766e;margin:0 0 8px}.share-card h2{font-size:16px;color:#0f766e;margin:20px 0 8px}.share-meta{color:#0f766e;font-size:12px;line-height:1.8}.share-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}.share-stat{background:#f0f7f6;border-radius:12px;padding:11px}.share-stat small{display:block;color:#0f766e;font-size:11px}.share-stat b{display:block;font-size:17px;margin-top:4px}.share-entry{border-top:1px solid #e5eeee;padding:10px 0;font-size:13px;line-height:1.9;overflow-wrap:anywhere}.share-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px auto;max-width:680px}.share-actions button{border:0;border-radius:11px;padding:12px 16px;background:#0f766e;color:white;font-size:14px}.share-actions button.secondary{background:#e2eeee;color:#20323a}.share-pass{width:100%;box-sizing:border-box;padding:13px;border:1px solid #cbd5d5;border-radius:10px;font-size:16px;margin:8px 0 12px}.share-unlock{width:100%;padding:13px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:16px;font-weight:bold}.share-error{color:#b42318;font-size:13px;min-height:22px}@media(max-width:380px){.share-card{padding:14px}.share-stats{gap:6px}.share-stat{padding:9px}.share-stat b{font-size:15px}}</style><div class="share-card"><div id="sharedCardContent"><h1>'+(shareEn?"Protected Worker Statement":"كشف حساب العامل محمي")+'</h1><p class="share-meta">'+(shareEn?"Enter the password provided by the employer to view your details.":"أدخل كلمة المرور التي استلمتها من صاحب العمل لعرض بياناتك.")+'</p><form id="sharedUnlockForm"><label for="sharedPass">'+(shareEn?"Password":"كلمة المرور")+'</label><input class="share-pass" id="sharedPass" type="password" autocomplete="current-password" required><button class="share-unlock" id="sharedUnlock" type="submit">'+(shareEn?"Open statement":"فتح كشف الحساب")+'</button><p class="share-error" id="sharedPassError" role="alert"></p></form></div></div><div class="share-actions no-print" id="sharedActions" style="display:none"><button id="sharedPrint">'+(shareEn?"Save / Print PDF":"حفظ / طباعة PDF")+'</button><button class="secondary" id="sharedClose">'+(shareEn?"Close page":"إغلاق الصفحة")+'</button></div>';
+ root.innerHTML='<style>@page{margin:12mm}@media print{html,body{margin:0!important;padding:0!important;background:#fff!important}body>*:not(#sharedSalaryCard){display:none!important}#sharedSalaryCard{position:static!important;inset:auto!important;width:auto!important;height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important;padding:0!important;margin:0!important;box-shadow:none!important}#sharedSalaryCard .no-print,#sharedActions{display:none!important}.share-card{max-width:none!important;width:auto!important;margin:0!important;box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.share-entry{break-inside:avoid;page-break-inside:avoid}}.share-card{max-width:680px;margin:0 auto;background:#fff;border:1px solid #cce9dd;border-radius:18px;padding:20px;box-shadow:0 8px 28px #1231}.share-card h1{font-size:23px;color:#0f766e;margin:0 0 8px}.share-card h2{font-size:16px;color:#0f766e;margin:20px 0 8px}.share-meta{color:#0f766e;font-size:12px;line-height:1.8}.share-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}.share-stat{background:#f0f7f6;border-radius:12px;padding:11px}.share-stat small{display:block;color:#0f766e;font-size:11px}.share-stat b{display:block;font-size:17px;margin-top:4px}.share-entry{border-top:1px solid #e6f4ef;padding:10px 0;font-size:13px;line-height:1.9;overflow-wrap:anywhere}.share-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px auto;max-width:680px}.share-actions button{border:0;border-radius:11px;padding:12px 16px;background:#0f766e;color:white;font-size:14px}.share-actions button.secondary{background:#d8f0e6;color:#20323a}.share-pass{width:100%;box-sizing:border-box;padding:13px;border:1px solid #a7d9c7;border-radius:10px;font-size:16px;margin:8px 0 12px}.share-unlock{width:100%;padding:13px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:16px;font-weight:bold}.share-error{color:#b42318;font-size:13px;min-height:22px}@media(max-width:380px){.share-card{padding:14px}.share-stats{gap:6px}.share-stat{padding:9px}.share-stat b{font-size:15px}}</style><div class="share-card"><div id="sharedCardContent"><h1>'+(shareEn?"Protected Worker Statement":"كشف حساب العامل محمي")+'</h1><p class="share-meta">'+(shareEn?"Enter the password provided by the employer to view your details.":"أدخل كلمة المرور التي استلمتها من صاحب العمل لعرض بياناتك.")+'</p><form id="sharedUnlockForm"><label for="sharedPass">'+(shareEn?"Password":"كلمة المرور")+'</label><input class="share-pass" id="sharedPass" type="password" autocomplete="current-password" required><button class="share-unlock" id="sharedUnlock" type="submit">'+(shareEn?"Open statement":"فتح كشف الحساب")+'</button><p class="share-error" id="sharedPassError" role="alert"></p></form></div></div><div class="share-actions no-print" id="sharedActions" style="display:none"><button id="sharedPrint">'+(shareEn?"Save / Print PDF":"حفظ / طباعة PDF")+'</button><button class="secondary" id="sharedClose">'+(shareEn?"Close page":"إغلاق الصفحة")+'</button></div>';
  document.body.appendChild(root);
  function shareMsg(ar,en){return shareEn?en:ar}
  function fail(msg){var c=root.querySelector("#sharedCardContent");c.innerHTML='<h1>'+shareMsg("تعذر فتح الكشف","Unable to open statement")+'</h1><p class="share-meta"></p>';c.querySelector("p").textContent=msg;root.querySelector("#sharedActions").style.display="none"}
@@ -2025,7 +2025,7 @@ function renderSharedCard(){
  }
  function display(d){
   var en=d.lang==="en",currencyMap={AED:en?"AED":"د.إ",USD:"$",EGP:en?"EGP":"ج.م",CNY:"¥"},L=en?{title:"Worker Statement",company:"Company",issued:"QR issue date",entries:"Entries",salary:"Basic salary",adv:"Total advances",abs:"Absence days",ded:"Absence deduction",net:"Total after deductions",rec:"Received",pend:"Remaining",details:"Entry details",rowSalary:"Salary",rowAdv:"Advance",advDate:"Advance date",rowAbs:"Absence",rowDed:"Absence deduction",rowNet:"Net",status:"Status",currency:currencyMap[d.currency||"AED"]||"AED"}:{title:"كشف حساب العامل",company:"الشركة",issued:"تاريخ إصدار الباركود",entries:"عدد القيود",salary:"الراتب الأساسي",adv:"إجمالي السلف",abs:"أيام الغياب",ded:"خصم الغياب",net:"المجموع بعد الخصم",rec:"المستلم",pend:"المتبقي",details:"تفاصيل القيود",rowSalary:"الراتب",rowAdv:"السلفة",advDate:"تاريخ السلفة",rowAbs:"الغياب",rowDed:"خصم الغياب",rowNet:"الصافي",status:"الحالة",currency:currencyMap[d.currency||"AED"]||"د.إ"};
-  var t=d.t||{},html='<h1>'+L.title+'</h1>'+(d.p?'<div style="text-align:center;margin:10px 0"><img src="'+escQ(d.p)+'" alt="'+(en?'Worker photo':'صورة العامل')+'" style="width:88px;height:88px;object-fit:cover;border-radius:50%;border:2px solid #dce6e6"></div>':'')+'<div style="font-size:18px;font-weight:bold">'+escQ(d.n)+'</div><div class="share-meta">'+L.company+': '+escQ(d.c||"—")+'<br>'+L.issued+': '+escQ(d.d||"—")+'<br>'+L.entries+': '+d.r.length+'</div><div class="share-stats">'+[
+  var t=d.t||{},html='<h1>'+L.title+'</h1>'+(d.p?'<div style="text-align:center;margin:10px 0"><img src="'+escQ(d.p)+'" alt="'+(en?'Worker photo':'صورة العامل')+'" style="width:88px;height:88px;object-fit:cover;border-radius:50%;border:2px solid #cce9dd"></div>':'')+'<div style="font-size:18px;font-weight:bold">'+escQ(d.n)+'</div><div class="share-meta">'+L.company+': '+escQ(d.c||"—")+'<br>'+L.issued+': '+escQ(d.d||"—")+'<br>'+L.entries+': '+d.r.length+'</div><div class="share-stats">'+[
    [L.salary,t.sal],[L.adv,t.adv],[L.abs,t.abs],[L.ded,t.ded],[L.net,t.net],[L.rec,t.rec],[L.pend,t.pend]
   ].map(function(x){return '<div class="share-stat"><small>'+x[0]+'</small><b>'+escQ(x[1]==null?0:x[1])+(x[0]===L.abs?"":" "+L.currency)+'</b></div>'}).join("")+'</div><h2>'+L.details+'</h2>';
   d.r.forEach(function(r){var status=r[7]||"—";if(String(status).indexOf("جزئي:")===0){var paid=String(status).split(":")[1]||"0";status=en?"Partially received: "+paid+" "+L.currency:"تم استلام جزء: "+paid+" "+L.currency}else if(en){if(status==="نعم")status="Yes";else if(status==="لا")status="No"}html+='<div class="share-entry"><b>'+escQ(r[0]||"—")+'</b><br>'+L.rowSalary+': '+escQ(r[1])+' '+L.currency+' · '+L.rowAdv+': '+escQ(r[2])+' '+L.currency+' · '+L.advDate+': '+escQ(r[3]||"—")+'<br>'+L.rowAbs+': '+escQ(r[4])+' · '+L.rowDed+': '+escQ(r[5])+' '+L.currency+' · '+L.rowNet+': '+escQ(r[6])+' '+L.currency+' · '+L.status+': '+escQ(status)+'</div>'});
@@ -2254,8 +2254,8 @@ applyCurrencyText(document.body);
 #t2 .employees-overview{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 #t2 .employees-overview-card{border:1px solid var(--bd);border-radius:15px;padding:12px 10px;background:var(--card);display:flex;flex-direction:column;gap:5px;min-width:0}
 #t2 .employees-overview-card span{font-size:12px;color:var(--mut)}
-#t2 .employees-overview-card b{font-size:20px;color:#1d4ed8;overflow-wrap:anywhere}
-#t2 .employees-overview-card.dues b{color:#ea580c}
+#t2 .employees-overview-card b{font-size:20px;color:#0f766e;overflow-wrap:anywhere}
+#t2 .employees-overview-card.dues b{color:#b45309}
 #t2 #elist{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 #t2 #elist .emp{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:13px;border:1px solid var(--bd);border-radius:19px;background:var(--card);box-shadow:var(--sh);min-width:0}
 #t2 #elist .emp>.av{grid-column:1;grid-row:1;width:64px;height:64px;border-radius:50%;margin:0;align-self:center}
@@ -2271,8 +2271,8 @@ applyCurrencyText(document.body);
 #t2 #elist .employee-face-cell{padding:10px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;text-align:center;border-inline-start:1px solid var(--bd)}
 #t2 #elist .employee-face-cell:first-child{border-inline-start:0}
 #t2 #elist .employee-face-cell span{font-size:11px;color:var(--mut);line-height:1.4}
-#t2 #elist .employee-face-cell b{font-size:15px;color:#1d4ed8;overflow-wrap:anywhere}
-#t2 #elist .employee-face-cell.deductions b{color:#ea580c}
+#t2 #elist .employee-face-cell b{font-size:15px;color:#0f766e;overflow-wrap:anywhere}
+#t2 #elist .employee-face-cell.deductions b{color:#b45309}
 #t2 #elist .employee-face-cell.total{background:var(--net)}
 #t2 #elist .employee-face-cell.total b{color:var(--ok);font-size:17px}
 #t2 #elist .emp>.emp-details{grid-column:1/-1;grid-row:4;margin-top:0}
@@ -2431,7 +2431,7 @@ html,body{touch-action:manipulation}
 #appHeaderQrOverlay h2{font-size:17px;margin:4px 0 12px;color:#17232a}
 #appHeaderQrOverlay .app-header-qr-code{display:flex;justify-content:center;align-items:center;min-height:250px;background:#fff;padding:8px;border-radius:12px}
 #appHeaderQrOverlay .app-header-qr-code canvas,#appHeaderQrOverlay .app-header-qr-code img{width:240px!important;height:240px!important;max-width:100%;object-fit:contain}
-#appHeaderQrOverlay .app-header-qr-close{margin-top:12px;min-width:110px;background:#e8eef0;color:#20323a}
+#appHeaderQrOverlay .app-header-qr-close{margin-top:12px;min-width:110px;background:#e6f4ef;color:#20323a}
 #appHeaderQrOverlay .app-header-qr-error{font-size:13px;color:#b42318;line-height:1.6}
 </style>
 <!-- القسم 20: إنشاء باركود ثابت لفتح رابط التطبيق -->
@@ -2775,4 +2775,20 @@ body{background:linear-gradient(145deg,#064e3b 0%,#0f766e 55%,#042f2e 100%)!impo
 #t2 #elist .emp-stat-total{background:#ecfdf5!important;border-color:#0f766e!important}
 #t2 #elist .emp-record-cell{background:var(--card)!important}
 #t2 #elist .emp-photo-actions .x{color:#fff!important}
+</style>
+
+
+<!-- توحيد لوحة الألوان في كل صفحات التطبيق مع الحفاظ على الأبيض والأسود والتنبيهات -->
+<style id="unified-green-app-palette">
+:root{
+  --mut:#28745f!important;
+  --bd:#a7d9c7!important;
+  --head:#d1fae5!important;
+}
+#t0,#t1,#t2,#t3{--mut:#28745f;--bd:#a7d9c7;--head:#d1fae5}
+#t0 .card,#t1 .card,#t2 .card,#t3 .card{border-color:var(--bd)}
+#t0 .employees-overview-card b,#t1 .employees-overview-card b,
+#t2 .employees-overview-card b,#t3 .employees-overview-card b{color:#0f766e}
+#t0 .employees-heading h2,#t1 .employees-heading h2,
+#t2 .employees-heading h2,#t3 .employees-heading h2{color:#0f766e}
 </style>
