@@ -1231,7 +1231,7 @@ function exportXlsx(){
 }
 function pdfPage(rows,no,pages,t){
   var tx=window.appTranslate||function(v){return v},en=S.cfg&&S.cfg.lang==="en";
-  function pdfTextColor(bg){var c=String(bg).replace("#","");if(c.length===3)c=c.split("").map(function(x){return x+x}).join("");var r=parseInt(c.slice(0,2),16)/255,g=parseInt(c.slice(2,4),16)/255,b=parseInt(c.slice(4,6),16)/255;[r,g,b]=[r,g,b].map(function(x){return x<=0.04045?x/12.92:Math.pow((x+0.055)/1.055,2.4)});return 0.2126*r+0.7152*g+0.0722*b>0.179?"#14231d":"#ffffff"}
+  function pdfTextColor(bg){return "#000000"}
   var pageBg="#ffffff",headBg="#d1fae5",rowBg1="#ffffff",rowBg2="#f3f8f5",summaryBg="#ffffff";
   var pageText=pdfTextColor(pageBg),headText=pdfTextColor(headBg),rowText1=pdfTextColor(rowBg1),rowText2=pdfTextColor(rowBg2),summaryText=pdfTextColor(summaryBg);
   var w=[100,44,76,60,50,100,304],h="<div style='width:794px;height:1123px;box-sizing:border-box;padding:30px;background:#fff;color:"+pageText+";direction:"+(en?"ltr":"rtl")+";font-family:Tahoma,Arial,sans-serif;overflow:hidden'>";
