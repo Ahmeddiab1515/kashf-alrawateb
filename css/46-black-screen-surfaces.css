@@ -1,6 +1,35 @@
-/* الخلفية الرئيسية لشاشتي الأرشيف والموظفين فقط؛ الرأس وشريط الأيقونات خارج النطاق. */
+/* خلفيات شاشة الأرشيف والموظفين فقط؛ الرأس وشريط الأيقونات خارج النطاق. */
 #t1,
 #t2{
   background:#000000!important;
   background-color:#000000!important;
+}
+
+/* شاشة الأرشيف: الإحصائيات، حاوية البحث والأرشيف، والجدول وتفاصيل القيود. */
+#t1 .stat,
+#t1>.card{
+  background:#000000!important;
+  background-color:#000000!important;
+  color:#ffffff!important;
+}
+#t1 .sbox,
+#t1 .wrap,
+#t1 table,
+#t1 thead th,
+#t1 tbody td,
+#t1 tfoot td,
+#t1 .sub td{
+  background:#000000!important;
+  background-color:#000000!important;
+  color:#ffffff!important;
+}
+#t1 #q{
+  background:#000000!important;
+  background-color:#000000!important;
+  color:#ffffff!important;
+  border-color:#555555!important;
+}
+#t1 .stat small,
+#t1 .stat b{
+  color:#ffffff!important;
 }
