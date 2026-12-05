@@ -1914,8 +1914,6 @@ var fab=document.createElement("button");fab.type="button";fab.className="fab";f
 fab.innerHTML='<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg>';
 document.body.appendChild(fab);
 var _st=showTab;showTab=function(n){_st(n);fab.style.display=(String(n)==="1")?"flex":"none"};
-var ex="";
-function num(s){return s}
 function parse(str){
   var t=str.match(/\d*\.?\d+|[+\u2212\u00d7\u00f7%]/g)||[],p=0;
   function peek(){return t[p]}
@@ -2172,7 +2170,6 @@ function loadQrScript(src){return new Promise(function(resolve,reject){var x=doc
 function ensureQr(){if(window.QRCode&&window.QRCode.CorrectLevel)return Promise.resolve();if(qrReady)return qrReady;qrReady=loadQrScript("./qrcode.min.js").catch(function(){return loadQrScript("https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js")}).catch(function(){return loadQrScript("https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js")}).catch(function(){qrReady=null;throw new Error("تعذر تحميل أداة إنشاء الباركود. افتح التطبيق بالإنترنت مرة واحدة لتحديث ملفاته، ثم حاول مرة أخرى.")});return qrReady}
 function overlay(title,body){var old=document.getElementById("qrOverlay");if(old)old.remove();var o=document.createElement("div");o.className="qr-overlay";o.id="qrOverlay";o.innerHTML='<div class="qr-panel"><button class="qr-close" type="button">إغلاق</button><h2>'+escQ(title)+'</h2><div id="qrPanelBody">'+body+'</div></div>';o.querySelector(".qr-close").onclick=function(){o.remove()};o.onclick=function(e){if(e.target===o)o.remove()};document.body.appendChild(o);return o}
 function empKey(name){return nk(name)}
-function getId(name){S.qrIds=S.qrIds||{};var k=empKey(name);if(!S.qrIds[k]){S.qrIds[k]="w"+Array.from(crypto.getRandomValues(new Uint8Array(16))).map(function(x){return x.toString(16).padStart(2,"0")}).join("");save()}return S.qrIds[k]}
 function getWorker(id){var ids=S.qrIds||{},key=Object.keys(ids).filter(function(k){return ids[k]===id})[0];if(!key)return null;return S.emps.filter(function(n){return empKey(n)===key})[0]||null}
 function records(name){return S.rows.filter(function(r){return empKey(r.name)===empKey(name)})}
 function totals(name){var g=grp().filter(function(x){return x.key===empKey(name)})[0];if(!g)return {sal:0,adv:0,abs:0,ded:0,net:0,rec:0,pend:0,count:0};return {sal:g.sal,adv:g.adv,abs:g.abs,ded:g.ded,net:g.net,rec:g.rec,pend:g.pend,count:g.n,allReceived:g.allReceived}}
@@ -2239,7 +2236,6 @@ function history(name,parent){
 }
 function bytesToB64Url(bytes){var bin="";for(var i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function b64UrlToBytes(str){var b=str.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";var bin=atob(b),out=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out}
-function packCard(data){var raw=new TextEncoder().encode(JSON.stringify(data));if(typeof CompressionStream!=="undefined"){return new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer().then(function(buf){return "z"+bytesToB64Url(new Uint8Array(buf))})}return Promise.resolve("j"+bytesToB64Url(raw))}
 function qrKey(password,salt){
  return crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveKey"]).then(function(k){
   return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:250000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
@@ -2260,11 +2256,6 @@ function packEncryptedCard(data,password){
   });
  });
 }
-function qrPhotoThumb(name,size,quality){
-  var src=(S.photos||{})[empKey(name)];if(!src)return Promise.resolve("");
-  size=size||160;quality=typeof quality==="number"?quality:.72;
-  return new Promise(function(resolve){var im=new Image();im.onload=function(){try{var c=document.createElement("canvas");c.width=size;c.height=size;var ctx=c.getContext("2d"),side=Math.min(im.width,im.height),sx=(im.width-side)/2,sy=(im.height-side)/2;ctx.drawImage(im,sx,sy,side,side,0,0,size,size);resolve(c.toDataURL("image/jpeg",quality))}catch(e){resolve("")}};im.onerror=function(){resolve("")};im.src=src});
- }
  function showQr(name){
  var rs=records(name),g=totals(name);
  var data={v:1,lang:S.cfg.lang==="en"?"en":"ar",currency:S.cfg.currency||"AED",n:name,c:S.co||"",d:today(),t:Object.assign({},g,{sal:rs.length?(Number(rs[rs.length-1].sal)||0):0}),r:rs.map(function(r){return [r.date,Number(salaryForRow(r))||0,Number(r.adv)||0,r.advDt||"",Number(r.abs)||0,Number(dedOf(r))||0,Number(netForRow(r))||0,r.recv==="جزئي"?"جزئي:"+String(Number(r.receivedAmount)||0):r.recv==="نعم"?"نعم":"لا"]})};
@@ -2311,7 +2302,6 @@ function renderSharedCard(){
  root.innerHTML='<style>@page{margin:12mm}@media print{html,body{margin:0!important;padding:0!important;background:#fff!important}body>*:not(#sharedSalaryCard){display:none!important}#sharedSalaryCard{position:static!important;inset:auto!important;width:auto!important;height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important;padding:0!important;margin:0!important;box-shadow:none!important}#sharedSalaryCard .no-print,#sharedActions{display:none!important}.share-card{max-width:none!important;width:auto!important;margin:0!important;box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.share-entry{break-inside:avoid;page-break-inside:avoid}}.share-card{max-width:680px;margin:0 auto;background:#fff;border:1px solid #cce9dd;border-radius:18px;padding:20px;box-shadow:0 8px 28px #1231}.share-card h1{font-size:23px;color:#0f766e;margin:0 0 8px}.share-card h2{font-size:16px;color:#0f766e;margin:20px 0 8px}.share-meta{color:#0f766e;font-size:12px;line-height:1.8}.share-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}.share-stat{background:#f0f7f6;border-radius:12px;padding:11px}.share-stat small{display:block;color:#0f766e;font-size:11px}.share-stat b{display:block;font-size:17px;margin-top:4px}.share-entry{border-top:1px solid #e6f4ef;padding:10px 0;font-size:13px;line-height:1.9;overflow-wrap:anywhere}.share-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px auto;max-width:680px}.share-actions button{border:0;border-radius:11px;padding:12px 16px;background:#0f766e;color:white;font-size:14px}.share-actions button.secondary{background:#d8f0e6;color:#20323a}.share-pass{width:100%;box-sizing:border-box;padding:13px;border:1px solid #a7d9c7;border-radius:10px;font-size:16px;margin:8px 0 12px}.share-unlock{width:100%;padding:13px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:16px;font-weight:bold}.share-error{color:#b42318;font-size:13px;min-height:22px}@media(max-width:380px){.share-card{padding:14px}.share-stats{gap:6px}.share-stat{padding:9px}.share-stat b{font-size:15px}}</style><div class="share-card"><div id="sharedCardContent"><h1>'+(shareEn?"Protected Worker Statement":"كشف حساب العامل محمي")+'</h1><p class="share-meta">'+(shareEn?"Enter the password provided by the employer to view your details.":"أدخل كلمة المرور التي استلمتها من صاحب العمل لعرض بياناتك.")+'</p><form id="sharedUnlockForm"><label for="sharedPass">'+(shareEn?"Password":"كلمة المرور")+'</label><input class="share-pass" id="sharedPass" type="password" autocomplete="current-password" required><button class="share-unlock" id="sharedUnlock" type="submit">'+(shareEn?"Open statement":"فتح كشف الحساب")+'</button><p class="share-error" id="sharedPassError" role="alert"></p></form></div></div><div class="share-actions no-print" id="sharedActions" style="display:none"><button id="sharedPrint">'+(shareEn?"Save / Print PDF":"حفظ / طباعة PDF")+'</button><button class="secondary" id="sharedClose">'+(shareEn?"Close page":"إغلاق الصفحة")+'</button></div>';
  document.body.appendChild(root);
  function shareMsg(ar,en){return shareEn?en:ar}
- function fail(msg){var c=root.querySelector("#sharedCardContent");c.innerHTML='<h1>'+shareMsg("تعذر فتح الكشف","Unable to open statement")+'</h1><p class="share-meta"></p>';c.querySelector("p").textContent=msg;root.querySelector("#sharedActions").style.display="none"}
  function decryptCard(password){
   if(packed.slice(0,2)!=="e1")return Promise.reject(new Error(shareMsg("هذا باركود قديم غير محمي. اطلب من صاحب العمل إنشاء باركود محمي جديد.","This is an old, unprotected QR code. Ask the employer to create a new protected QR code.")));
   var all=b64UrlToBytes(packed.slice(2));if(all.length<46)return Promise.reject(new Error(shareMsg("بيانات الباركود غير مكتملة.","The QR code data is incomplete.")));
@@ -2652,54 +2642,6 @@ html,body{touch-action:manipulation}
   text-overflow:ellipsis;
   white-space:nowrap;
 }
-#headerBackupLink{
-  grid-column:2;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  gap:3px;
-  width:84px;
-  min-width:84px;
-  max-width:84px;
-  flex:0 0 84px;
-  box-sizing:border-box;
-  overflow:hidden;
-  min-height:22px;
-  padding:3px 6px!important;
-  margin:0!important;
-  border:1px solid #ef4444!important;
-  border-radius:999px!important;
-  background:#fff1f2!important;
-  color:#b91c1c!important;
-  font-size:8px!important;
-  line-height:1.2;
-  font-weight:700;
-  white-space:nowrap;
-  text-align:center;
-  box-shadow:0 1px 2px rgba(185,28,28,.12);
-}
-#headerBackupLink span:not(.backup-delay-dot){
-  display:inline-block;
-  flex:0 0 auto;
-  width:0;
-  max-width:0;
-  overflow:hidden;
-  opacity:0;
-  font-size:8px!important;
-  line-height:1.2;
-  white-space:nowrap;
-  animation:backupHeaderTextCycle 7s ease-in-out infinite;
-}
-@keyframes backupHeaderTextCycle{
-  0%,14%{width:0;max-width:0;opacity:0}
-  24%,64%{width:61px;max-width:61px;opacity:1}
-  78%,100%{width:0;max-width:0;opacity:0}
-}
-#headerBackupLink.is-visible{display:inline-flex}
-#headerBackupLink .backup-delay-dot{width:6px;height:6px;min-width:6px;flex:0 0 6px}
-@media(prefers-reduced-motion:reduce){
-  #headerBackupLink span:not(.backup-delay-dot){animation:none;width:61px;max-width:61px;opacity:1}
-}
 .bar #coTag{
   grid-column:3;
   position:static!important;
@@ -2737,7 +2679,7 @@ html,body{touch-action:manipulation}
 <script id="header-app-qr-script">
 (function(){
 "use strict";
-var appUrl="https://ahmeddiab1515.github.io/salary-app/1.html",qrLoader=null;
+var appUrl="https://ahmeddiab1515.github.io/kashf-alrawateb/",qrLoader=null;
 function loadQr(){
  if(window.QRCode&&window.QRCode.CorrectLevel)return Promise.resolve();
  if(qrLoader)return qrLoader;
@@ -2901,8 +2843,6 @@ body #appHeaderQrButton{
 /* الحفاظ على ألوان أزرار الإجراءات المتوافقة مع خلفياتها */
 body button{color:var(--priTx)}
 body .go,body .clk button.eq{color:#fff!important}
-body #headerBackupLink,
-body #headerBackupLink span:not(.backup-delay-dot){color:#fff!important}
 </style>
 
 </body>
