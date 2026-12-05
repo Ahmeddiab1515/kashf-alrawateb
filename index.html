@@ -826,6 +826,7 @@ main{
   <button type="button" data-t="0" class="on"><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/></svg></b>إدخال</button>
   <button type="button" data-t="1"><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h18v14H3zM2 3h20v4H2zM9 12h6"/></svg></b>الأرشيف</button>
   <button type="button" data-t="2"><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></b>الموظفين</button>
+  <button type="button" data-t="3"><b>⚙️</b>الإعدادات</button>
 </nav>
 
 <!-- القسم 06: المكتبات الخارجية للتعامل مع Excel وPDF -->
@@ -1829,7 +1830,7 @@ var helpCard=document.createElement("div");helpCard.className="card";helpCard.id
 function applyHelpText(){var visible=S.cfg.helpText!==false;document.documentElement.classList.toggle("hide-help-text",!visible);var control=document.getElementById("helpTextToggle");if(control)control.checked=visible;}
 var helpControl=document.getElementById("helpTextToggle");helpControl.onchange=function(){S.cfg.helpText=helpControl.checked;save();applyHelpText()};
 applyHelpText();
-var nb=document.createElement("button");nb.type="button";nb.dataset.t="3";nb.innerHTML="<b>⚙️</b>الإعدادات";nb.onclick=function(){showTab(3)};document.querySelector("nav").appendChild(nb);
+
 FONTS.forEach(function(f){var o=document.createElement("option");o.value=f[1];o.textContent=f[0];document.getElementById("fSel").appendChild(o)});
 SW.forEach(function(c){var b=document.createElement("button");b.type="button";b.style.background=c;b.onclick=function(){S.cfg.color=c;save();apply()};document.getElementById("sw").appendChild(b)});
 function g(i){return document.getElementById(i)}
