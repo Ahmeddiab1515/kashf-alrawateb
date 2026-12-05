@@ -79,3 +79,26 @@ body main #t1 #arch tr.sub td::before{
 }
 
 /* الموظفون: الخلفية الرئيسية فقط كما تم الاتفاق سابقًا؛ الرأس وشريط الأيقونات مستثنيان. */
+
+
+/* الأرشيف: إلغاء الصناديق المنفصلة وإظهار محتويات البحث والجدول والتفاصيل مباشرة على الخلفية الأساسية. */
+body main #t1 .sbox,
+body main #t1 .wrap{
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+body main #t1 .sbox{
+  padding:0!important;
+}
+body main #t1 .wrap{
+  padding:0!important;
+  outline:0!important;
+}
+body main #t1 .wrap table{
+  border:0!important;
+  box-shadow:none!important;
+}
