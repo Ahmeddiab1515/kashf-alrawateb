@@ -1,8 +1,10 @@
 name: App browser smoke test
 
 on:
+  workflow_dispatch:
   push:
     branches:
+      - main
       - refactor/structure-safe
     paths:
       - "index.html"
