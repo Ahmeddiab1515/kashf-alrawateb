@@ -1,0 +1,46 @@
+
+main{
+  padding:16px 14px 22px!important;
+  box-sizing:border-box!important;
+}
+.tab.on{
+  display:block!important;
+}
+.tab.on>.card{
+  margin:0 0 14px!important;
+}
+.tab.on>p{
+  margin:0!important;
+}
+.tab.on>.card>h2{
+  margin:0 0 12px!important;
+}
+.tab.on .row{
+  gap:10px!important;
+}
+#t0 .entry-card{
+  gap:14px!important;
+}
+#t0 .entry-grid{
+  gap:11px!important;
+}
+#t0 .entry-section{
+  padding:13px!important;
+}
+#t1 #arch{
+  margin-top:0!important;
+}
+#t2 .employees-heading{
+  margin-bottom:12px!important;
+}
+#t2 .employees-overview{
+  gap:10px!important;
+  margin-bottom:14px!important;
+}
+#t2 #elist{
+  gap:12px!important;
+}
+@media(max-width:380px){
+  main{padding:13px 11px 20px!important}
+  .tab.on>.card{margin-bottom:12px!important}
+}
