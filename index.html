@@ -2212,7 +2212,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 .qr-actions button{font-size:12px;padding:8px 10px;border-radius:10px}
 .qr-overlay{position:fixed;inset:0;z-index:2147483000;background:#071b1bcc;display:flex;align-items:center;justify-content:center;padding:14px;direction:rtl}
 .qr-panel{background:#fff;color:#000;border-radius:18px;width:min(100%,480px);max-height:88vh;overflow:auto;padding:18px;font-family:Tahoma,Arial,sans-serif}.qr-panel h2,.qr-panel label,.qr-panel .qr-note,.qr-panel .qr-row{color:#000!important}
-.qr-panel h2{margin:0 0 12px;color:#0f766e;font-size:19px}
+.qr-panel h2{margin:0 0 12px;color:#000!important;font-size:19px}
 .qr-panel label{display:block;margin:10px 0 5px;font-size:13px}
 .qr-panel input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #a7d9c7;border-radius:10px;font-size:16px}
 .qr-panel button{border:0;border-radius:10px;padding:10px 13px;background:#0f766e;color:#fff;font-size:14px;margin:5px 3px;cursor:pointer}
@@ -2755,7 +2755,7 @@ html,body{touch-action:manipulation}
 #appHeaderQrOverlay .app-header-qr-code{display:flex;justify-content:center;align-items:center;min-height:250px;background:#fff;padding:8px;border-radius:12px}
 #appHeaderQrOverlay .app-header-qr-code canvas,#appHeaderQrOverlay .app-header-qr-code img{width:240px!important;height:240px!important;max-width:100%;object-fit:contain}
 #appHeaderQrOverlay .app-header-qr-close{margin-top:12px;min-width:110px;background:#e6f4ef;color:#000}
-#appHeaderQrOverlay .app-header-qr-error{font-size:13px;color:#b42318;line-height:1.6}
+#appHeaderQrOverlay .app-header-qr-error{font-size:13px;color:#000!important;line-height:1.6}
 </style>
 <!-- القسم 20: إنشاء باركود ثابت لفتح رابط التطبيق -->
 <script id="header-app-qr-script">
@@ -2783,7 +2783,7 @@ function open(){
  overlay.querySelector("#appHeaderQrClose").addEventListener("click",close);
  loadQr().then(function(){
   var target=overlay.querySelector("#appHeaderQrCode");if(!target||!document.body.contains(target))return;
-  new QRCode(target,{text:appUrl,width:600,height:600,colorDark:"#102a2a",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
+  new QRCode(target,{text:appUrl,width:600,height:600,colorDark:"#000000",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
  }).catch(function(error){var message=overlay.querySelector("#appHeaderQrError");if(message)message.textContent=error.message||"تعذر إنشاء الباركود."});
 }
 var button=document.getElementById("appHeaderQrButton");
