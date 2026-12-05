@@ -1,26 +1,6 @@
-/* توحيد خلفيات شاشات التطبيق الداخلية بالأسود، مع استثناء شريط الرأس وشريط التنقل السفلي. */
-#t0, #t0 *,
-#t1, #t1 *,
-#t2, #t2 *,
-#t3, #t3 *{
+/* الخلفية الرئيسية لشاشتي الأرشيف والموظفين فقط؛ الرأس وشريط الأيقونات خارج النطاق. */
+#t1,
+#t2{
+  background:#000000!important;
   background-color:#000000!important;
-  background-image:none!important;
-  color:#ffffff!important;
-}
-/* الحفاظ على الصور والرسومات كما هي */
-#t0 img,#t1 img,#t2 img,#t3 img,
-#t0 video,#t1 video,#t2 video,#t3 video,
-#t0 canvas,#t1 canvas,#t2 canvas,#t3 canvas{
-  background-color:transparent!important;
-  background-image:none!important;
-}
-/* ضمان وضوح حقول الإدخال والاختيار فوق الخلفية السوداء */
-#t0 input,#t0 select,#t0 textarea,
-#t1 input,#t1 select,#t1 textarea,
-#t2 input,#t2 select,#t2 textarea,
-#t3 input,#t3 select,#t3 textarea{
-  background-color:#000000!important;
-  color:#ffffff!important;
-  border-color:#777777!important;
-  -webkit-text-fill-color:#ffffff!important;
 }
