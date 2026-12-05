@@ -5,16 +5,17 @@
   background-color:#000000!important;
 }
 
-/* شاشة الأرشيف: اجعل حاوية البحث والأرشيف سوداء رغم قواعد البطاقات الشفافة. */
-body main section#t1.tab,
-body main #t1{
-  background:#000000!important;
-  background-color:#000000!important;
+/* لون الخلفية الرئيسية للأرشيف هو المرجع الموحد للأقسام الثلاثة. */
+body main section#t1.tab{
+  --archive-main-bg:#000000;
+  background:var(--archive-main-bg)!important;
+  background-color:var(--archive-main-bg)!important;
 }
 
+/* الحاوية الرئيسية للأرشيف */
 body main #t1 > div.card{
-  background:#000000!important;
-  background-color:#000000!important;
+  background:var(--archive-main-bg)!important;
+  background-color:var(--archive-main-bg)!important;
   border-color:#333333!important;
   box-shadow:none!important;
 }
@@ -30,11 +31,11 @@ body main #t1 .stats > .stat b{
   color:#ffffff!important;
 }
 
-/* البحث */
+/* قسم البحث: نفس خلفية الأرشيف الرئيسية */
 body main #t1 .sbox,
 body main #t1 input#q{
-  background:#000000!important;
-  background-color:#000000!important;
+  background:var(--archive-main-bg)!important;
+  background-color:var(--archive-main-bg)!important;
   color:#ffffff!important;
   border-color:#555555!important;
   -webkit-text-fill-color:#ffffff!important;
@@ -44,7 +45,7 @@ body main #t1 #xmsg{
   color:#ffffff!important;
 }
 
-/* جدول الأرشيف والقيود الرئيسية والتفاصيل الفرعية */
+/* جدول الأرشيف وتفاصيل القيود: نفس خلفية الأرشيف الرئيسية */
 body main #t1 .wrap,
 body main #t1 .wrap table,
 body main #t1 .wrap thead,
@@ -58,8 +59,8 @@ body main #t1 #arch tr.sub,
 body main #t1 #arch tr.sub td,
 body main #t1 #tot tr,
 body main #t1 #tot td{
-  background:#000000!important;
-  background-color:#000000!important;
+  background:var(--archive-main-bg)!important;
+  background-color:var(--archive-main-bg)!important;
   color:#ffffff!important;
 }
 body main #t1 .wrap th,
