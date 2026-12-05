@@ -2686,3 +2686,15 @@ html.desktop-app input,html.desktop-app select{max-width:100%;min-width:0}
 </style>
 </body>
 </html>
+
+<!-- إزالة خلفية الحاويات الرمادية من صفحة إدخال الرواتب فقط؛ مع إبقاء الخانات والأيقونات كما هي -->
+<style id="remove-entry-gray-backdrop">
+html,body{background:#064e3b!important}
+body{background:linear-gradient(145deg,#064e3b 0%,#0f766e 55%,#042f2e 100%)!important}
+#t0 .entry-card,
+#t0 .entry-section{
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+</style>
