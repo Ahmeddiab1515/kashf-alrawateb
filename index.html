@@ -455,7 +455,7 @@ html.desktop-app nav[aria-label="التنقل الرئيسي"]{
 <!-- Unified accessible green palette: no gray UI surfaces; stronger readable text contrast -->
 <style id="app-unified-accessible-green-theme">
 :root{
-  --bg:#ecfdf5!important;
+  --bg:#ecfdf5;
   --card:#ffffff!important;
   --tx:#12382f!important;
   --mut:#285e4e!important;
@@ -464,7 +464,7 @@ html.desktop-app nav[aria-label="التنقل الرئيسي"]{
   --net:#e6f4ef!important;
 }
 :root[data-theme="dark"]{
-  --bg:#071b17!important;
+  --bg:#071b17;
   --card:#0d3027!important;
   --tx:#e6f4ef!important;
   --mut:#a7d9c7!important;
@@ -1561,7 +1561,7 @@ function apply(){
   }
   r.setAttribute("data-theme",c.darkMode===true?"dark":"light");
   if(c.whiteBgApplied===true){c.bg="#ecfdf5";delete c.whiteBgApplied;save()}
-  var pageBg=(c.bg||"").toLowerCase();if(!pageBg||pageBg==="#064e3f"||pageBg==="#064e3b"||pageBg==="#0f766e"||pageBg==="#042f2e"||pageBg==="#ecfdf5"||pageBg==="#d1fae5"||pageBg==="#d1fae5"){pageBg="#ecfdf5";c.bg=pageBg;save()}r.style.setProperty("--bg",pageBg);r.style.backgroundColor=pageBg;document.body.style.backgroundColor=pageBg;
+  var pageBg=(c.bg||"").toLowerCase();if(!pageBg||pageBg==="#064e3f"||pageBg==="#064e3b"||pageBg==="#0f766e"||pageBg==="#042f2e"||pageBg==="#ecfdf5"||pageBg==="#d1fae5"||pageBg==="#f1f5f9"){pageBg=c.darkMode===true?"#071b17":"#ecfdf5";c.bg=pageBg;save()}r.style.setProperty("--bg",pageBg);r.style.backgroundColor=pageBg;document.body.style.backgroundColor=pageBg;
   var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content=c.darkMode===true?"#071b17":"#0f766e";
   var f=c.font||"Tahoma";
   if(f!=="Tahoma"&&!document.getElementById("gf"+f)){var l=document.createElement("link");l.id="gf"+f;l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+f+"&display=swap";document.head.appendChild(l)}
