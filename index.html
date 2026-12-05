@@ -2852,5 +2852,31 @@ body button{color:var(--priTx)}
 body .go,body .clk button.eq{color:#fff!important}
 </style>
 
+
+<!-- خلفيات خانات إدخال متكيفة تلقائيًا مع لون خلفية التطبيق -->
+<style id="adaptive-input-backgrounds">
+/* مزج بسيط من لون الخلفية ولون النص: أغمق قليلًا في الثيم الفاتح وأفتح قليلًا في الداكن */
+body input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]),
+body select,
+body textarea,
+#t0 input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]),
+#t0 select,#t0 textarea,
+#t1 input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]),
+#t1 select,#t1 textarea,
+#t2 input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]),
+#t2 select,#t2 textarea,
+#t3 input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]),
+#t3 select,#t3 textarea{
+  background:color-mix(in srgb,var(--bg) 92%,var(--tx) 8%)!important;
+}
+/* حاوية البحث تتبع الخلفية نفسها، بينما يظل حقل الكتابة داخلها شفافًا */
+#t2 .employees-search{
+  background:color-mix(in srgb,var(--bg) 92%,var(--tx) 8%)!important;
+}
+#t2 .employees-search input{
+  background:transparent!important;
+}
+</style>
+
 </body>
 </html>
