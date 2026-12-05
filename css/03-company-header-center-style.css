@@ -1,0 +1,1 @@
+.bar{position:sticky}.bar #coTag{position:absolute;left:50%;right:auto;top:50%;transform:translate(-50%,-50%);max-width:calc(100% - 150px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;margin:0;z-index:1}.bar h1{position:relative;z-index:2;max-width:calc(50% - 12px);font-size:18px}.bar #coTag[style*="display: none"]{display:none!important}
