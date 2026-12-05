@@ -1177,8 +1177,11 @@ function showExcelPreview(wb,name){
     var buttons=[$("excelSheet0"),$("excelSheet1")];
     buttons.forEach(function(b,k){b.style.background=k===i?"#dcefe6":"#d1fae5";b.style.color=k===i?"#064e3b":"#14532d"});
     var table=$("excelPreviewTable").querySelector("table");
-    if(table)table.style.cssText="border-collapse:collapse;min-width:100%;font-size:13px;white-space:nowrap";
-    $("excelPreviewTable").querySelectorAll("td,th").forEach(function(c){c.style.cssText="border:1px solid #a7d9c7;padding:7px;text-align:right"});
+    if(table)table.style.cssText="border-collapse:separate;border-spacing:0;min-width:100%;width:max-content;font-size:16px;line-height:1.65;white-space:normal;font-family:Tahoma,Arial,sans-serif;color:#172b24";
+    $("excelPreviewTable").querySelectorAll("td,th").forEach(function(c){c.style.cssText="border:1px solid #9abfae;padding:12px 10px;text-align:right;vertical-align:middle;min-width:88px;max-width:260px;white-space:normal;overflow-wrap:anywhere;line-height:1.65;font-size:16px"});
+    var head=table&&table.querySelector("tr");
+    if(head)head.querySelectorAll("td,th").forEach(function(c){c.style.background="#d1fae5";c.style.color="#064e3b";c.style.fontWeight="700";c.style.fontSize="16px";c.style.position="sticky";c.style.top="0"});
+    if(table)table.querySelectorAll("tr").forEach(function(r,i){if(i>0&&i%2===0)r.querySelectorAll("td,th").forEach(function(c){c.style.background="#f3f8f5"})});
   }
   $("excelSheet0").onclick=function(){showSheet(0)};
   $("excelSheet1").onclick=function(){showSheet(1)};
@@ -1218,20 +1221,22 @@ function exportXlsx(){
   var a2=[[tx("التاريخ"),tx("العامل"),tx("الراتب الأساسي"),tx("السلف"),tx("تاريخ السلفة"),tx("الغياب"),tx("خصم الغياب"),tx("المجموع بعد الخصم"),tx("الحالة")]];
   frows(gs).forEach(function(r,i){var k=i+2;a2.push([r.date,canon(r.name),salaryForRow(r),r.adv,r.advDt||"",r.abs,(r.rate>0?dedOf(r):{t:"n",f:"ROUND(C"+k+"/30*F"+k+",2)",v:dedOf(r)}),{t:"n",f:"C"+k+"-D"+k+"-G"+k,v:netOf(r)},tx(stRec(r))])});
   var w1=XLSX.utils.aoa_to_sheet(a1),w2=XLSX.utils.aoa_to_sheet(a2),wb=XLSX.utils.book_new();
-  w1["!cols"]=[{wch:24},{wch:10},{wch:16},{wch:14},{wch:12},{wch:14},{wch:22},{wch:18},{wch:22},{wch:48}];
-  w2["!cols"]=[{wch:12},{wch:20},{wch:14},{wch:12},{wch:12},{wch:10},{wch:12},{wch:16},{wch:48}];
+  w1["!cols"]=[{wch:28},{wch:13},{wch:19},{wch:17},{wch:15},{wch:19},{wch:27},{wch:22},{wch:27},{wch:64}];
+  w2["!cols"]=[{wch:16},{wch:26},{wch:19},{wch:17},{wch:16},{wch:14},{wch:19},{wch:22},{wch:64}];
+  w1["!rows"]=[{hpt:34}].concat(Array.from({length:a1.length-1},function(){return {hpt:32}}));
+  w2["!rows"]=[{hpt:34}].concat(Array.from({length:a2.length-1},function(){return {hpt:32}}));
   XLSX.utils.book_append_sheet(wb,w1,tx("أرشيف الرواتب"));XLSX.utils.book_append_sheet(wb,w2,tx("تفاصيل القيود"));
   wb.Workbook={Views:[{RTL:!en},{RTL:!en}]};
   showExcelPreview(wb,fname(gs,".xlsx"));
 }
 function pdfPage(rows,no,pages,t){
   var tx=window.appTranslate||function(v){return v},en=S.cfg&&S.cfg.lang==="en";
-  var w=[100,40,66,54,44,76,354],h="<div style='width:794px;height:1123px;box-sizing:border-box;padding:30px;background:#fff;color:#111;direction:"+(en?"ltr":"rtl")+";font-family:Tahoma,Arial,sans-serif;overflow:hidden'>";
-  h+="<div style='font-size:22px;font-weight:bold;margin-bottom:4px'>"+tx("أرشيف الرواتب")+" — "+'<span data-no-translate="true">'+esc(S.co||"")+'</span>'+"</div><div style='font-size:12px;color:#166534;margin-bottom:14px'>"+tx("تاريخ التقرير")+": "+today()+($("q").value.trim()?" | "+tx("بحث")+": "+'<span data-no-translate="true">'+esc($("q").value.trim())+'</span>':"")+" | "+tx("صفحة")+" "+no+" "+tx("من")+" "+pages+"</div>";
-  h+="<table style='width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px'><tr style='background:#d1fae5'>"+["العامل","القيود","الراتب الأساسي","السلف","الغياب","المجموع بعد الخصم","الحالة"].map(function(x,i){return "<th style='background:#d1fae5;border:1px solid #0f766e;padding:6px 3px;width:"+w[i]+"px;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;vertical-align:middle;color:#000'>"+tx(x)+"</th>"}).join("")+"</tr>";
-  rows.forEach(function(g){h+="<tr style='height:auto'>"+[g.name,g.n,g.sal,g.adv,g.abs,g.net,tx(stGrp(g))].map(function(v,i){return "<td style='border:1px solid #0f766e;padding:"+(i==6?"7px 6px":"4px 3px")+";text-align:"+(i==6?(en?"left":"right"):"center")+(i==5?";font-weight:bold":"")+(i==6?";width:"+w[6]+"px;max-width:"+w[6]+"px;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.4;vertical-align:middle;box-sizing:border-box":"")+"'>"+(i==6?"<div style='display:block;width:100%;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.4;box-sizing:border-box'>"+esc(v)+"</div>":i==0?"<span data-no-translate='true'>"+esc(v)+"</span>":esc(v))+"</td>"}).join("")+"</tr>"});
+  var w=[100,44,76,60,50,100,304],h="<div style='width:794px;height:1123px;box-sizing:border-box;padding:30px;background:#fff;color:#111;direction:"+(en?"ltr":"rtl")+";font-family:Tahoma,Arial,sans-serif;overflow:hidden'>";
+  h+="<div style='font-size:27px;font-weight:700;margin-bottom:8px;line-height:1.5'>"+tx("أرشيف الرواتب")+" — "+'<span data-no-translate="true">'+esc(S.co||"")+'</span>'+"</div><div style='font-size:15px;color:#166534;margin-bottom:20px;line-height:1.7'>"+tx("تاريخ التقرير")+": "+today()+($("q").value.trim()?" | "+tx("بحث")+": "+'<span data-no-translate="true">'+esc($("q").value.trim())+'</span>':"")+" | "+tx("صفحة")+" "+no+" "+tx("من")+" "+pages+"</div>";
+  h+="<table style='width:100%;border-collapse:collapse;table-layout:fixed;font-size:16px;line-height:1.65'><tr style='background:#d1fae5'>"+["العامل","القيود","الراتب الأساسي","السلف","الغياب","المجموع بعد الخصم","الحالة"].map(function(x,i){return "<th style='background:#d1fae5;border:1.5px solid #0f766e;padding:10px 5px;width:"+w[i]+"px;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;vertical-align:middle;color:#000;font-size:15px;font-weight:700;line-height:1.5'>"+tx(x)+"</th>"}).join("")+"</tr>";
+  rows.forEach(function(g,ri){h+="<tr style='height:auto;background:"+(ri%2===0?"#ffffff":"#f3f8f5")+"'>"+[g.name,g.n,g.sal,g.adv,g.abs,g.net,tx(stGrp(g))].map(function(v,i){return "<td style='border:1px solid #0f766e;padding:"+(i==6?"10px 8px":"9px 5px")+";text-align:"+(i==6?(en?"left":"right"):"center")+(i==5?";font-weight:700;font-size:17px":"")+(i==6?";width:"+w[6]+"px;max-width:"+w[6]+"px;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.65;vertical-align:middle;box-sizing:border-box;font-size:15px":";font-size:16px")+"'>"+(i==6?"<div style='display:block;width:100%;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.65;box-sizing:border-box'>"+esc(v)+"</div>":i==0?"<span data-no-translate='true'>"+esc(v)+"</span>":esc(v))+"</td>"}).join("")+"</tr>"});
   h+="</table>";
-  if(no===pages)h+="<div style='margin-top:16px;font-size:13px;line-height:1.9;border:1px solid #0f766e;padding:10px'>"+tx("عدد العمال")+": "+t.cnt+" | "+tx("عدد القيود")+": "+t.n+" | "+tx("إجمالي الراتب الأساسي")+": "+t.sal+"<br>"+tx("مجموع السلف")+": <b>"+t.adv+"</b> "+tx("درهم")+"<br>"+tx("مجموع الراتب بعد خصم السلف والغياب")+": <b>"+t.net+"</b> "+tx("درهم")+"<br>"+tx("مجموع الراتب المستلم")+": <b>"+t.rec+"</b> "+tx("درهم")+"<br>"+tx("مجموع الراتب المتبقي (لم يُستلم)")+": <b>"+t.pend+"</b> "+tx("درهم")+"</div>";
+  if(no===pages)h+="<div style='margin-top:20px;font-size:15px;line-height:2;border:1.5px solid #0f766e;padding:14px'>"+tx("عدد العمال")+": "+t.cnt+" | "+tx("عدد القيود")+": "+t.n+" | "+tx("إجمالي الراتب الأساسي")+": "+t.sal+"<br>"+tx("مجموع السلف")+": <b>"+t.adv+"</b> "+tx("درهم")+"<br>"+tx("مجموع الراتب بعد خصم السلف والغياب")+": <b>"+t.net+"</b> "+tx("درهم")+"<br>"+tx("مجموع الراتب المستلم")+": <b>"+t.rec+"</b> "+tx("درهم")+"<br>"+tx("مجموع الراتب المتبقي (لم يُستلم)")+": <b>"+t.pend+"</b> "+tx("درهم")+"</div>";
   return h+"</div>";
 }
 // [06] إنشاء ملفات PDF
@@ -1245,14 +1250,14 @@ function exportPdf(){
   if(!window.html2canvas||!window.jspdf){say("xmsg","مكتبات PDF لم تُحمّل. تحقق من اتصال الإنترنت ثم أعد المحاولة.","bad");return}
   var preview=window.open("about:blank","_blank");
   say("xmsg","جاري تجهيز معاينة الـPDF…");
-  var gs=fgrp(),per=17,pages=Math.ceil(gs.length/per),t=sums(gs),i=0,host=document.createElement("div");
+  var gs=fgrp(),per=10,pages=Math.ceil(gs.length/per),t=sums(gs),i=0,host=document.createElement("div");
   t.cnt=gs.length;host.style.cssText="position:fixed;left:-10000px;top:0";document.body.appendChild(host);
   var pdf=new window.jspdf.jsPDF({unit:"pt",format:"a4"}),pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();
   function next(){
     if(i>=pages){document.body.removeChild(host);var blob=pdf.output("blob"),url=URL.createObjectURL(blob);if(preview){preview.location.href=url;say("xmsg","تم تجهيز معاينة PDF. راجع الملف في النافذة الجديدة، ثم استخدم زر المشاركة أو الحفظ في المتصفح لحفظه.","ok");setTimeout(function(){URL.revokeObjectURL(url)},300000)}else{URL.revokeObjectURL(url);outFile(fname(gs,".pdf"),pdf.output("arraybuffer"))}return}
     host.innerHTML=pdfPage(gs.slice(i*per,(i+1)*per),i+1,pages,t);
-    window.html2canvas(host.firstChild,{scale:2,backgroundColor:"#ffffff"}).then(function(cv){
-      if(i)pdf.addPage();pdf.addImage(cv.toDataURL("image/jpeg",0.92),"JPEG",0,0,pw,ph);i++;next();
+    Promise.resolve(document.fonts&&document.fonts.ready).then(function(){return window.html2canvas(host.firstChild,{scale:3,backgroundColor:"#ffffff",useCORS:true,logging:false})}).then(function(cv){
+      if(i)pdf.addPage();pdf.addImage(cv.toDataURL("image/png"),"PNG",0,0,pw,ph);i++;next();
     }).catch(function(){document.body.removeChild(host);say("xmsg","تعذر تجهيز الـPDF","bad")});
   }
   next();
