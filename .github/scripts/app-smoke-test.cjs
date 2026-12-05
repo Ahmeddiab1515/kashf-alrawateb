@@ -48,7 +48,24 @@ const server = http.createServer((req, res) => {
     if (snapshot.bodyTextLength < 20) throw new Error("The page body appears empty.");
     if (pageErrors.length) throw new Error("Browser JavaScript errors: " + pageErrors.join(" | "));
     if (failedLocalResponses.length) throw new Error("Local asset HTTP errors: " + JSON.stringify(failedLocalResponses));
-    console.log(JSON.stringify({ result: "PASS", snapshot }, null, 2));
+
+    // Exercise real navigation and the employee add/search workflow in an isolated browser context.
+    await page.locator('nav button[data-t="2"]').click();
+    if (!(await page.locator('nav button[data-t="2"]').evaluate(el => el.classList.contains("on")))) {
+      throw new Error("The employees tab did not become active.");
+    }
+    const testEmployee = "Browser Smoke Employee";
+    await page.locator("#newName").fill(testEmployee);
+    await page.locator("#addEmp").click();
+    await page.locator("#elist").getByText(testEmployee, { exact: false }).waitFor({ state: "visible", timeout: 5000 });
+    await page.locator("#employeesSearch").fill(testEmployee);
+    await page.locator("#elist").getByText(testEmployee, { exact: false }).waitFor({ state: "visible", timeout: 5000 });
+    await page.locator('nav button[data-t="0"]').click();
+    if (!(await page.locator('nav button[data-t="0"]').evaluate(el => el.classList.contains("on")))) {
+      throw new Error("The entry tab did not become active.");
+    }
+    if (pageErrors.length) throw new Error("Browser JavaScript errors after interaction: " + pageErrors.join(" | "));
+    console.log(JSON.stringify({ result: "PASS", snapshot, exercised: ["navigation", "add employee", "employee search"] }, null, 2));
   } finally {
     await browser.close();
     server.close();
