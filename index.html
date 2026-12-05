@@ -3010,5 +3010,49 @@ main{padding:16px 14px 22px!important;box-sizing:border-box!important}
   #t2 #elist{gap:var(--app-space-3)!important}
 }
 </style>
+
+<!-- تخطيط متجاوب تلقائي للكمبيوتر والتابلت والموبايل -->
+<style id="all-device-responsive-layout">
+html,body{width:100%;min-width:0}
+body{max-width:none!important;margin-inline:auto!important}
+main,.tab,.tab.on,.card,.entry-card,.entry-section,.row{min-width:0}
+img,canvas,svg{max-width:100%}
+input,select,textarea,button{max-width:100%}
+/* التابلت: مساحة أوسع وتوزيع متوسط للمحتوى */
+@media(min-width:700px){
+ body{width:100%!important;max-width:none!important;padding-bottom:112px!important}
+ .bar{width:100%;padding-inline:24px}
+ main{width:100%;max-width:1040px!important;margin-inline:auto!important;padding:20px 24px 30px!important}
+ .tab,.tab.on{width:100%;max-width:none!important}
+ .tab>.card,.tab .card{max-width:none}
+ #t0 .entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+ #t0 .entry-two{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #t2 #elist{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #t2 #elist .emp.is-open{grid-column:1/-1}
+ #t2 #elist .emp-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ nav{width:min(720px,calc(100% - 40px))!important;max-width:720px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}
+}
+/* الكمبيوتر: استغلال عرض الشاشة مع حد أقصى مريح للقراءة */
+@media(min-width:1100px){
+ body{max-width:none!important}
+ .bar{padding:22px 34px 24px}
+ main{max-width:1440px!important;padding:26px 34px 36px!important}
+ .tab>.card,.tab .card{width:100%;max-width:none}
+ #t0 .entry-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+ #t0 .entry-section{padding:18px}
+ #t0 .entry-two{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #t2 #elist{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+ #t2 #elist .emp.is-open{grid-column:1/-1}
+ #t2 #elist .emp-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #t2 #elist .emp-record-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ nav{width:min(900px,calc(100% - 64px))!important;max-width:900px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}
+}
+/* الشاشات الكبيرة جدًا: توسيع المحتوى تدريجيًا دون تمدد غير مريح */
+@media(min-width:1600px){
+ main{max-width:1520px!important}
+}
+</style>
 </body>
 </html>
