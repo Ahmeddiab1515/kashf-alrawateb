@@ -24,10 +24,10 @@ body main #t1 > div.card{
   box-shadow:none!important;
 }
 
-/* مربعات إحصائيات الأرشيف */
+/* مربعات إحصائيات الأرشيف: نفس الخلفية الرئيسية الرمادية الداكنة */
 body main #t1 .stats > .stat{
-  background:#000000!important;
-  background-color:#000000!important;
+  background:var(--archive-main-bg)!important;
+  background-color:var(--archive-main-bg)!important;
   border-color:#333333!important;
 }
 body main #t1 .stats > .stat small,
