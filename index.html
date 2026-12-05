@@ -1499,7 +1499,7 @@ function apply(){
   }
   r.setAttribute("data-theme",c.darkMode===true?"dark":"light");
   if(c.whiteBgApplied===true){c.bg="#eef3f7";delete c.whiteBgApplied;save()}
-  if(c.bg)document.body.style.backgroundColor=c.bg;else document.body.style.removeProperty("background-color");
+  var pageBg=(c.bg||"").toLowerCase();if(!pageBg||pageBg==="#eef3f7"||pageBg==="#f3f5f8"||pageBg==="#f3f5f8"||pageBg==="#e5e7eb"||pageBg==="#f1f5f9"){pageBg="#064e3b";c.bg=pageBg;save()}r.style.backgroundColor=pageBg;document.body.style.backgroundColor=pageBg;
   var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content=c.darkMode===true?"#0e1519":"#0f766e";
   var f=c.font||"Tahoma";
   if(f!=="Tahoma"&&!document.getElementById("gf"+f)){var l=document.createElement("link");l.id="gf"+f;l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+f+"&display=swap";document.head.appendChild(l)}
