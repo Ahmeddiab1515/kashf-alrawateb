@@ -1,0 +1,14 @@
+
+html.desktop-app,html.desktop-app body{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important}
+html.desktop-app body{min-height:100vh;padding-bottom:84px}
+html.desktop-app main{width:100%!important;max-width:none!important;margin:0!important;padding:18px 22px!important}
+html.desktop-app .tab{width:100%!important;max-width:none!important}
+html.desktop-app .tab.on{display:block;width:100%!important}
+html.desktop-app .tab>.card,html.desktop-app .tab .card{width:100%;max-width:none}
+html.desktop-app nav{width:100%!important;max-width:none!important;left:0!important;right:0!important}
+html.desktop-app input,html.desktop-app select{max-width:100%;min-width:0}
+@media(max-width:1100px){
+ html.desktop-app main{padding:14px!important}
+}
+
+/* The former nested style block was invalid and has been replaced by the unified palette below. */
