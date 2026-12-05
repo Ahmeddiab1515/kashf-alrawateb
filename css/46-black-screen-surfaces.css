@@ -132,3 +132,13 @@ body main #t1 #tot tr{
   border:1px solid #444444!important;
   box-shadow:none!important;
 }
+
+
+/* قسم الإجمالي فقط: شفافية كاملة لإظهار خلفية شاشة التطبيق مع إبقاء الحدود كما هي. */
+body main section#t1.tab tfoot#tot,
+body main section#t1.tab tfoot#tot tr,
+body main section#t1.tab tfoot#tot td{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+}
