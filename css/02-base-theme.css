@@ -1,0 +1,7 @@
+
+/* دوران الحلقة حول الشعار فقط مع تثبيت مركزها ومقاسها */
+@keyframes splashRingSpin{
+  from{transform:translate(-50%,-50%) rotate(0deg)}
+  to{transform:translate(-50%,-50%) rotate(360deg)}
+}
+#splash:after{animation:splashRingSpin 8s linear infinite;will-change:transform}

@@ -1,0 +1,1 @@
+document.getElementById("qc").onclick=function(){var q=document.getElementById("q");q.value="";renderArch();q.focus()};

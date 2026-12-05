@@ -1,0 +1,23 @@
+
+.qr-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.qr-actions button{font-size:12px;padding:8px 10px;border-radius:10px}
+.qr-overlay{position:fixed;inset:0;z-index:2147483000;background:#071b1bcc;display:flex;align-items:center;justify-content:center;padding:14px;direction:rtl}
+.qr-panel{background:#fff;color:#000;border-radius:18px;width:min(100%,480px);max-height:88vh;overflow:auto;padding:18px;font-family:Tahoma,Arial,sans-serif}.qr-panel h2,.qr-panel label,.qr-panel .qr-note,.qr-panel .qr-row{color:#000!important}
+.qr-panel h2{margin:0 0 12px;color:#000!important;font-size:19px}
+.qr-panel label{display:block;margin:10px 0 5px;font-size:13px}
+.qr-panel input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #a7d9c7;border-radius:10px;font-size:16px;color:#000000!important;-webkit-text-fill-color:#000000!important;caret-color:#000000!important}
+.qr-panel button{border:0;border-radius:10px;padding:10px 13px;background:#0f766e;color:#fff;font-size:14px;margin:5px 3px;cursor:pointer}
+.qr-panel button.secondary{background:#e6f4ef;color:#20323a}
+.qr-panel .qr-close{float:left;background:#e6f4ef;color:#20323a}
+.qr-code{display:flex;justify-content:center;padding:14px;background:#fff}
+.qr-note{font-size:12px;color:#0f766e;line-height:1.7}
+.qr-row{border-top:1px solid #d1fae5;padding:10px 0;font-size:13px;line-height:1.8}
+/* ترتيب بيانات كشف الموظف في صفوف واضحة ومتتابعة */
+.emp-details{display:block;flex:0 0 100%;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.emp-records{display:flex;flex-direction:column;gap:12px;width:100%}
+.emp-record{width:100%;box-sizing:border-box}
+.emp-record-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;width:100%}
+.emp-record-cell{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;min-height:38px;padding:8px 10px;box-sizing:border-box}
+.emp-record-label{flex:1;text-align:right}
+.emp-record-value{flex:0 1 auto;text-align:left;max-width:58%;overflow-wrap:anywhere}
+@media(max-width:380px){.emp-record-cell{padding:8px;gap:8px}.emp-record-value{max-width:55%;font-size:12px}}

@@ -1,6 +1,55 @@
-/* Minimal same-origin service worker for the payroll app */
-const CACHE = "kashf-alrawateb-shell-v1";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest"];
+/* Same-origin offline shell for the payroll app. Keep this list in sync with index.html assets. */
+const CACHE = "kashf-alrawateb-shell-v2";
+const SHELL = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./css/01-base-layout.css",
+  "./css/02-base-theme.css",
+  "./css/03-company-header-center-style.css",
+  "./css/04-entry-page-layout.css",
+  "./css/05-liquid-glass-payroll-nav.css",
+  "./css/06-app-unified-accessible-green-theme.css",
+  "./css/07-home-inputs-glass-no-container.css",
+  "./css/08-other-tabs-glass-no-container.css",
+  "./css/09-employees-search-glass-fix.css",
+  "./css/10-employees-search-single-field-final.css",
+  "./css/11-app-consistent-spacing.css",
+  "./css/12-entry-title-icon-contrast.css",
+  "./css/25-style-13.css",
+  "./css/30-employee-photo-layout-fix.css",
+  "./css/32-employees-page-redesign.css",
+  "./css/34-responsive-sticky-header.css",
+  "./css/35-disable-double-tap-zoom.css",
+  "./css/36-calculator-corner-resize.css",
+  "./css/37-header-app-qr-style.css",
+  "./css/39-desktop-full-width-layout.css",
+  "./css/40-all-app-fields-glass.css",
+  "./css/41-cross-browser-color-consistency.css",
+  "./css/42-adaptive-text-contrast.css",
+  "./css/43-responsive-screen-width-only.css",
+  "./css/44-employees-search-background-match.css",
+  "./css/45-employee-account-text-black.css",
+  "./js/01-library-loader.js",
+  "./js/02-payroll-core.js",
+  "./js/03-app-brand-assets.js",
+  "./js/04-language-and-translation.js",
+  "./js/05-splash-screen.js",
+  "./js/06-file-download-bridge.js",
+  "./js/07-theme-icons.js",
+  "./js/08-calculator.js",
+  "./js/09-excel-preview.js",
+  "./js/10-archive-search.js",
+  "./js/11-password-lock.js",
+  "./js/12-pwa-registration.js",
+  "./js/13-employee-barcode-pdf.js",
+  "./js/14-manual-backup-restore.js",
+  "./js/15-first-backup-prompt.js",
+  "./js/16-app-information.js",
+  "./js/17-currency-settings.js",
+  "./js/18-employees-live-summary.js",
+  "./js/19-header-qr.js"
+];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
@@ -16,5 +65,18 @@ self.addEventListener("fetch", event => {
       caches.open(CACHE).then(cache => cache.put("./index.html", copy));
       return response;
     }).catch(() => caches.match("./index.html")));
+    return;
+  }
+  if (request.destination === "script" || request.destination === "style") {
+    event.respondWith(caches.match(request).then(cached => {
+      if (cached) return cached;
+      return fetch(request).then(response => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then(cache => cache.put(request, copy));
+        }
+        return response;
+      });
+    }).catch(() => caches.match(request)));
   }
 });

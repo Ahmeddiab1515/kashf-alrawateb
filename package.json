@@ -22,6 +22,8 @@
     "files": [
       "desktop/**/*",
       "index.html",
+      "css/**/*",
+      "js/**/*",
       "manifest.webmanifest",
       "sw.js",
       "package.json",

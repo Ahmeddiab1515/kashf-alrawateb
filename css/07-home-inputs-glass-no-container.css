@@ -1,0 +1,41 @@
+
+#t0>.entry-card{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:16px 0!important;
+  margin:0!important;
+}
+#t0 .entry-section{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:0!important;
+  margin:0 0 16px!important;
+}
+#t0 .entry-section h3{margin-bottom:11px}
+#t0 .entry-field input,
+#t0 .entry-field select,
+#t0 #recvAmountInput{
+  background:rgba(255,255,255,.43)!important;
+  color:var(--tx)!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:0 5px 16px rgba(15,70,58,.09),inset 0 1px 0 rgba(255,255,255,.78)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.35)!important;
+  backdrop-filter:blur(16px) saturate(1.35)!important;
+}
+#t0 .entry-field input:focus,
+#t0 .entry-field select:focus,
+#t0 #recvAmountInput:focus{
+  border-color:rgba(15,118,110,.58)!important;
+  box-shadow:0 0 0 3px rgba(20,184,166,.14),0 5px 16px rgba(15,70,58,.09),inset 0 1px 0 rgba(255,255,255,.78)!important;
+  outline:none!important;
+}
+:root[data-theme="dark"] #t0 .entry-field input,
+:root[data-theme="dark"] #t0 .entry-field select,
+:root[data-theme="dark"] #t0 #recvAmountInput{
+  background:rgba(13,48,39,.58)!important;
+  border-color:rgba(167,217,199,.28)!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.09)!important;
+}

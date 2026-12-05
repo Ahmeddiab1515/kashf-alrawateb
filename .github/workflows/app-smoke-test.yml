@@ -1,0 +1,40 @@
+name: App browser smoke test
+
+on:
+  push:
+    branches:
+      - refactor/structure-safe
+    paths:
+      - "index.html"
+      - "css/**"
+      - "js/**"
+      - ".github/workflows/app-smoke-test.yml"
+      - ".github/scripts/app-smoke-test.cjs"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "css/**"
+      - "js/**"
+      - ".github/workflows/app-smoke-test.yml"
+      - ".github/scripts/app-smoke-test.cjs"
+
+jobs:
+  chromium-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install app dependencies and Playwright
+        run: |
+          npm install
+          npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run browser smoke test
+        run: node .github/scripts/app-smoke-test.cjs
