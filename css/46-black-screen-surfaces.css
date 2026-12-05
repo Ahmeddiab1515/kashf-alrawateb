@@ -5,31 +5,70 @@
   background-color:#000000!important;
 }
 
-/* شاشة الأرشيف: الإحصائيات، حاوية البحث والأرشيف، والجدول وتفاصيل القيود. */
-#t1 .stat,
-#t1>.card{
+/* شاشة الأرشيف: اجعل حاوية البحث والأرشيف سوداء رغم قواعد البطاقات الشفافة. */
+body main #t1 > div.card{
   background:#000000!important;
   background-color:#000000!important;
-  color:#ffffff!important;
+  border-color:#333333!important;
+  box-shadow:none!important;
 }
-#t1 .sbox,
-#t1 .wrap,
-#t1 table,
-#t1 thead th,
-#t1 tbody td,
-#t1 tfoot td,
-#t1 .sub td{
+
+/* مربعات إحصائيات الأرشيف */
+body main #t1 .stats > .stat{
   background:#000000!important;
   background-color:#000000!important;
+  border-color:#333333!important;
+}
+body main #t1 .stats > .stat small,
+body main #t1 .stats > .stat b{
   color:#ffffff!important;
 }
-#t1 #q{
+
+/* البحث */
+body main #t1 .sbox,
+body main #t1 input#q{
   background:#000000!important;
   background-color:#000000!important;
   color:#ffffff!important;
   border-color:#555555!important;
+  -webkit-text-fill-color:#ffffff!important;
 }
-#t1 .stat small,
-#t1 .stat b{
+body main #t1 #qn,
+body main #t1 #xmsg{
   color:#ffffff!important;
 }
+
+/* جدول الأرشيف والقيود الرئيسية والتفاصيل الفرعية */
+body main #t1 .wrap,
+body main #t1 .wrap table,
+body main #t1 .wrap thead,
+body main #t1 .wrap tbody,
+body main #t1 .wrap tfoot,
+body main #t1 .wrap th,
+body main #t1 .wrap td,
+body main #t1 #arch tr:not(.sub),
+body main #t1 #arch tr:not(.sub) td,
+body main #t1 #arch tr.sub,
+body main #t1 #arch tr.sub td,
+body main #t1 #tot tr,
+body main #t1 #tot td{
+  background:#000000!important;
+  background-color:#000000!important;
+  color:#ffffff!important;
+}
+body main #t1 .wrap th,
+body main #t1 .wrap td{
+  border-color:#444444!important;
+}
+body main #t1 #arch tr:not(.sub),
+body main #t1 #arch tr.sub,
+body main #t1 #tot tr{
+  border-color:#444444!important;
+  box-shadow:none!important;
+}
+body main #t1 #arch tr:not(.sub) td::before,
+body main #t1 #arch tr.sub td::before{
+  color:#cccccc!important;
+}
+
+/* الموظفون: الخلفية الرئيسية فقط كما تم الاتفاق سابقًا؛ الرأس وشريط الأيقونات مستثنيان. */
