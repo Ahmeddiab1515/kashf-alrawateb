@@ -57,6 +57,10 @@ const server = http.createServer((req, res) => {
     if (initialTheme.background !== "rgb(17, 17, 17)" || initialTheme.theme !== "dark") {
       throw new Error("The app did not start with a black background: " + JSON.stringify(initialTheme));
     }
+    if (await page.locator("#firstBackupPrompt").count()) {
+      await page.locator("#skipOldBackup").click();
+      await page.locator("#firstBackupPrompt").waitFor({ state: "hidden", timeout: 5000 });
+    }
     await page.locator('nav button[data-t="3"]').click();
     await page.locator("#appThemesToggle").click();
     if (await page.locator("#darkModeToggle").count()) throw new Error("The dark mode control is still present.");
