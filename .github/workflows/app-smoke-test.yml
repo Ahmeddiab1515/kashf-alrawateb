@@ -33,9 +33,7 @@ jobs:
         with:
           node-version: 22
       - name: Install app dependencies and Playwright
-        run: |
-          npm install
-          npm install --no-save playwright
+        run: npm install --no-save --package-lock=false playwright
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Run browser smoke test
