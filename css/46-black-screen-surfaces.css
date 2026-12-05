@@ -1,5 +1,9 @@
 /* خلفيات شاشة الأرشيف والموظفين فقط؛ الرأس وشريط الأيقونات خارج النطاق. */
-#t1,
+#t1{
+  background:#333333!important;
+  background-color:#333333!important;
+}
+
 #t2{
   background:#000000!important;
   background-color:#000000!important;
@@ -7,7 +11,7 @@
 
 /* لون الخلفية الرئيسية للأرشيف هو المرجع الموحد للأقسام الثلاثة. */
 body main section#t1.tab{
-  --archive-main-bg:#000000;
+  --archive-main-bg:#333333;
   background:var(--archive-main-bg)!important;
   background-color:var(--archive-main-bg)!important;
 }
