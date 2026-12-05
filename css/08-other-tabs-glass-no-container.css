@@ -1,0 +1,46 @@
+
+/* إزالة حاويات المحتوى الخارجية مع الإبقاء على البطاقات الإحصائية الداخلية */
+#t1>.card,
+#t2>.card,
+#t3>.card{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:16px 0!important;
+  margin:0 0 16px!important;
+}
+/* خانات البحث والإدخال والاختيار بنفس التأثير الزجاجي */
+#t1 input:not([type="checkbox"]):not([type="color"]):not([type="file"]),
+#t1 select,
+#t2 input:not([type="checkbox"]):not([type="color"]):not([type="file"]),
+#t2 select,
+#t3 input:not([type="checkbox"]):not([type="color"]):not([type="file"]),
+#t3 select{
+  background:rgba(255,255,255,.43)!important;
+  color:var(--tx)!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:0 5px 16px rgba(15,70,58,.09),inset 0 1px 0 rgba(255,255,255,.78)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.35)!important;
+  backdrop-filter:blur(16px) saturate(1.35)!important;
+}
+#t1 input:not([type="checkbox"]):not([type="color"]):not([type="file"]):focus,
+#t1 select:focus,
+#t2 input:not([type="checkbox"]):not([type="color"]):not([type="file"]):focus,
+#t2 select:focus,
+#t3 input:not([type="checkbox"]):not([type="color"]):not([type="file"]):focus,
+#t3 select:focus{
+  border-color:rgba(15,118,110,.58)!important;
+  box-shadow:0 0 0 3px rgba(20,184,166,.14),0 5px 16px rgba(15,70,58,.09),inset 0 1px 0 rgba(255,255,255,.78)!important;
+  outline:none!important;
+}
+:root[data-theme="dark"] #t1 input:not([type="checkbox"]):not([type="color"]):not([type="file"]),
+:root[data-theme="dark"] #t1 select,
+:root[data-theme="dark"] #t2 input:not([type="checkbox"]):not([type="color"]):not([type="file"]),
+:root[data-theme="dark"] #t2 select,
+:root[data-theme="dark"] #t3 input:not([type="checkbox"]):not([type="color"]):not([type="file"]),
+:root[data-theme="dark"] #t3 select{
+  background:rgba(13,48,39,.58)!important;
+  border-color:rgba(167,217,199,.28)!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.09)!important;
+}
