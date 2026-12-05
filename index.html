@@ -829,10 +829,48 @@ main{
   <button type="button" data-t="3"><b>⚙️</b>الإعدادات</button>
 </nav>
 
-<!-- القسم 06: المكتبات الخارجية للتعامل مع Excel وPDF -->
-<script src="./node_modules/xlsx/dist/xlsx.full.min.js" onerror="this.onerror=function(){this.onerror=null;this.src='https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js'};this.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'"></script>
-<script src="./node_modules/html2canvas/dist/html2canvas.min.js" onerror="this.onerror=function(){this.onerror=null;this.src='https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js'};this.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'"></script>
-<script src="./node_modules/jspdf/dist/jspdf.umd.min.js" onerror="this.onerror=function(){this.onerror=null;this.src='https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js'};this.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'"></script>
+<!-- تحميل موثوق لمكتبات التصدير: تجربة أكثر من مصدر والتحقق من وجود المكتبة قبل التصدير -->
+<script>
+(function(){
+  function loadOne(check, urls){
+    if(check()) return Promise.resolve(true);
+    var i=0;
+    function attempt(){
+      if(check()) return Promise.resolve(true);
+      if(i>=urls.length) return Promise.resolve(false);
+      var src=urls[i++], tag=document.createElement("script"), settled=false;
+      return new Promise(function(resolve){
+        var timer=setTimeout(function(){if(settled)return;settled=true;tag.remove();resolve(false)},12000);
+        tag.onload=function(){if(settled)return;settled=true;clearTimeout(timer);resolve(!!check())};
+        tag.onerror=function(){if(settled)return;settled=true;clearTimeout(timer);tag.remove();resolve(false)};
+        tag.src=src;tag.async=true;document.head.appendChild(tag);
+      }).then(function(ok){return ok?true:attempt()});
+    }
+    return attempt();
+  }
+  window.salaryLibsReady=Promise.all([
+    loadOne(function(){return !!(window.XLSX&&window.XLSX.utils&&window.XLSX.write)},[
+      "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js",
+      "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js",
+      "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",
+      "https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js"
+    ]),
+    loadOne(function(){return typeof window.html2canvas==="function"},[
+      "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+      "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
+      "https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js"
+    ]),
+    loadOne(function(){return !!(window.jspdf&&window.jspdf.jsPDF)},[
+      "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js",
+      "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
+      "https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js"
+    ])
+  ]).then(function(results){
+    window.salaryLibStatus={xlsx:results[0],html2canvas:results[1],jspdf:results[2]};
+    return window.salaryLibStatus;
+  });
+})();
+</script>
 <!-- الأقسام 04–07: النواة والحسابات والواجهات والتصدير وحفظ الرواتب -->
 <script>
 var KEY="salary_preview_v1",S={emps:[],rows:[],co:"GCC"},recv="لا",recvAmount=0,openG={};
@@ -1139,9 +1177,9 @@ function showExcelPreview(wb,name){
 }
 function archiveBaseSalary(g){return g.recs&&g.recs.length?salaryForRow(g.recs[g.recs.length-1].r):0}
 // [06] إنشاء ملف Excel
-function exportXlsx(){
+function exportXlsxReady(){
   if(noData())return;
-  if(typeof XLSX==="undefined"){say("xmsg","مكتبة الإكسل لم تُحمّل","bad");return}
+  if(typeof XLSX==="undefined"){say("xmsg","مكتبة الإكسل غير متاحة بعد التحميل","bad");return}
   var tx=window.appTranslate||function(v){return v},en=S.cfg&&S.cfg.lang==="en";
   var gs=fgrp(),t=sums(gs),n=gs.length,L=n+1,baseTotal=gs.reduce(function(a,g){return a+archiveBaseSalary(g)},0);
   var currencyCode=S.cfg&&S.cfg.currency||"AED",currencySymbol=window.salaryCurrencySymbol?window.salaryCurrencySymbol():"د.إ";
@@ -1173,10 +1211,23 @@ function pdfPage(rows,no,pages,t){
   if(no===pages)h+="<div style='margin-top:16px;font-size:13px;line-height:1.9;border:1px solid #0f766e;padding:10px'>"+tx("عدد العمال")+": "+t.cnt+" | "+tx("عدد القيود")+": "+t.n+" | "+tx("إجمالي الراتب الأساسي")+": "+t.sal+"<br>"+tx("مجموع السلف")+": <b>"+t.adv+"</b> "+tx("درهم")+"<br>"+tx("مجموع الراتب بعد خصم السلف والغياب")+": <b>"+t.net+"</b> "+tx("درهم")+"<br>"+tx("مجموع الراتب المستلم")+": <b>"+t.rec+"</b> "+tx("درهم")+"<br>"+tx("مجموع الراتب المتبقي (لم يُستلم)")+": <b>"+t.pend+"</b> "+tx("درهم")+"</div>";
   return h+"</div>";
 }
+// انتظار تحميل المكتبة قبل فتح نافذة Excel، مع إظهار سبب الفشل بوضوح
+function exportXlsx(){
+  if(noData())return;
+  say("xmsg","جاري تحميل مكتبة Excel…");
+  Promise.resolve(window.salaryLibsReady).then(function(status){
+    if(window.XLSX&&window.XLSX.utils){exportXlsxReady();return}
+    say("xmsg","تعذر تحميل مكتبة Excel من مصادر الإنترنت. تأكد من الاتصال بالإنترنت ثم أعد تحميل التطبيق.","bad");
+  }).catch(function(){say("xmsg","تعذر تحميل مكتبة Excel. أعد تحميل التطبيق مع اتصال بالإنترنت.","bad")});
+}
 // [06] إنشاء ملفات PDF
 function exportPdf(){
   if(noData())return;
-  if(!window.html2canvas||!window.jspdf){say("xmsg","مكتبة الـPDF لم تُحمّل","bad");return}
+  if(!window.html2canvas||!window.jspdf){say("xmsg","جاري تحميل مكتبات PDF…");Promise.resolve(window.salaryLibsReady).then(function(){if(window.html2canvas&&window.jspdf)exportPdfReady();else say("xmsg","تعذر تحميل مكتبات PDF من مصادر الإنترنت. تأكد من الاتصال ثم أعد المحاولة.","bad")});return}
+  exportPdfReady();
+}
+function exportPdfReady(){
+  if(noData())return;
   var preview=window.open("about:blank","_blank");
   say("xmsg","جاري تجهيز معاينة الـPDF…");
   var gs=fgrp(),per=17,pages=Math.ceil(gs.length/per),t=sums(gs),i=0,host=document.createElement("div");
