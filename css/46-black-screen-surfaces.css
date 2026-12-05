@@ -114,3 +114,36 @@ body main section#t1 > div.card:not(.sprof){
   border-radius:0!important;
   padding:0!important;
 }
+
+
+/* توحيد جميع أسطح محتوى الأرشيف على الخلفية الأساسية: إزالة بطاقات الإحصائيات وصفوف القيود المنفصلة. */
+body main #t1 .stats > .stat,
+body main #t1 .wrap #arch tr:not(.sub),
+body main #t1 .wrap #arch tr.sub,
+body main #t1 .wrap #tot tr,
+body main #t1 .wrap #arch tr:not(.sub) td,
+body main #t1 .wrap #arch tr.sub td,
+body main #t1 .wrap #tot td {
+  background:transparent!important;
+  background-color:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+body main #t1 .stats > .stat {
+  border:0!important;
+  border-top:0!important;
+}
+body main #t1 .wrap #arch tr:not(.sub) {
+  padding:8px 0!important;
+  margin:0 0 8px!important;
+}
+body main #t1 .wrap #arch tr.sub {
+  padding:0!important;
+  margin:0!important;
+}
+body main #t1 .wrap #arch tr:not(.sub) td,
+body main #t1 .wrap #arch tr.sub td,
+body main #t1 .wrap #tot td {
+  border-bottom:1px solid #444!important;
+}
