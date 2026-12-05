@@ -828,10 +828,67 @@ main{
   <button type="button" data-t="2"><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></b>الموظفين</button>
 </nav>
 
-<!-- القسم 06: المكتبات الخارجية للتعامل مع Excel وPDF -->
-<script src="./node_modules/xlsx/dist/xlsx.full.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'"></script>
-<script src="./node_modules/html2canvas/dist/html2canvas.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'"></script>
-<script src="./node_modules/jspdf/dist/jspdf.umd.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'"></script>
+<!-- القسم 06: تحميل مكتبات Excel وPDF بمصادر احتياطية متعددة -->
+<script>
+(function(){
+  var specs=[
+    {key:"xlsx",test:function(){return !!window.XLSX},urls:[
+      "./node_modules/xlsx/dist/xlsx.full.min.js",
+      "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js",
+      "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js",
+      "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",
+      "https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js"
+    ]},
+    {key:"html2canvas",test:function(){return typeof window.html2canvas==="function"},urls:[
+      "./node_modules/html2canvas/dist/html2canvas.min.js",
+      "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+      "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
+      "https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js"
+    ]},
+    {key:"jspdf",test:function(){return !!(window.jspdf&&window.jspdf.jsPDF)},urls:[
+      "./node_modules/jspdf/dist/jspdf.umd.min.js",
+      "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js",
+      "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
+      "https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js"
+    ]}
+  ];
+  function loadOne(spec){
+    if(spec.test())return Promise.resolve(true);
+    var index=0;
+    function attempt(){
+      if(spec.test())return Promise.resolve(true);
+      if(index>=spec.urls.length)return Promise.reject(new Error("تعذر تحميل "+spec.key));
+      var src=spec.urls[index++],script=document.createElement("script"),settled=false;
+      return new Promise(function(resolve,reject){
+        var timer=setTimeout(function(){finish(false)},10000);
+        function finish(ok){
+          if(settled)return;settled=true;clearTimeout(timer);
+          script.onload=script.onerror=null;
+          if(ok&&spec.test())resolve(true);
+          else{script.remove();attempt().then(resolve,reject)}
+        }
+        script.src=src;
+        script.async=true;
+        script.onload=function(){finish(spec.test())};
+        script.onerror=function(){finish(false)};
+        document.head.appendChild(script);
+      });
+    }
+    return attempt();
+  }
+  window.salaryLibrariesLoaded=false;
+  window.salaryLibrariesReady=specs.reduce(function(chain,spec){
+    return chain.then(function(){return loadOne(spec)});
+  },Promise.resolve()).then(function(){
+    window.salaryLibrariesLoaded=true;
+    return true;
+  }).catch(function(error){
+    window.salaryLibrariesLoaded=false;
+    console.error("تعذر تحميل مكتبات التصدير:",error);
+    throw error;
+  });
+})();
+</script>
 <!-- الأقسام 04–07: النواة والحسابات والواجهات والتصدير وحفظ الرواتب -->
 <script>
 var KEY="salary_preview_v1",S={emps:[],rows:[],co:"GCC"},recv="لا",recvAmount=0,openG={};
