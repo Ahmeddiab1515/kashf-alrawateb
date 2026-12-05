@@ -515,13 +515,36 @@ table td{color:var(--tx)}
 
 
 <style id="remove-navigation-icon-container-background">
-/* Remove only the shared background panel behind the navigation icons.
-   Keep icon artwork, active-icon styling, spacing, sizing and click behavior unchanged. */
+/* Transparent navigation surface and icon tiles; preserve the active icon highlight. */
 nav[aria-label="التنقل الرئيسي"]{
   background:transparent!important;
-  box-shadow:none!important;
+  background-color:transparent!important;
+  background-image:none!important;
   border:0!important;
-  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+nav[aria-label="التنقل الرئيسي"] button,
+nav[aria-label="التنقل الرئيسي"] button.on{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+nav[aria-label="التنقل الرئيسي"] button b{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+nav[aria-label="التنقل الرئيسي"] button.on b{
+  background:linear-gradient(145deg,rgba(94,234,212,.48),rgba(13,148,136,.34))!important;
+  box-shadow:0 0 0 1px rgba(204,251,241,.34),0 0 17px rgba(45,212,191,.28),inset 0 1px 0 rgba(255,255,255,.34)!important;
+}
+@media(hover:hover) and (pointer:fine){
+  nav[aria-label="التنقل الرئيسي"] button:not(.on):hover{
+    background:transparent!important;
+  }
 }
 </style>
 
