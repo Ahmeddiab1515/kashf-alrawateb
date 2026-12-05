@@ -1,0 +1,20 @@
+
+:root{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){color-scheme:dark}
+}
+body :where(h1,h2,h3,h4,h5,h6,p,label,small,strong,b,span,em,i,th,td,li,a,summary,legend,output,figcaption,.muted,.hint,.description,.caption){
+  color:var(--tx)!important;
+}
+/* النص الأبيض فوق تدرج الرأس وشاشة البداية يظل واضحاً على خلفيته الداكنة */
+body .bar,
+body .bar :where(h1,h2,h3,h4,p,small,strong,b,span,a),
+body #splash,
+body #splash :where(h1,h2,h3,h4,p,small,strong,b,span),
+body #appHeaderQrButton{
+  color:#fff!important;
+}
+/* الحفاظ على ألوان أزرار الإجراءات المتوافقة مع خلفياتها */
+body button{color:var(--priTx)}
+body .go,body .clk button.eq{color:#fff!important}
