@@ -1498,6 +1498,7 @@ function apply(){
     var a=hx(c.color).join(",");r.style.setProperty("--head","rgba("+a+",.14)");r.style.setProperty("--net","rgba("+a+",.12)");
   }
   r.setAttribute("data-theme",c.darkMode===true?"dark":"light");
+  if(c.whiteBgApplied===true){c.bg="#eef3f7";delete c.whiteBgApplied;save()}
   if(c.bg&&c.darkMode!==true)r.style.setProperty("--bg",c.bg);
   var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content=c.darkMode===true?"#0e1519":"#0f766e";
   var f=c.font||"Tahoma";
