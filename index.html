@@ -2717,3 +2717,62 @@ body{background:linear-gradient(145deg,#064e3b 0%,#0f766e 55%,#042f2e 100%)!impo
   --head:#d1fae5!important;
 }
 </style>
+
+
+<!-- تنسيق ألوان الأرشيف والموظفين وإزالة الدرجات الرمادية من هذين التبويبين فقط -->
+<style id="archive-employees-green-polish">
+:root{
+  --mut:#28745f!important;
+  --bd:#a7d9c7!important;
+  --head:#d1fae5!important;
+}
+#t1,#t2{color:var(--tx)}
+#t1 .card,#t2 .card,
+#t1 #arch tr:not(.sub),
+#t1 #arch tr.sub,
+#t2 #elist .emp,
+#t2 .employees-overview-card{
+  border-color:#a7d9c7!important;
+}
+#t1 #arch tr:not(.sub){background:var(--card)!important}
+#t1 #arch tr.sub{background:var(--bg)!important}
+#t1 #tot tr{background:#d1fae5!important;color:#14532d!important}
+#t1 #arch td,#t1 #tot td{color:var(--tx)}
+#t1 #arch td small,
+#t1 #arch td:not(:first-child)::before,
+#t1 #arch tr.sub td:not(:first-child)::before,
+#t1 #tot td small{color:#28745f!important}
+#t1 #arch tr:not(.sub) td:first-child,
+#t1 #arch tr.sub td:first-child{border-bottom-color:#a7d9c7!important}
+#t2 .employees-heading h2,
+#t2 #elist .emp-name,
+#t2 #elist .emp-details .emp-section-title{color:var(--pri)!important}
+#t2 .employees-count{background:#dcfce7!important;color:#166534!important}
+#t2 .employees-search,
+#t2 .employees-overview-card,
+#t2 #elist .emp,
+#t2 #elist .emp-details,
+#t2 #elist .emp-stat,
+#t2 #elist .emp-record,
+#t2 #elist .employee-face-money{
+  border-color:#a7d9c7!important;
+}
+#t2 .employees-search,
+#t2 #elist .employee-face-money{background:var(--bg)!important}
+#t2 .employees-overview-card span,
+#t2 #elist .employee-company,
+#t2 #elist .employee-face-cell span,
+#t2 #elist .emp-summary,
+#t2 #elist .emp-stat-label,
+#t2 #elist .emp-record-label{color:#28745f!important}
+#t2 .employees-overview-card b,
+#t2 #elist .employee-face-cell b,
+#t2 #elist .emp-stat-value{color:#0f766e!important}
+#t2 .employees-overview-card.dues b,
+#t2 #elist .employee-face-cell.deductions b{color:#b45309!important}
+#t2 #elist .employee-face-cell.total{background:#d1fae5!important}
+#t2 #elist .employee-face-cell.total b{color:#166534!important}
+#t2 #elist .emp-stat-total{background:#ecfdf5!important;border-color:#0f766e!important}
+#t2 #elist .emp-record-cell{background:var(--card)!important}
+#t2 #elist .emp-photo-actions .x{color:#fff!important}
+</style>
