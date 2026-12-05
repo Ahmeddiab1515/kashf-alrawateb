@@ -2958,5 +2958,57 @@ body .go,body .clk button.eq{color:#fff!important}
   }
 }
 </style>
+
+<!-- ضبط إيقاع المسافات العام بين الشاشات دون تغيير المكونات أو الوظائف -->
+<style id="app-spacing-rhythm-final">
+:root{
+  --app-space-1:4px;
+  --app-space-2:8px;
+  --app-space-3:12px;
+  --app-space-4:16px;
+  --app-space-5:20px;
+}
+/* حواف ومسافات المحتوى الأساسية */
+main{padding:16px 14px 22px!important;box-sizing:border-box!important}
+.tab.on>.card{margin:0 0 var(--app-space-3)!important}
+.tab.on>.card>h2{margin:0 0 var(--app-space-3)!important}
+.tab.on .row{gap:var(--app-space-2)!important}
+/* شاشة الإدخال: إيقاع ثابت بين العنوان والأقسام والخانات */
+#t0 .entry-card{gap:var(--app-space-3)!important}
+#t0 .entry-intro{gap:var(--app-space-2)!important}
+#t0 .entry-section{margin-bottom:var(--app-space-4)!important}
+#t0 .entry-section h3{margin:0 0 var(--app-space-3)!important}
+#t0 .entry-grid{gap:var(--app-space-2) var(--app-space-3)!important}
+#t0 .entry-field label{margin:0 0 var(--app-space-2)!important}
+#t0 .entry-two{margin-top:var(--app-space-3)!important;gap:var(--app-space-2)!important}
+#t0 .entry-received{margin-top:var(--app-space-3)!important}
+#t0 .entry-received>label{margin-bottom:var(--app-space-2)!important}
+/* الأرشيف: الحفاظ على تصميم السجل مع توحيد الفواصل بين البطاقات */
+#t1 #arch{margin-top:0!important}
+#t1 #arch tr:not(.sub){margin-bottom:var(--app-space-3)!important;gap:var(--app-space-2)!important}
+#t1 #arch tr.sub{margin-bottom:var(--app-space-3)!important;gap:var(--app-space-2)!important}
+/* الموظفون: مسافات متناسقة بين العنوان والملخص والبطاقات والتفاصيل */
+#t2 .employees-heading{margin-bottom:var(--app-space-3)!important}
+#t2 .employees-overview{gap:var(--app-space-2)!important;margin-bottom:var(--app-space-4)!important}
+#t2 #elist{gap:var(--app-space-3)!important}
+#t2 #elist .emp{gap:var(--app-space-2)!important}
+#t2 #elist .emp-details{margin-top:var(--app-space-2)!important;padding:var(--app-space-3)!important}
+#t2 #elist .emp-section-title{margin:var(--app-space-3) 0 var(--app-space-2)!important}
+#t2 #elist .emp-stats{gap:var(--app-space-2)!important}
+#t2 #elist .emp-records{gap:var(--app-space-3)!important}
+#t2 #elist .emp-record-head{gap:var(--app-space-2)!important;margin-bottom:var(--app-space-2)!important}
+#t2 #elist .emp-detail-actions{gap:var(--app-space-2)!important;margin-top:var(--app-space-3)!important}
+/* إعدادات التطبيق: توحيد المسافات بين صفوف وعناصر الإعدادات دون تغيير أحجام التحكم */
+#t3 .card{margin-bottom:var(--app-space-3)!important}
+#t3 .row{gap:var(--app-space-2)!important}
+/* نوافذ التطبيق: مسافات داخلية متوازنة مع بقاء أحجامها ووظائفها كما هي */
+.qr-overlay,.clc{box-sizing:border-box}
+@media(max-width:380px){
+  main{padding:13px 11px 20px!important}
+  #t0 .entry-card{gap:var(--app-space-3)!important}
+  #t0 .entry-grid{gap:var(--app-space-2)!important}
+  #t2 #elist{gap:var(--app-space-3)!important}
+}
+</style>
 </body>
 </html>
