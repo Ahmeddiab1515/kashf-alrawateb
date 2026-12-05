@@ -79,3 +79,13 @@ body main #t1 #arch tr.sub td::before{
 }
 
 /* الموظفون: الخلفية الرئيسية فقط كما تم الاتفاق سابقًا؛ الرأس وشريط الأيقونات مستثنيان. */
+
+/* تفاصيل القيود: إزالة طبقة الخلفية السوداء مع الإبقاء على إطار المربع */
+body main #t1 #arch tr.sub{
+  background:transparent!important;
+  background-color:transparent!important;
+}
+body main #t1 #arch tr.sub td{
+  background:transparent!important;
+  background-color:transparent!important;
+}
