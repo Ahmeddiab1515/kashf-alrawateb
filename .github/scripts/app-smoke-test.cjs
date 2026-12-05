@@ -49,6 +49,33 @@ const server = http.createServer((req, res) => {
     if (pageErrors.length) throw new Error("Browser JavaScript errors: " + pageErrors.join(" | "));
     if (failedLocalResponses.length) throw new Error("Local asset HTTP errors: " + JSON.stringify(failedLocalResponses));
 
+    // Verify the fixed black default and the only two supported background choices.
+    const initialTheme = await page.evaluate(() => ({
+      background: getComputedStyle(document.body).backgroundColor,
+      theme: document.documentElement.getAttribute("data-theme")
+    }));
+    if (initialTheme.background !== "rgb(17, 17, 17)" || initialTheme.theme !== "dark") {
+      throw new Error("The app did not start with a black background: " + JSON.stringify(initialTheme));
+    }
+    await page.locator('nav button[data-t="3"]').click();
+    await page.locator("#appThemesToggle").click();
+    if (await page.locator("#darkModeToggle").count()) throw new Error("The dark mode control is still present.");
+    if (await page.getByText("الوضع الليلي", { exact: false }).count()) throw new Error("The dark mode label is still visible.");
+    const choices = await page.locator("#bgChoices button[data-bg]").evaluateAll(els => els.map(el => el.getAttribute("data-bg")));
+    if (JSON.stringify(choices) !== JSON.stringify(["#111111", "#064e3b"])) {
+      throw new Error("Background choices are not limited to black and green: " + JSON.stringify(choices));
+    }
+    await page.locator('#bgChoices button[data-bg="#064e3b"]').click();
+    const greenTheme = await page.evaluate(() => ({ background: getComputedStyle(document.body).backgroundColor, theme: document.documentElement.getAttribute("data-theme") }));
+    if (greenTheme.background !== "rgb(6, 78, 59)" || greenTheme.theme !== "light") {
+      throw new Error("Green background selection failed: " + JSON.stringify(greenTheme));
+    }
+    await page.locator('#bgChoices button[data-bg="#111111"]').click();
+    const blackTheme = await page.evaluate(() => ({ background: getComputedStyle(document.body).backgroundColor, theme: document.documentElement.getAttribute("data-theme") }));
+    if (blackTheme.background !== "rgb(17, 17, 17)" || blackTheme.theme !== "dark") {
+      throw new Error("Black background selection failed: " + JSON.stringify(blackTheme));
+    }
+
     // Exercise real navigation and the employee add/search workflow in an isolated browser context.
     await page.locator('nav button[data-t="2"]').click();
     if (!(await page.locator('nav button[data-t="2"]').evaluate(el => el.classList.contains("on")))) {
