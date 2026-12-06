@@ -1,0 +1,53 @@
+/* Glossy liquid-glass treatment for the employee search field only. Search behavior and layout remain unchanged. */
+html body main section#t2.tab .employees-list-card .employees-search,
+html body main section#t2.tab .employees-list-card .employees-search:hover,
+html body main section#t2.tab .employees-list-card .employees-search:focus-within {
+  position:relative!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  background:rgba(255,255,255,.095)!important;
+  background-color:rgba(255,255,255,.095)!important;
+  background-image:linear-gradient(135deg,rgba(255,255,255,.25) 0%,rgba(255,255,255,.075) 42%,rgba(34,197,94,.10) 78%,rgba(255,255,255,.045) 100%)!important;
+  border:1px solid rgba(134,239,172,.82)!important;
+  border-radius:15px!important;
+  -webkit-backdrop-filter:blur(16px) saturate(180%)!important;
+  backdrop-filter:blur(16px) saturate(180%)!important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.08),0 4px 15px rgba(0,0,0,.25),0 0 12px rgba(34,197,94,.10)!important;
+}
+html body main section#t2.tab .employees-list-card .employees-search::before {
+  content:""!important;
+  position:absolute!important;
+  inset:1px 1px auto!important;
+  height:48%!important;
+  border-radius:13px 13px 50% 50%!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0))!important;
+  pointer-events:none!important;
+  z-index:-1!important;
+}
+html body main section#t2.tab .employees-list-card .employees-search > span {
+  color:rgba(187,247,208,.98)!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.4)!important;
+}
+html body main section#t2.tab .employees-list-card .employees-search input#employeesSearch,
+html body main section#t2.tab .employees-list-card .employees-search input#employeesSearch:hover,
+html body main section#t2.tab .employees-list-card .employees-search input#employeesSearch:focus,
+html body main section#t2.tab .employees-list-card .employees-search input#employeesSearch:active {
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  caret-color:#fff!important;
+  outline:none!important;
+}
+html body main section#t2.tab .employees-list-card .employees-search input#employeesSearch::placeholder {
+  color:rgba(255,255,255,.72)!important;
+  -webkit-text-fill-color:rgba(255,255,255,.72)!important;
+  opacity:1!important;
+}
+html body main section#t2.tab .employees-list-card .employees-search:focus-within {
+  border-color:rgba(187,247,208,.98)!important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.38),0 0 0 2px rgba(34,197,94,.13),0 5px 17px rgba(0,0,0,.28),0 0 14px rgba(34,197,94,.18)!important;
+}
