@@ -42,9 +42,10 @@
 }
 #appHeaderQrButton svg{width:19px;height:19px;fill:currentColor}
 #appHeaderQrOverlay{position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:18px}
-#appHeaderQrOverlay .app-header-qr-panel{width:min( min(100%,340px), 340px);background:#fff;color:#000;border-radius:18px;padding:18px;text-align:center;box-shadow:0 14px 45px rgba(0,0,0,.28)}
-#appHeaderQrOverlay h2{font-size:17px;margin:4px 0 12px;color:#000!important}
-#appHeaderQrOverlay .app-header-qr-code{display:flex;justify-content:center;align-items:center;min-height:250px;background:#fff;padding:8px;border-radius:12px}
+#appHeaderQrOverlay .app-header-qr-panel{width:min(min(100%,340px),340px);background:#202124;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px;text-align:center;box-shadow:0 14px 45px rgba(0,0,0,.55)}
+#appHeaderQrOverlay h2{font-size:17px;margin:4px 0 12px;color:#fff!important}
+#appHeaderQrOverlay .app-header-qr-code{display:flex;justify-content:center;align-items:center;min-height:250px;background:#202124;padding:8px;border-radius:12px}
 #appHeaderQrOverlay .app-header-qr-code canvas,#appHeaderQrOverlay .app-header-qr-code img{width:240px!important;height:240px!important;max-width:100%;object-fit:contain}
-#appHeaderQrOverlay .app-header-qr-close{margin-top:12px;min-width:110px;background:#e6f4ef;color:#000}
-#appHeaderQrOverlay .app-header-qr-error{font-size:13px;color:#000!important;line-height:1.6}
+#appHeaderQrOverlay .app-header-qr-close{margin-top:12px;min-width:48px;min-height:44px;padding:4px 14px;background:rgba(255,255,255,.12);color:#fff!important;border:1px solid rgba(255,255,255,.7);border-radius:12px;font-size:28px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+#appHeaderQrOverlay .app-header-qr-close:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#appHeaderQrOverlay .app-header-qr-error{font-size:13px;color:#fff!important;line-height:1.6}
