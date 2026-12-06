@@ -208,3 +208,23 @@ html body main section#t0.tab.on {
   background-color:#111111!important;
   background-image:none!important;
 }
+
+
+/* توحيد الخلفية الرئيسية لكل شاشات التطبيق على الأسود الفحمي في جميع السمات */
+:root,
+:root[data-theme="light"],
+:root[data-theme="dark"] {
+  --bg:#111111!important;
+}
+html body,
+html body main,
+html body main section#t0.tab,
+html body main section#t0.tab.on,
+html body main section#t1.tab,
+html body main section#t1.tab.on,
+html body main section#t2.tab,
+html body main section#t2.tab.on {
+  background:#111111!important;
+  background-color:#111111!important;
+  background-image:none!important;
+}
