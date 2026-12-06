@@ -162,6 +162,25 @@ const server = http.createServer((req, res) => {
     }
     const testEmployee = "Browser Smoke Employee";
     await page.locator("#newName").fill(testEmployee);
+    const addEmployeeButtonStyle = await page.locator("#addEmp").evaluate(el => {
+      const style = getComputedStyle(el);
+      return {
+        background: style.backgroundColor,
+        backgroundImage: style.backgroundImage,
+        borderColor: style.borderTopColor,
+        borderRadius: style.borderTopLeftRadius,
+        blur: style.backdropFilter || style.webkitBackdropFilter,
+        color: style.color
+      };
+    });
+    if (addEmployeeButtonStyle.background !== "rgba(255, 255, 255, 0.055)" ||
+        !addEmployeeButtonStyle.backgroundImage.includes("linear-gradient") ||
+        addEmployeeButtonStyle.borderColor !== "rgba(34, 197, 94, 0.72)" ||
+        addEmployeeButtonStyle.borderRadius !== "13px" ||
+        !addEmployeeButtonStyle.blur.startsWith("blur(9px)") ||
+        addEmployeeButtonStyle.color !== "rgb(255, 255, 255)") {
+      throw new Error("Add Employee button is not using the requested glass style: " + JSON.stringify(addEmployeeButtonStyle));
+    }
     const addEmployeeFieldStyle = await page.locator("#newName").evaluate(el => {
       const style = getComputedStyle(el);
       return {
