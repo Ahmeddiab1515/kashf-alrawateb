@@ -127,10 +127,12 @@ html body #t3 button {
 
 
 /* Archive only: stronger, clearly visible liquid-glass treatment for the four requested summary tiles. */
+html body main section#t1.tab .stats > .stat:has(> b#sCnt),
 html body main section#t1.tab .stats > .stat:has(> b#sSal),
 html body main section#t1.tab .stats > .stat:has(> b#sAdv),
 html body main section#t1.tab .stats > .stat:has(> b#sNet),
-html body main section#t1.tab .stats > .stat:has(> b#sRec) {
+html body main section#t1.tab .stats > .stat:has(> b#sRec),
+html body main section#t1.tab .stats > .stat:has(> b#sPend) {
   background:rgba(210,255,231,.105)!important;
   background-image:
     linear-gradient(145deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.105) 38%,rgba(34,197,94,.13) 100%),
@@ -146,14 +148,18 @@ html body main section#t1.tab .stats > .stat:has(> b#sRec) {
     0 0 13px rgba(74,222,128,.13)!important;
   background-clip:padding-box!important;
 }
+html body main section#t1.tab .stats > .stat:has(> b#sCnt) small,
 html body main section#t1.tab .stats > .stat:has(> b#sSal) small,
 html body main section#t1.tab .stats > .stat:has(> b#sAdv) small,
 html body main section#t1.tab .stats > .stat:has(> b#sNet) small,
 html body main section#t1.tab .stats > .stat:has(> b#sRec) small,
+html body main section#t1.tab .stats > .stat:has(> b#sPend) small,
+html body main section#t1.tab .stats > .stat:has(> b#sCnt) b,
 html body main section#t1.tab .stats > .stat:has(> b#sSal) b,
 html body main section#t1.tab .stats > .stat:has(> b#sAdv) b,
 html body main section#t1.tab .stats > .stat:has(> b#sNet) b,
-html body main section#t1.tab .stats > .stat:has(> b#sRec) b {
+html body main section#t1.tab .stats > .stat:has(> b#sRec) b,
+html body main section#t1.tab .stats > .stat:has(> b#sPend) b {
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
   text-shadow:0 1px 3px rgba(0,0,0,.38)!important;
