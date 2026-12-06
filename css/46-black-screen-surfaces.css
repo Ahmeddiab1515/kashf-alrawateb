@@ -199,3 +199,12 @@ html body main section#t1.tab #tot tr td {
   background-color:transparent!important;
   background-image:none!important;
 }
+
+
+/* شاشة الإدخال: خلفية رئيسية أسود فحمي في الوضعين الفاتح والداكن */
+html body main section#t0.tab,
+html body main section#t0.tab.on {
+  background:#111111!important;
+  background-color:#111111!important;
+  background-image:none!important;
+}
