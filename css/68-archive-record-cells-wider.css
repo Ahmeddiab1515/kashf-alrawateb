@@ -186,12 +186,13 @@ html body main section#t1.tab #arch tr.sub td:first-child button {
     padding:7px 3px!important;
     font-size:10px!important;
   }
-  html body main section#t1.tab #arch tr.sub td:nth-child(2),
-  html body main section#t1.tab #arch tr.sub td:nth-child(3),
-  html body main section#t1.tab #arch tr.sub td:nth-child(4),
-  html body main section#t1.tab #arch tr.sub td:nth-child(5) {
-    width:17.75%!important;
-  }
+  /* Detail rows must use the SAME five table tracks as the employee/header rows.
+     A table cannot have a different column width for each row. */
+  html body main section#t1.tab #arch tr.sub td:nth-child(1) { width:29%!important; }
+  html body main section#t1.tab #arch tr.sub td:nth-child(2) { width:16%!important; }
+  html body main section#t1.tab #arch tr.sub td:nth-child(3) { width:13%!important; }
+  html body main section#t1.tab #arch tr.sub td:nth-child(4) { width:13%!important; }
+  html body main section#t1.tab #arch tr.sub td:nth-child(5) { width:29%!important; }
   html body main section#t1.tab #arch tr.sub td:first-child > div {
     gap:5px!important;
     margin-top:7px!important;
