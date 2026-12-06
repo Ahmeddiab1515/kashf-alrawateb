@@ -1,0 +1,35 @@
+/* تناسق المسافة بين الإطار الخارجي والمحتوى في جميع شاشات التطبيق */
+*,*::before,*::after{box-sizing:border-box}
+.tab.on>.card,
+.tab.on>.entry-card,
+.tab.on>.entry-section,
+.tab.on>.employees-list-card,
+.tab.on>#sprof{
+  padding:14px!important;
+}
+.tab.on>.card>*,
+.tab.on>.entry-card>*,
+.tab.on>.entry-section>*,
+.tab.on>.employees-list-card>*{
+  min-width:0;
+}
+.tab.on .stat,
+.tab.on .employees-overview-card{
+  padding:12px!important;
+}
+.tab.on .entry-section{
+  margin-bottom:16px!important;
+}
+.tab.on .wrap{
+  max-width:100%;
+  overflow-x:auto;
+}
+@media(max-width:380px){
+  .tab.on>.card,
+  .tab.on>.entry-card,
+  .tab.on>.entry-section,
+  .tab.on>.employees-list-card,
+  .tab.on>#sprof{padding:12px!important}
+  .tab.on .stat,
+  .tab.on .employees-overview-card{padding:10px!important}
+}
