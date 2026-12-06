@@ -37,7 +37,7 @@ const SHELL = [
   "./css/51-employees-search-no-yellow-focus.css",
   "./css/52-employees-add-name-no-yellow.css",
   "./css/53-employees-remove-company-and-add-panels-frame.css",
-  "./css/54-employees-company-input-green-border.css",
+  "./css/54-employees-company-input-green-borders.css",
   "./css/55-all-app-fields-green-borders.css",
   "./css/56-employees-add-button-glass.css",
   "./css/57-employees-company-input-glass.css",
