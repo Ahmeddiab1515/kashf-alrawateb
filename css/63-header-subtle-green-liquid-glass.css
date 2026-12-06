@@ -1,0 +1,29 @@
+/* Subtle green liquid-glass treatment for the existing top header only. */
+.bar{
+  background:linear-gradient(135deg,
+    rgba(15,118,110,.28) 0%,
+    rgba(20,184,166,.18) 48%,
+    rgba(15,118,110,.22) 100%)!important;
+  color:#fff!important;
+  -webkit-backdrop-filter:blur(22px) saturate(165%)!important;
+  backdrop-filter:blur(22px) saturate(165%)!important;
+  border:1px solid rgba(255,255,255,.24)!important;
+  border-top:0!important;
+  box-shadow:
+    0 8px 28px rgba(4,45,38,.18),
+    inset 0 1px 0 rgba(255,255,255,.34),
+    inset 0 -1px 0 rgba(255,255,255,.10)!important;
+}
+.bar::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(115deg,
+    rgba(255,255,255,.16) 0%,
+    rgba(255,255,255,.045) 34%,
+    transparent 66%);
+}
+.bar{isolation:isolate;position:sticky}
+.bar>*{position:relative;z-index:1}
