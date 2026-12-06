@@ -141,3 +141,65 @@ html body main section#t1.tab #arch td {
     overflow-wrap:anywhere!important;
   }
 }
+
+
+/* Detail records only: clearer independent cells and balanced mobile proportions. */
+html body main section#t1.tab #arch tr.sub td {
+  min-height:58px!important;
+  padding:9px 6px!important;
+  vertical-align:middle!important;
+  text-align:center!important;
+  line-height:1.4!important;
+  font-size:12px!important;
+  color:#fff!important;
+  overflow-wrap:anywhere!important;
+  white-space:normal!important;
+  border:1px solid rgba(134,239,172,.62)!important;
+  border-radius:12px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 60%,rgba(34,197,94,.07))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 3px 9px rgba(0,0,0,.14)!important;
+}
+html body main section#t1.tab #arch tr.sub td:first-child {
+  font-size:11px!important;
+  line-height:1.35!important;
+}
+html body main section#t1.tab #arch tr.sub td:first-child small {
+  color:rgba(255,255,255,.78)!important;
+  font-size:10px!important;
+}
+html body main section#t1.tab #arch tr.sub td:first-child button {
+  border-radius:9px!important;
+  border:1px solid rgba(134,239,172,.55)!important;
+  background:rgba(255,255,255,.09)!important;
+  color:#fff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15)!important;
+}
+@media(max-width:600px) {
+  html body main section#t1.tab #arch tr.sub td {
+    min-height:52px!important;
+    padding:8px 3px!important;
+    font-size:10.5px!important;
+    line-height:1.35!important;
+  }
+  html body main section#t1.tab #arch tr.sub td:first-child {
+    width:29%!important;
+    padding:7px 3px!important;
+    font-size:10px!important;
+  }
+  html body main section#t1.tab #arch tr.sub td:nth-child(2),
+  html body main section#t1.tab #arch tr.sub td:nth-child(3),
+  html body main section#t1.tab #arch tr.sub td:nth-child(4),
+  html body main section#t1.tab #arch tr.sub td:nth-child(5) {
+    width:17.75%!important;
+  }
+  html body main section#t1.tab #arch tr.sub td:first-child > div {
+    gap:5px!important;
+    margin-top:7px!important;
+  }
+  html body main section#t1.tab #arch tr.sub td:first-child button {
+    min-height:25px!important;
+    padding:5px 2px!important;
+    font-size:9px!important;
+    line-height:1.25!important;
+  }
+}
