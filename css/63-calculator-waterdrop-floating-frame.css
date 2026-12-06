@@ -1,0 +1,58 @@
+/* Floating calculator: keep the calculator glyph unchanged; style only its outer glass-drop frame. */
+.fab{
+  position:fixed!important;
+  bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;
+  inset-inline-end:16px!important;
+  width:56px!important;
+  height:60px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#fff!important;
+  z-index:90!important;
+  isolation:isolate;
+  overflow:visible!important;
+}
+.fab::before{
+  content:"";
+  position:absolute;
+  inset:2px 3px 1px;
+  z-index:-1;
+  pointer-events:none;
+  border-radius:52% 48% 58% 42% / 35% 39% 61% 65%;
+  background:
+    radial-gradient(ellipse at 28% 18%,rgba(255,255,255,.62),transparent 34%),
+    linear-gradient(145deg,rgba(255,255,255,.34),rgba(94,234,212,.20) 42%,rgba(99,102,241,.30) 100%);
+  border:1px solid rgba(255,255,255,.68);
+  -webkit-backdrop-filter:blur(12px) saturate(165%);
+  backdrop-filter:blur(12px) saturate(165%);
+  box-shadow:
+    inset 1px 1px 2px rgba(255,255,255,.58),
+    inset -2px -3px 7px rgba(15,23,42,.20),
+    0 7px 18px rgba(0,0,0,.28),
+    0 0 12px rgba(110,231,220,.20);
+}
+.fab::after{
+  content:"";
+  position:absolute;
+  inset:7px 10px auto;
+  height:12px;
+  z-index:-1;
+  pointer-events:none;
+  border-radius:50%;
+  background:linear-gradient(180deg,rgba(255,255,255,.56),rgba(255,255,255,0));
+  filter:blur(1px);
+}
+.fab svg{
+  position:relative;
+  z-index:1;
+  width:26px!important;
+  height:26px!important;
+  flex:none;
+}
+.fab:active{transform:scale(.94)!important}
+@media(prefers-reduced-motion:no-preference){
+  .fab{transition:transform .18s ease,filter .18s ease}
+}
