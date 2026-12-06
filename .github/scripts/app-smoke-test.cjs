@@ -108,8 +108,8 @@ const server = http.createServer((req, res) => {
         border: getComputedStyle(el).borderTopColor
       }))
     );
-    if (!archiveGlass.length || archiveGlass.some(item => !item.blur.includes("blur") || !item.background.includes("rgba"))) {
-      throw new Error("Archive cards/cells are not using translucent glass surfaces: " + JSON.stringify(archiveGlass));
+    if (!archiveGlass.length || archiveGlass.some(item => item.background !== "rgba(0, 0, 0, 0)" || item.blur !== "none")) {
+      throw new Error("Archive cards/cells must be transparent with no glass blur: " + JSON.stringify(archiveGlass));
     }
     if (archiveScreenBackground !== "rgb(17, 17, 17)") throw new Error("Archive screen background is not charcoal: " + archiveScreenBackground);
     const archiveStats = await page.locator('#t1 .stats > .stat').evaluateAll(cards =>
