@@ -1,7 +1,7 @@
-/* Floating calculator: keep the calculator glyph unchanged; style only its outer glass-drop frame. */
+/* Floating calculator: keep the original calculator glyph; style only its outer glass-drop frame. */
 .fab{
   position:fixed!important;
-  bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;
+  bottom:calc(140px + env(safe-area-inset-bottom,0px))!important;
   inset-inline-end:16px!important;
   width:56px!important;
   height:60px!important;
@@ -51,6 +51,11 @@
   width:26px!important;
   height:26px!important;
   flex:none;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.8!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
 }
 .fab:active{transform:scale(.94)!important}
 @media(prefers-reduced-motion:no-preference){
