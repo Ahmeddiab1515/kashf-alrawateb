@@ -101,6 +101,16 @@ const server = http.createServer((req, res) => {
     // Verify archive statistics sit directly on the charcoal archive screen, with no gray card fill.
     await page.locator('nav button[data-t="1"]').click();
     const archiveScreenBackground = await page.locator("#t1").evaluate(el => getComputedStyle(el).backgroundColor);
+    const archiveGlass = await page.locator('#t1 .stats > .stat, #t1 .archive-actions > .archive-action, #t1 .wrap tbody td').evaluateAll(els =>
+      els.slice(0, 12).map(el => ({
+        background: getComputedStyle(el).backgroundColor,
+        blur: getComputedStyle(el).backdropFilter || getComputedStyle(el).webkitBackdropFilter,
+        border: getComputedStyle(el).borderTopColor
+      }))
+    );
+    if (!archiveGlass.length || archiveGlass.some(item => !item.blur.includes("blur") || !item.background.includes("rgba"))) {
+      throw new Error("Archive cards/cells are not using translucent glass surfaces: " + JSON.stringify(archiveGlass));
+    }
     if (archiveScreenBackground !== "rgb(17, 17, 17)") throw new Error("Archive screen background is not charcoal: " + archiveScreenBackground);
     const archiveStats = await page.locator('#t1 .stats > .stat').evaluateAll(cards =>
       cards.map(card => getComputedStyle(card).backgroundColor)
