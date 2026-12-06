@@ -96,15 +96,15 @@ const server = http.createServer((req, res) => {
       throw new Error("Black background selection failed: " + JSON.stringify(blackTheme));
     }
 
-    // Verify the archive statistics use the same dark-gray surface as the archive screen.
+    // Verify archive statistics sit directly on the charcoal archive screen, with no gray card fill.
     await page.locator('nav button[data-t="1"]').click();
     const archiveScreenBackground = await page.locator("#t1").evaluate(el => getComputedStyle(el).backgroundColor);
     if (archiveScreenBackground !== "rgb(17, 17, 17)") throw new Error("Archive screen background is not charcoal: " + archiveScreenBackground);
     const archiveStats = await page.locator('#t1 .stats > .stat').evaluateAll(cards =>
       cards.map(card => getComputedStyle(card).backgroundColor)
     );
-    if (archiveStats.length !== 6 || archiveStats.some(color => color !== "rgb(51, 51, 51)")) {
-      throw new Error("Archive statistic cards are not all dark gray (#333333): " + JSON.stringify(archiveStats));
+    if (archiveStats.length !== 6 || archiveStats.some(color => color !== "rgba(0, 0, 0, 0)")) {
+      throw new Error("Archive statistic cards still have a separate background instead of showing the charcoal screen: " + JSON.stringify(archiveStats));
     }
 
     // Exercise real navigation and the employee add/search workflow in an isolated browser context.
