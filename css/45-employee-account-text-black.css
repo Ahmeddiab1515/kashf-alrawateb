@@ -1,5 +1,6 @@
-
-#t2 #elist .emp-details,
-#t2 #elist .emp-details *{
-  color:var(--tx)!important;
+/* كشف حساب الموظف: اجعل نصوص تفاصيل الحساب سوداء لزيادة وضوحها داخل الخلايا الزجاجية. */
+html body main section#t2.tab #elist .emp-details,
+html body main section#t2.tab #elist .emp-details * {
+  color:#000000!important;
+  -webkit-text-fill-color:#000000!important;
 }
