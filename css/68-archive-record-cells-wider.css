@@ -73,11 +73,11 @@ html body main section#t1.tab #arch td {
   html body main section#t1.tab .wrap th,
   html body main section#t1.tab #arch td {
     box-sizing:border-box!important;
-    padding:5px 2px!important;
+    padding:3px 2px!important;
     font-size:9px!important;
-    line-height:1.15!important;
+    line-height:1.1!important;
     height:auto!important;
-    min-height:30px!important;
+    min-height:25px!important;
     vertical-align:middle!important;
     text-align:center!important;
     white-space:normal!important;
@@ -85,7 +85,7 @@ html body main section#t1.tab #arch td {
     word-break:normal!important;
   }
   html body main section#t1.tab #arch tr.sub td {
-    padding:4px 2px!important;
+    padding:3px 2px!important;
     font-size:9px!important;
     line-height:1.15!important;
   }
@@ -98,8 +98,8 @@ html body main section#t1.tab #arch td {
     margin-top:3px!important;
   }
   html body main section#t1.tab #arch tr.sub td:first-child button {
-    padding:4px 5px!important;
-    min-height:24px!important;
+    padding:3px 4px!important;
+    min-height:21px!important;
     font-size:9px!important;
     line-height:1.1!important;
   }
