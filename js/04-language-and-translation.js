@@ -593,7 +593,6 @@ var sec=document.createElement("section");sec.className="tab";sec.id="t3";
 sec.innerHTML='<div class="card" id="appThemesCard"><button type="button" id="appThemesToggle" aria-expanded="false" style="width:100%;text-align:center">سمات التطبيق</button><div id="appThemesPanel" hidden style="margin-top:14px">'
 +'<div class="card"><button type="button" id="langFontToggle" style="width:100%;text-align:center">اللغة والخط</button><div id="langFontPanel" hidden style="margin-top:14px"><h2>اللغة</h2><div class="seg"><button type="button" id="lAr">العربية</button><button type="button" id="lEn">English</button></div><h2 style="margin-top:16px">الخط</h2><select id="fSel"></select></div></div>'
 +'<div class="card"><h2>شعار التطبيق</h2><div class="row" style="align-items:center"><img id="logoPrev" class="av big" alt=""><label class="up">رفع شعار<input id="logoIn" type="file" accept="image/*" hidden></label><button type="button" id="logoRst" class="x">إعادة ضبط</button></div><p class="note" data-help-text>الشعار بيظهر جوه التطبيق، وأيقونة الشاشة الرئيسية بتتغير من إعدادات الجهاز.</p></div>'
-+'<div class="card"><h2>ألوان التطبيق</h2><label>اللون الأساسي</label><div class="sw" id="sw"></div><input id="cPri" type="color"><label>خلفية التطبيق</label><div id="bgChoices" class="seg" role="group" aria-label="اختيار خلفية التطبيق"><button type="button" data-bg="#111111">أسود</button><button type="button" data-bg="#064e3b">أخضر</button></div><div style="margin-top:12px"><button type="button" id="cRst" class="x">إعادة ضبط</button></div></div>'
 +'</div></div>'
 +'<p class="note" data-help-text style="text-align:center">صورة العامل بتتحفظ في المتصفح، وبتظهر في تبويب الموظفين والأرشيف.</p>';
 document.querySelector("main").appendChild(sec);
@@ -604,7 +603,6 @@ var helpControl=document.getElementById("helpTextToggle");helpControl.onchange=f
 applyHelpText();
 var nb=document.createElement("button");nb.type="button";nb.dataset.t="3";nb.innerHTML="<b>⚙️</b>الإعدادات";nb.onclick=function(){showTab(3)};document.querySelector("nav").appendChild(nb);
 FONTS.forEach(function(f){var o=document.createElement("option");o.value=f[1];o.textContent=f[0];document.getElementById("fSel").appendChild(o)});
-SW.forEach(function(c){var b=document.createElement("button");b.type="button";b.style.background=c;b.onclick=function(){S.cfg.color=c;save();apply()};document.getElementById("sw").appendChild(b)});
 function g(i){return document.getElementById(i)}
 g("appThemesToggle").onclick=function(){var panel=g("appThemesPanel"),open=panel.hidden;panel.hidden=!open;g("appThemesToggle").setAttribute("aria-expanded",open?"true":"false")};
 g("langFontToggle").onclick=function(){g("langFontPanel").hidden=!g("langFontPanel").hidden};
@@ -612,10 +610,6 @@ g("langFontToggle").onclick=function(){g("langFontPanel").hidden=!g("langFontPan
 g("lAr").onclick=function(){S.cfg.lang="ar";save();apply()};g("lEn").onclick=function(){S.cfg.lang="en";save();apply()};
 g("logoIn").onchange=function(){var f=this.files[0];if(f)img2url(f,128,"image/png",function(u){S.cfg.logo=u;save();apply()})};
 g("logoRst").onclick=function(){delete S.cfg.logo;save();apply()};
-g("cPri").oninput=function(){S.cfg.color=this.value;save();apply()};
-
-document.querySelectorAll("#bgChoices [data-bg]").forEach(function(b){b.onclick=function(){S.cfg.bg=b.getAttribute("data-bg");save();apply()}});
-g("cRst").onclick=function(){delete S.cfg.color;S.cfg.bg="#111111";delete S.cfg.darkMode;save();apply()};
 g("fSel").onchange=function(){S.cfg.font=this.value;save();apply()};
 function av(n,sm){var k=nk(n),p=S.photos[k],i=document.createElement(p?"img":"span");i.className="av"+(sm?" sm":"");if(p){i.src=p;i.alt=""}else i.textContent=(n.trim()[0]||"?");return i}
 function photoBtn(n){
