@@ -1,5 +1,5 @@
 /* Same-origin offline shell for the payroll app. Keep this list in sync with index.html assets. */
-const CACHE = "kashf-alrawateb-shell-v29";
+const CACHE = "kashf-alrawateb-shell-v30";
 const SHELL = [
   "./",
   "./index.html",
@@ -42,6 +42,7 @@ const SHELL = [
   "./css/56-employees-add-button-glass.css",
   "./css/57-employees-company-input-glass.css",
   "./css/58-employees-qr-pdf-buttons-glossy-glass.css",
+  "./css/59-employees-search-glossy-glass.css",
   "./js/01-library-loader.js",
   "./js/02-payroll-core.js",
   "./js/03-app-brand-assets.js",
