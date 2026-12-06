@@ -71,6 +71,8 @@ const server = http.createServer((req, res) => {
     if (initialTheme.background !== "rgb(17, 17, 17)" || initialTheme.theme !== "dark") {
       throw new Error("The app did not start with a black background: " + JSON.stringify(initialTheme));
     }
+    const entryScreenBackground = await page.locator("#t0").evaluate(el => getComputedStyle(el).backgroundColor);
+    if (entryScreenBackground !== "rgb(17, 17, 17)") throw new Error("Entry screen background is not charcoal: " + entryScreenBackground);
     if (await page.locator("#firstBackupPrompt").count()) {
       await page.locator("#skipOldBackup").click();
       await page.locator("#firstBackupPrompt").waitFor({ state: "hidden", timeout: 5000 });
@@ -96,6 +98,8 @@ const server = http.createServer((req, res) => {
 
     // Verify the archive statistics use the same dark-gray surface as the archive screen.
     await page.locator('nav button[data-t="1"]').click();
+    const archiveScreenBackground = await page.locator("#t1").evaluate(el => getComputedStyle(el).backgroundColor);
+    if (archiveScreenBackground !== "rgb(17, 17, 17)") throw new Error("Archive screen background is not charcoal: " + archiveScreenBackground);
     const archiveStats = await page.locator('#t1 .stats > .stat').evaluateAll(cards =>
       cards.map(card => getComputedStyle(card).backgroundColor)
     );
@@ -105,6 +109,8 @@ const server = http.createServer((req, res) => {
 
     // Exercise real navigation and the employee add/search workflow in an isolated browser context.
     await page.locator('nav button[data-t="2"]').click();
+    const employeesScreenBackground = await page.locator("#t2").evaluate(el => getComputedStyle(el).backgroundColor);
+    if (employeesScreenBackground !== "rgb(17, 17, 17)") throw new Error("Employees screen background is not charcoal: " + employeesScreenBackground);
     if (!(await page.locator('nav button[data-t="2"]').evaluate(el => el.classList.contains("on")))) {
       throw new Error("The employees tab did not become active.");
     }
