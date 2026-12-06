@@ -1,7 +1,7 @@
 
 (function(){
 var fab=document.createElement("button");fab.type="button";fab.className="fab";fab.setAttribute("aria-label","calculator");
-fab.innerHTML='<svg class="calculator-drop-icon" viewBox="0 0 32 32" aria-hidden="true" style="width:31px;height:31px;stroke:none;overflow:visible"><defs><linearGradient id="calculatorDropGlass" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff" stop-opacity=".96"/><stop offset=".28" stop-color="#bff8f1" stop-opacity=".78"/><stop offset=".62" stop-color="#67d8d0" stop-opacity=".62"/><stop offset="1" stop-color="#6366f1" stop-opacity=".82"/></linearGradient><linearGradient id="calculatorDropShine" x1="8" y1="7" x2="18" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><path d="M16 2.8C13.8 6.2 5.3 15.1 5.3 20.2a10.7 10.7 0 0 0 21.4 0C26.7 15.1 18.2 6.2 16 2.8Z" fill="url(#calculatorDropGlass)" stroke="#ffffff" stroke-opacity=".88" stroke-width="1.25"/><path d="M11.2 12.2c1.7-2.2 3.2-4.2 4.8-6.3 1.1 1.5 2.1 2.8 3 4.1-2.2.9-4.5 2.4-6.2 5.1-.8 1.3-1.3 2.6-1.6 4.1-1.5-1.7-1.5-4.7 0-7Z" fill="url(#calculatorDropShine)"/><path d="M9.2 20.2c.3 3.2 2.7 5.5 5.8 6" fill="none" stroke="#ffffff" stroke-opacity=".78" stroke-width="1.35" stroke-linecap="round"/></svg>';
+fab.innerHTML='<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg>';
 document.body.appendChild(fab);
 var _st=showTab;showTab=function(n){_st(n);fab.style.display=(String(n)==="1")?"flex":"none"};
 function parse(str){
