@@ -73,6 +73,18 @@ const server = http.createServer((req, res) => {
     }
     const entryScreenBackground = await page.locator("#t0").evaluate(el => getComputedStyle(el).backgroundColor);
     if (entryScreenBackground !== "rgb(17, 17, 17)") throw new Error("Entry screen background is not charcoal: " + entryScreenBackground);
+
+    // All editable fields across the app use the Add Employee field's green border.
+    const entryFieldBorders = await page.locator("#t0 #emp, #t0 #dt, #t0 #sal").evaluateAll(els =>
+      els.map(el => ({ id: el.id, border: getComputedStyle(el).borderTopColor }))
+    );
+    if (entryFieldBorders.length !== 3 || entryFieldBorders.some(item => item.border !== "rgba(34, 197, 94, 0.72)")) {
+      throw new Error("Entry fields do not all use the app-wide green border: " + JSON.stringify(entryFieldBorders));
+    }
+    await page.locator("#emp").focus();
+    if (await page.locator("#emp").evaluate(el => getComputedStyle(el).borderTopColor) !== "rgba(34, 197, 94, 0.72)") {
+      throw new Error("Entry field border changed on focus.");
+    }
     if (await page.locator("#firstBackupPrompt").count()) {
       const promptTextColors = await page.locator("#firstBackupPrompt *").evaluateAll(els => els.map(el => getComputedStyle(el).color));
       if (promptTextColors.some(color => color !== "rgb(0, 0, 0)")) throw new Error("First backup prompt text is not fully black: " + JSON.stringify(promptTextColors));
@@ -100,6 +112,8 @@ const server = http.createServer((req, res) => {
 
     // Verify archive statistics sit directly on the charcoal archive screen, with no gray card fill.
     await page.locator('nav button[data-t="1"]').click();
+    const archiveSearchBorder = await page.locator("#t1 #q").evaluate(el => getComputedStyle(el).borderTopColor);
+    if (archiveSearchBorder !== "rgba(34, 197, 94, 0.72)") throw new Error("Archive search field does not have the green border: " + archiveSearchBorder);
     const archiveScreenBackground = await page.locator("#t1").evaluate(el => getComputedStyle(el).backgroundColor);
     const archiveActionGlass = await page.locator('#t1 .archive-actions > .archive-action').evaluateAll(els =>
       els.map(el => {
