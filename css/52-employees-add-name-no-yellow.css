@@ -1,0 +1,25 @@
+/* Keep the add-employee name field on the app's charcoal glass surface in every state. */
+html body main section#t2.tab input#newName,
+html body main section#t2.tab input#newName:hover,
+html body main section#t2.tab input#newName:focus,
+html body main section#t2.tab input#newName:focus-visible,
+html body main section#t2.tab input#newName:active,
+html body main section#t2.tab input#newName:not(:placeholder-shown),
+html body main section#t2.tab input#newName:valid,
+html body main section#t2.tab input#newName:-webkit-autofill,
+html body main section#t2.tab input#newName:-webkit-autofill:hover,
+html body main section#t2.tab input#newName:-webkit-autofill:focus {
+  background:rgba(255,255,255,.055)!important;
+  background-color:rgba(255,255,255,.055)!important;
+  background-image:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.018) 55%,rgba(34,197,94,.045))!important;
+  border:1px solid rgba(34,197,94,.72)!important;
+  border-radius:13px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 2px 10px rgba(0,0,0,.18)!important;
+  -webkit-backdrop-filter:blur(9px) saturate(135%)!important;
+  backdrop-filter:blur(9px) saturate(135%)!important;
+  background-clip:padding-box!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  caret-color:#ffffff!important;
+  outline:none!important;
+}
