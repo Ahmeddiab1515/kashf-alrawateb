@@ -1,4 +1,4 @@
-/* شاشة البداية: إزالة الخلفية الخضراء نهائيًا واعتماد الزجاج الأسود الفحمي */
+/* شاشة البداية: شعار حرحش فقط على خلفية سوداء فحمية زجاجية */
 #splash{
   background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.10),transparent 44%),radial-gradient(ellipse at 50% 78%,rgba(155,160,170,.10),transparent 54%),linear-gradient(145deg,#0b0c0e 0%,#242529 52%,#090a0c 100%) !important;
   color:#fff !important;
@@ -9,7 +9,6 @@
 }
 #splash:before{background:radial-gradient(circle,rgba(255,255,255,.13),rgba(180,185,195,.045) 48%,transparent 72%) !important;filter:blur(9px) !important}
 #splash:after{border-color:rgba(255,255,255,.22) !important;border-left-color:rgba(255,255,255,.78) !important;border-bottom-color:rgba(255,255,255,.08) !important;box-shadow:0 0 25px rgba(255,255,255,.075),inset 0 0 14px rgba(255,255,255,.03) !important}
-#splash img{background:transparent !important;border:1px solid rgba(255,255,255,.38) !important;border-radius:26px !important;box-shadow:0 16px 42px rgba(0,0,0,.58),0 0 26px rgba(255,255,255,.10) !important;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35)) !important;mix-blend-mode:normal !important}
-#splash .sp-brand{color:#fff !important;text-shadow:0 2px 18px rgba(255,255,255,.16) !important}
-#splash .sp-brand strong{color:#fff !important;text-shadow:0 2px 16px rgba(255,255,255,.22),0 5px 24px rgba(0,0,0,.75) !important}
-#splash .sp-brand small{color:rgba(255,255,255,.82) !important;text-shadow:0 1px 8px rgba(0,0,0,.7) !important}
+/* قلب ألوان الصورة يجعل الأبيض شفافًا بصريًا فوق الخلفية الداكنة */
+#splash img{background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;filter:invert(1) drop-shadow(0 2px 8px rgba(0,0,0,.35)) !important;mix-blend-mode:screen !important}
+#splash .sp-brand{display:none !important}
