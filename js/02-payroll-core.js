@@ -164,7 +164,7 @@ function renderArch(){
   });
   if(!gs.length)tb.innerHTML="<tr><td colspan='5' class='empty'>"+(q?"لا توجد نتائج":"لا توجد قيود")+"</td></tr>";
   var V=sums(gs);
-  $("tot").innerHTML=gs.length?"<tr><td>الإجمالي</td><td>"+V.sal+"</td><td>"+V.adv+"</td><td>"+V.abs+"</td><td>"+V.net+"</td></tr>":"";
+  $("tot").innerHTML=gs.length?"<tr><td colspan=\"5\" class=\"tot-wrap\"><div class=\"tot-title\">الإجمالي</div><div class=\"tot-grid\"><div class=\"tot-cell\"><small>الراتب الأساسي</small><b>"+V.sal+"</b></div><div class=\"tot-cell\"><small>السلف</small><b>"+V.adv+"</b></div><div class=\"tot-cell\"><small>الغياب</small><b>"+V.abs+"</b></div><div class=\"tot-cell\"><small>المجموع بعد الخصم</small><b>"+V.net+"</b></div></div></td></tr>":"";
   $("sSal").textContent=T.sal;$("sAdv").textContent=T.adv;$("sCnt").textContent=T.n;$("sNet").textContent=T.net;$("sRec").textContent=T.rec;$("sPend").textContent=T.pend;
 }
 // [05] قائمة الموظفين وتفاصيل كل موظف
