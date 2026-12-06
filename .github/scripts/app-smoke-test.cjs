@@ -134,6 +134,18 @@ const server = http.createServer((req, res) => {
     if (!(await page.locator('nav button[data-t="2"]').evaluate(el => el.classList.contains("on")))) {
       throw new Error("The employees tab did not become active.");
     }
+    const companyInputStyle = await page.locator("#co").evaluate(el => {
+      const style = getComputedStyle(el);
+      return { borderColor: style.borderTopColor, borderWidth: style.borderTopWidth, borderRadius: style.borderTopLeftRadius };
+    });
+    if (companyInputStyle.borderColor !== "rgba(34, 197, 94, 0.72)") {
+      throw new Error("Company-name input border color does not match the green employees search border: " + JSON.stringify(companyInputStyle));
+    }
+    await page.locator("#co").focus();
+    const companyInputFocusColor = await page.locator("#co").evaluate(el => getComputedStyle(el).borderTopColor);
+    if (companyInputFocusColor !== "rgba(34, 197, 94, 0.72)") {
+      throw new Error("Company-name input border color changed on focus: " + companyInputFocusColor);
+    }
     const testEmployee = "Browser Smoke Employee";
     await page.locator("#newName").fill(testEmployee);
     const addEmployeeFieldStyle = await page.locator("#newName").evaluate(el => {
