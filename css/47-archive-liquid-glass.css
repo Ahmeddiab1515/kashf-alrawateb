@@ -1,0 +1,67 @@
+/* تأثير زجاجي موحد لكل مربعات وخلايا شاشة الأرشيف فقط؛ الخلفية الفحمية تظل كما هي. */
+html body main section#t1.tab .stats > .stat,
+html body main section#t1.tab > .card,
+html body main section#t1.tab #sprof,
+html body main section#t1.tab .sbox,
+html body main section#t1.tab .archive-actions > .archive-action,
+html body main section#t1.tab .wrap,
+html body main section#t1.tab .wrap table,
+html body main section#t1.tab .wrap thead th,
+html body main section#t1.tab .wrap tbody td,
+html body main section#t1.tab #arch tr:not(.sub),
+html body main section#t1.tab #arch tr.sub,
+html body main section#t1.tab #tot tr,
+html body main section#t1.tab #tot td {
+  background:rgba(255,255,255,.075)!important;
+  background-color:rgba(255,255,255,.075)!important;
+  background-image:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.025))!important;
+  -webkit-backdrop-filter:blur(18px) saturate(145%)!important;
+  backdrop-filter:blur(18px) saturate(145%)!important;
+  border:1px solid rgba(255,255,255,.20)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 5px 18px rgba(0,0,0,.18)!important;
+}
+html body main section#t1.tab .stats > .stat,
+html body main section#t1.tab .archive-actions > .archive-action,
+html body main section#t1.tab #arch tr:not(.sub),
+html body main section#t1.tab #arch tr.sub,
+html body main section#t1.tab #tot tr {
+  border-radius:13px!important;
+}
+html body main section#t1.tab .wrap th,
+html body main section#t1.tab .wrap td {
+  color:#fff!important;
+  border-color:rgba(255,255,255,.16)!important;
+}
+html body main section#t1.tab .stats > .stat small,
+html body main section#t1.tab .stats > .stat b,
+html body main section#t1.tab #qn,
+html body main section#t1.tab #xmsg,
+html body main section#t1.tab #arch td,
+html body main section#t1.tab #tot td {
+  color:#fff!important;
+}
+html body main section#t1.tab .sbox input#q {
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html body main section#t1.tab .sbox input#q::placeholder {
+  color:rgba(255,255,255,.68)!important;
+}
+html body main section#t1.tab #arch tr.sub,
+html body main section#t1.tab #arch tr.sub td {
+  background:rgba(255,255,255,.045)!important;
+  background-color:rgba(255,255,255,.045)!important;
+  background-image:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.015))!important;
+  border-color:rgba(255,255,255,.17)!important;
+}
+html body main section#t1.tab #tot tr,
+html body main section#t1.tab #tot td {
+  background:rgba(255,255,255,.065)!important;
+}
