@@ -1,0 +1,20 @@
+/* Remove only the large outer employees wrapper; keep every inner glass tile intact. */
+html body main section#t2.tab > .card.employees-list-card,
+html body main section#t2.tab .card.employees-list-card {
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+/* Preserve independent styling on the search, counters, overview tiles and employee cards. */
+html body main section#t2.tab .employees-list-card > .employees-heading,
+html body main section#t2.tab .employees-list-card > .employees-search,
+html body main section#t2.tab .employees-list-card > .employees-overview,
+html body main section#t2.tab .employees-list-card #elist {
+  position:relative;
+}
