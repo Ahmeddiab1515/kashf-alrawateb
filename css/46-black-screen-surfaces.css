@@ -1,7 +1,7 @@
 /* خلفيات شاشة الأرشيف والموظفين فقط؛ الرأس وشريط الأيقونات خارج النطاق. */
 #t1{
-  background:#064E3B!important;
-  background-color:#064E3B!important;
+  background:#333333!important;
+  background-color:#333333!important;
 }
 
 #t2{
@@ -11,7 +11,7 @@
 
 /* لون الخلفية الرئيسية للأرشيف هو المرجع الموحد للأقسام الثلاثة. */
 body main section#t1.tab{
-  --archive-main-bg:#064E3B;
+  --archive-main-bg:#333333;
   background:var(--archive-main-bg)!important;
   background-color:var(--archive-main-bg)!important;
 }
@@ -153,4 +153,23 @@ html body main section#t1.tab .stats > div.stat {
   background: #333333 !important;
   background-color: #333333 !important;
   background-image: none !important;
+}
+
+
+/* الإصلاح المطلوب: إظهار خلفية الأرشيف الرمادية من خلال بطاقات السجلات والإجمالي */
+html body main section#t1.tab #arch tr:not(.sub),
+html body main section#t1.tab #arch tr:not(.sub) td,
+html body main section#t1.tab #arch tr.sub,
+html body main section#t1.tab #arch tr.sub td,
+html body main section#t1.tab #tot tr,
+html body main section#t1.tab #tot td{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+}
+html body main section#t1.tab #arch tr:not(.sub),
+html body main section#t1.tab #arch tr.sub,
+html body main section#t1.tab #tot tr{
+  border-color:#444444!important;
+  box-shadow:none!important;
 }
