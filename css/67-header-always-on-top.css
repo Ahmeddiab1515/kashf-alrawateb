@@ -1,18 +1,21 @@
-/* Keep the app header above every page surface and floating content,
-   while the startup logo screen stays above the header. */
+/* Layer order: startup logo > first-backup prompt > app header > app pages. */
 html body .bar{
   position:sticky!important;
   top:0!important;
-  z-index:2147483646!important;
+  z-index:2147483644!important;
   isolation:isolate!important;
 }
-/* The startup logo is the only layer allowed above the app header. */
+/* Startup logo remains the topmost screen. */
 html body #splash{
   z-index:2147483647!important;
 }
-/* The QR dialog remains below the header. */
+/* First-run backup/restore dialog appears after the logo and above the header. */
+html body #firstBackupPrompt{
+  z-index:2147483646!important;
+}
+/* The QR dialog stays below the app header. */
 html body #appHeaderQrOverlay{
-  z-index:2147483645!important;
+  z-index:2147483643!important;
 }
 /* Keep the header's own controls above its glass layer. */
 html body .bar > *,
