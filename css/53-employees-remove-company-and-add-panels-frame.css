@@ -1,0 +1,13 @@
+/* Employees: remove only the outer frames around company name and add-employee panels. Keep their controls unchanged. */
+html body main section#t2.tab > .card:nth-child(1),
+html body main section#t2.tab > .card:nth-child(2) {
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
