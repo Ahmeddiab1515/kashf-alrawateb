@@ -1,5 +1,5 @@
 /* Same-origin offline shell for the payroll app. Keep this list in sync with index.html assets. */
-const CACHE = "kashf-alrawateb-shell-v77";
+const CACHE = "kashf-alrawateb-shell-v78";
 const SHELL = [
   "./",
   "./index.html",
@@ -37,7 +37,7 @@ const SHELL = [
   "./css/51-employees-search-no-yellow-focus.css",
   "./css/52-employees-add-name-no-yellow.css",
   "./css/53-employees-remove-company-and-add-panels-frame.css",
-  "./css/54-employees-company-input-green-borders.css",
+  "./css/54-employees-company-input-green-border.css",
   "./css/55-all-app-fields-green-borders.css",
   "./css/56-employees-add-button-glass.css",
   "./css/57-employees-company-input-glass.css",
@@ -49,6 +49,7 @@ const SHELL = [
   "./css/63-header-subtle-green-liquid-glass.css",
   "./css/67-header-always-on-top.css",
   "./css/68-archive-record-cells-wider.css",
+  "./css/69-employee-account-text-black-final.css",
   "./css/65-entry-archive-button-glass.css",
   "./css/66-entry-employee-dropdown-overlay.css",
   "./css/64-splash-liquid-glass.css",
