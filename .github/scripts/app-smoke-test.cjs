@@ -112,8 +112,8 @@ const server = http.createServer((req, res) => {
 
     // Verify archive statistics sit directly on the charcoal archive screen, with no gray card fill.
     await page.locator('nav button[data-t="1"]').click();
-    const archiveSearchBorder = await page.locator("#t1 #q").evaluate(el => getComputedStyle(el).borderTopColor);
-    if (archiveSearchBorder !== "rgba(34, 197, 94, 0.72)") throw new Error("Archive search field does not have the green border: " + archiveSearchBorder);
+    const archiveSearchBorder = await page.locator("#t1 .sbox").evaluate(el => getComputedStyle(el).borderTopColor);
+    if (archiveSearchBorder !== "rgba(34, 197, 94, 0.72)") throw new Error("Archive search field container does not have the green border: " + archiveSearchBorder);
     const archiveScreenBackground = await page.locator("#t1").evaluate(el => getComputedStyle(el).backgroundColor);
     const archiveActionGlass = await page.locator('#t1 .archive-actions > .archive-action').evaluateAll(els =>
       els.map(el => {
