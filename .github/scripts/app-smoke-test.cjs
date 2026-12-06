@@ -74,6 +74,8 @@ const server = http.createServer((req, res) => {
     const entryScreenBackground = await page.locator("#t0").evaluate(el => getComputedStyle(el).backgroundColor);
     if (entryScreenBackground !== "rgb(17, 17, 17)") throw new Error("Entry screen background is not charcoal: " + entryScreenBackground);
     if (await page.locator("#firstBackupPrompt").count()) {
+      const promptTextColors = await page.locator("#firstBackupPrompt *").evaluateAll(els => els.map(el => getComputedStyle(el).color));
+      if (promptTextColors.some(color => color !== "rgb(0, 0, 0)")) throw new Error("First backup prompt text is not fully black: " + JSON.stringify(promptTextColors));
       await page.locator("#skipOldBackup").click();
       await page.locator("#firstBackupPrompt").waitFor({ state: "hidden", timeout: 5000 });
     }
