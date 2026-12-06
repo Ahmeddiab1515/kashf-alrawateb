@@ -1,0 +1,20 @@
+/* Archive only: widen the employee record cells without changing data or behavior. */
+html body main section#t1.tab .wrap table {
+  width:860px!important;
+  min-width:860px!important;
+  table-layout:fixed!important;
+}
+html body main section#t1.tab .wrap thead th:nth-child(1),
+html body main section#t1.tab #arch td:nth-child(1) { width:190px!important; }
+html body main section#t1.tab .wrap thead th:nth-child(2),
+html body main section#t1.tab #arch td:nth-child(2) { width:155px!important; }
+html body main section#t1.tab .wrap thead th:nth-child(3),
+html body main section#t1.tab #arch td:nth-child(3) { width:145px!important; }
+html body main section#t1.tab .wrap thead th:nth-child(4),
+html body main section#t1.tab #arch td:nth-child(4) { width:150px!important; }
+html body main section#t1.tab .wrap thead th:nth-child(5),
+html body main section#t1.tab #arch td:nth-child(5) { width:220px!important; }
+html body main section#t1.tab #arch td {
+  padding:14px 12px!important;
+  line-height:1.5!important;
+}
