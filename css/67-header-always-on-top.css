@@ -1,0 +1,17 @@
+/* Keep the app header above every page surface and floating content. */
+html body .bar{
+  position:sticky!important;
+  top:0!important;
+  z-index:2147483647!important;
+  isolation:isolate!important;
+}
+/* The QR dialog remains usable, but cannot cover the header itself. */
+html body #appHeaderQrOverlay{
+  z-index:2147483646!important;
+}
+/* Keep the header's own controls above its glass layer. */
+html body .bar > *,
+html body .bar #appHeaderQrButton{
+  position:relative;
+  z-index:1!important;
+}
