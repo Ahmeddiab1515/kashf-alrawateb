@@ -1,13 +1,18 @@
-/* Keep the app header above every page surface and floating content. */
+/* Keep the app header above every page surface and floating content,
+   while the startup logo screen stays above the header. */
 html body .bar{
   position:sticky!important;
   top:0!important;
-  z-index:2147483647!important;
+  z-index:2147483646!important;
   isolation:isolate!important;
 }
-/* The QR dialog remains usable, but cannot cover the header itself. */
+/* The startup logo is the only layer allowed above the app header. */
+html body #splash{
+  z-index:2147483647!important;
+}
+/* The QR dialog remains below the header. */
 html body #appHeaderQrOverlay{
-  z-index:2147483646!important;
+  z-index:2147483645!important;
 }
 /* Keep the header's own controls above its glass layer. */
 html body .bar > *,
