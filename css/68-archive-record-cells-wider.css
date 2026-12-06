@@ -204,3 +204,137 @@ html body main section#t1.tab #arch tr.sub td:first-child button {
     line-height:1.25!important;
   }
 }
+
+
+/* Final responsive archive layout: fit the available device width, from 320px phones to desktop. */
+html body main section#t1.tab,
+html body main section#t1.tab .wrap {
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+html body main section#t1.tab .wrap {
+  overflow-x:hidden!important;
+  overflow-y:visible!important;
+  padding-left:0!important;
+  padding-right:0!important;
+}
+html body main section#t1.tab .wrap table {
+  display:table!important;
+  width:calc(100% - 12px)!important;
+  max-width:calc(100% - 12px)!important;
+  min-width:0!important;
+  margin:0 auto!important;
+  table-layout:fixed!important;
+  border-collapse:separate!important;
+  border-spacing:2px 5px!important;
+  box-sizing:border-box!important;
+}
+html body main section#t1.tab .wrap thead th,
+html body main section#t1.tab #arch td {
+  box-sizing:border-box!important;
+  min-width:0!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+html body main section#t1.tab .wrap thead th:nth-child(1),
+html body main section#t1.tab #arch td:nth-child(1) { width:22%!important; }
+html body main section#t1.tab .wrap thead th:nth-child(2),
+html body main section#t1.tab #arch td:nth-child(2) { width:18%!important; }
+html body main section#t1.tab .wrap thead th:nth-child(3),
+html body main section#t1.tab #arch td:nth-child(3) { width:17%!important; }
+html body main section#t1.tab .wrap thead th:nth-child(4),
+html body main section#t1.tab #arch td:nth-child(4) { width:17%!important; }
+html body main section#t1.tab .wrap thead th:nth-child(5),
+html body main section#t1.tab #arch td:nth-child(5) { width:26%!important; }
+
+@media (max-width:900px) {
+  html body main section#t1.tab .wrap table {
+    width:calc(100% - 12px)!important;
+    max-width:calc(100% - 12px)!important;
+  }
+  html body main section#t1.tab .wrap thead th:nth-child(1),
+  html body main section#t1.tab #arch td:nth-child(1) { width:24%!important; }
+  html body main section#t1.tab .wrap thead th:nth-child(2),
+  html body main section#t1.tab #arch td:nth-child(2) { width:18%!important; }
+  html body main section#t1.tab .wrap thead th:nth-child(3),
+  html body main section#t1.tab #arch td:nth-child(3) { width:16%!important; }
+  html body main section#t1.tab .wrap thead th:nth-child(4),
+  html body main section#t1.tab #arch td:nth-child(4) { width:16%!important; }
+  html body main section#t1.tab .wrap thead th:nth-child(5),
+  html body main section#t1.tab #arch td:nth-child(5) { width:26%!important; }
+}
+@media (max-width:600px) {
+  html body main section#t1.tab .wrap {
+    overflow-x:hidden!important;
+    padding:0!important;
+  }
+  html body main section#t1.tab .wrap table {
+    width:calc(100% - 8px)!important;
+    max-width:calc(100% - 8px)!important;
+    min-width:0!important;
+    margin:0 auto!important;
+    border-spacing:1px 4px!important;
+  }
+  html body main section#t1.tab .wrap thead th:nth-child(1),
+  html body main section#t1.tab #arch td:nth-child(1) { width:25%!important; }
+  html body main section#t1.tab .wrap thead th:nth-child(2),
+  html body main section#t1.tab #arch td:nth-child(2) { width:17%!important; }
+  html body main section#t1.tab .wrap thead th:nth-child(3),
+  html body main section#t1.tab #arch td:nth-child(3) { width:16%!important; }
+  html body main section#t1.tab .wrap thead th:nth-child(4),
+  html body main section#t1.tab #arch td:nth-child(4) { width:16%!important; }
+  html body main section#t1.tab .wrap thead th:nth-child(5),
+  html body main section#t1.tab #arch td:nth-child(5) { width:26%!important; }
+
+  html body main section#t1.tab .wrap th,
+  html body main section#t1.tab #arch td,
+  html body main section#t1.tab #arch tr.sub td {
+    padding:6px 2px!important;
+    font-size:clamp(9px,2.8vw,10.5px)!important;
+    line-height:1.25!important;
+    min-width:0!important;
+  }
+  html body main section#t1.tab .wrap th {
+    font-size:clamp(8px,2.55vw,9.5px)!important;
+  }
+  html body main section#t1.tab #arch tr.sub td {
+    min-height:0!important;
+    height:auto!important;
+  }
+  html body main section#t1.tab #arch tr.sub td:first-child > div {
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:3px!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  html body main section#t1.tab #arch tr.sub td:first-child button {
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+    padding:4px 1px!important;
+    font-size:clamp(8px,2.4vw,9px)!important;
+    line-height:1.2!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+  }
+}
+@media (min-width:601px) {
+  html body main section#t1.tab .wrap th,
+  html body main section#t1.tab #arch td {
+    font-size:clamp(10px,.85vw,13px)!important;
+    padding:clamp(6px,.7vw,11px) clamp(4px,.55vw,9px)!important;
+  }
+}
+/* Prevent any archive child from forcing the page wider than the device. */
+html body main section#t1.tab .wrap *,
+html body main section#t1.tab #arch td *,
+html body main section#t1.tab #tot td * {
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
