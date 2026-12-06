@@ -60,3 +60,17 @@ html body main section#t0.tab .net small,
 html body main section#t0.tab .net b {
   color:#fff!important;
 }
+
+
+/* Remove only the outer frame around the salary-receipt controls. */
+html body main section#t0.tab .entry-received {
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  padding:0!important;
+}
