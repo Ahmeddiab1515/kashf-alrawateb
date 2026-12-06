@@ -6,7 +6,7 @@ html body main section#t0.tab .employee-picker input#emp {
   background:rgba(255,255,255,.055)!important;
   background-color:rgba(255,255,255,.055)!important;
   background-image:linear-gradient(135deg,rgba(255,255,255,.19) 0%,rgba(255,255,255,.055) 48%,rgba(34,197,94,.065) 100%)!important;
-  border:1px solid rgba(134,239,172,.72)!important;
+  border:1px solid rgba(34,197,94,.72)!important;
   border-radius:13px!important;
   -webkit-backdrop-filter:blur(14px) saturate(165%)!important;
   backdrop-filter:blur(14px) saturate(165%)!important;
