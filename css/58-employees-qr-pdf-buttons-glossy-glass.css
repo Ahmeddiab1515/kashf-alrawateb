@@ -1,0 +1,38 @@
+/* Glossy liquid-glass styling for the two employee QR/PDF actions only. No behavior changes. */
+html body main section#t2.tab #elist .emp-details .qr-actions > button {
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  position:relative!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  background:rgba(255,255,255,.12)!important;
+  background-color:rgba(255,255,255,.12)!important;
+  background-image:linear-gradient(135deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.12) 34%,rgba(34,197,94,.12) 72%,rgba(255,255,255,.07) 100%)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(175%)!important;
+  backdrop-filter:blur(14px) saturate(175%)!important;
+  border:1px solid rgba(134,239,172,.88)!important;
+  border-radius:13px!important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.10),0 3px 13px rgba(0,0,0,.28),0 0 10px rgba(34,197,94,.12)!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.48)!important;
+}
+html body main section#t2.tab #elist .emp-details .qr-actions > button::before {
+  content:""!important;
+  position:absolute!important;
+  inset:1px 1px auto!important;
+  height:46%!important;
+  border-radius:11px 11px 50% 50%!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.27),rgba(255,255,255,0))!important;
+  pointer-events:none!important;
+  z-index:-1!important;
+}
+html body main section#t2.tab #elist .emp-details .qr-actions > button:hover,
+html body main section#t2.tab #elist .emp-details .qr-actions > button:focus-visible {
+  background-color:rgba(255,255,255,.16)!important;
+  border-color:rgba(187,247,208,.98)!important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.48),0 4px 16px rgba(0,0,0,.32),0 0 13px rgba(34,197,94,.2)!important;
+}
+html body main section#t2.tab #elist .emp-details .qr-actions > button:active {
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.22),0 1px 5px rgba(0,0,0,.2)!important;
+}
