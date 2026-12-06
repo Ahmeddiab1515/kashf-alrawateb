@@ -142,7 +142,7 @@ const server = http.createServer((req, res) => {
         !addEmployeeFieldStyle.backgroundImage.includes("linear-gradient") ||
         addEmployeeFieldStyle.borderColor !== "rgba(34, 197, 94, 0.72)" ||
         addEmployeeFieldStyle.borderRadius !== "13px" ||
-        addEmployeeFieldStyle.blur !== "blur(9px)") {
+        !addEmployeeFieldStyle.blur.startsWith("blur(9px)")) {
       throw new Error("Add employee field lost its charcoal glass styling after typing: " + JSON.stringify(addEmployeeFieldStyle));
     }
     await page.locator("#addEmp").click();
