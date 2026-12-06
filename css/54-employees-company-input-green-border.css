@@ -1,0 +1,4 @@
+/* Employees: change only the company-name input border color to match the employees search tile. */
+html body main section#t2.tab > .card:first-child input#co {
+  border-color:rgba(34,197,94,.72)!important;
+}
