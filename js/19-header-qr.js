@@ -17,13 +17,13 @@ function close(){var old=document.getElementById("appHeaderQrOverlay");if(old)ol
 function open(){
  close();
  var overlay=document.createElement("div");overlay.id="appHeaderQrOverlay";overlay.setAttribute("role","dialog");overlay.setAttribute("aria-modal","true");overlay.setAttribute("aria-label","باركود التطبيق");
- overlay.innerHTML='<div class="app-header-qr-panel"><h2>امسح الباركود لفتح التطبيق</h2><div class="app-header-qr-code" id="appHeaderQrCode"></div><div class="app-header-qr-error" id="appHeaderQrError" aria-live="polite"></div><button type="button" class="app-header-qr-close" id="appHeaderQrClose">إغلاق</button></div>';
+ overlay.innerHTML='<div class="app-header-qr-panel"><h2>امسح الباركود لفتح التطبيق</h2><div class="app-header-qr-code" id="appHeaderQrCode"></div><div class="app-header-qr-error" id="appHeaderQrError" aria-live="polite"></div><button type="button" class="app-header-qr-close" id="appHeaderQrClose" aria-label="إغلاق">×</button></div>';
  document.body.appendChild(overlay);
  overlay.addEventListener("click",function(event){if(event.target===overlay)close()});
  overlay.querySelector("#appHeaderQrClose").addEventListener("click",close);
  loadQr().then(function(){
   var target=overlay.querySelector("#appHeaderQrCode");if(!target||!document.body.contains(target))return;
-  new QRCode(target,{text:appUrl,width:600,height:600,colorDark:"#000000",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
+  new QRCode(target,{text:appUrl,width:600,height:600,colorDark:"#ffffff",colorLight:"#202124",correctLevel:QRCode.CorrectLevel.H});
  }).catch(function(error){var message=overlay.querySelector("#appHeaderQrError");if(message)message.textContent=error.message||"تعذر إنشاء الباركود."});
 }
 var button=document.getElementById("appHeaderQrButton");
