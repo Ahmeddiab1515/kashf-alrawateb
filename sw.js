@@ -44,6 +44,7 @@ const SHELL = [
   "./css/59-employees-search-glossy-glass.css",
   "./css/60-entry-screen-glossy-glass-cells.css",
   "./css/61-matching-glass-archive-employees-settings.css",
+  "./css/62-inner-cell-frame-spacing-fix.css",
   "./js/01-library-loader.js",
   "./js/02-payroll-core.js",
   "./js/03-app-brand-assets.js",
