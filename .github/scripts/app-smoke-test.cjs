@@ -101,15 +101,23 @@ const server = http.createServer((req, res) => {
     // Verify archive statistics sit directly on the charcoal archive screen, with no gray card fill.
     await page.locator('nav button[data-t="1"]').click();
     const archiveScreenBackground = await page.locator("#t1").evaluate(el => getComputedStyle(el).backgroundColor);
-    const archiveGlass = await page.locator('#t1 .stats > .stat, #t1 .archive-actions > .archive-action, #t1 .wrap tbody td').evaluateAll(els =>
-      els.slice(0, 12).map(el => ({
-        background: getComputedStyle(el).backgroundColor,
-        blur: getComputedStyle(el).backdropFilter || getComputedStyle(el).webkitBackdropFilter,
-        border: getComputedStyle(el).borderTopColor
-      }))
+    const archiveGlass = await page.locator('#t1 .stats > .stat, #t1 .archive-actions > .archive-action').evaluateAll(els =>
+      els.map(el => {
+        const style = getComputedStyle(el);
+        return {
+          background: style.backgroundColor,
+          backgroundImage: style.backgroundImage,
+          blur: style.backdropFilter || style.webkitBackdropFilter,
+          border: style.borderTopColor
+        };
+      })
     );
-    if (!archiveGlass.length || archiveGlass.some(item => item.background !== "rgba(0, 0, 0, 0)" || item.blur !== "none")) {
-      throw new Error("Archive cards/cells must be transparent with no glass blur: " + JSON.stringify(archiveGlass));
+    if (archiveGlass.length < 6 || archiveGlass.some(item =>
+      !item.blur.startsWith("blur(9px)") ||
+      item.border !== "rgba(34, 197, 94, 0.72)" ||
+      (!item.backgroundImage.includes("linear-gradient") && item.background !== "rgba(255, 255, 255, 0.055)")
+    )) {
+      throw new Error("Archive cards must retain their independent green-edged glass styling: " + JSON.stringify(archiveGlass));
     }
     if (archiveScreenBackground !== "rgb(17, 17, 17)") throw new Error("Archive screen background is not charcoal: " + archiveScreenBackground);
     const archiveStats = await page.locator('#t1 .stats > .stat').evaluateAll(cards =>
@@ -147,6 +155,27 @@ const server = http.createServer((req, res) => {
     }
     await page.locator("#addEmp").click();
     await page.locator("#elist").getByText(testEmployee, { exact: false }).waitFor({ state: "visible", timeout: 5000 });
+    const addEmployeeFieldAfterAdd = await page.locator("#newName").evaluate(el => {
+      const style = getComputedStyle(el);
+      return {
+        value: el.value,
+        background: style.backgroundColor,
+        backgroundImage: style.backgroundImage,
+        borderColor: style.borderTopColor,
+        borderRadius: style.borderTopLeftRadius,
+        blur: style.backdropFilter || style.webkitBackdropFilter,
+        textFill: style.webkitTextFillColor
+      };
+    });
+    if (addEmployeeFieldAfterAdd.value !== "" ||
+        addEmployeeFieldAfterAdd.background !== "rgba(255, 255, 255, 0.055)" ||
+        !addEmployeeFieldAfterAdd.backgroundImage.includes("linear-gradient") ||
+        addEmployeeFieldAfterAdd.borderColor !== "rgba(34, 197, 94, 0.72)" ||
+        addEmployeeFieldAfterAdd.borderRadius !== "13px" ||
+        !addEmployeeFieldAfterAdd.blur.startsWith("blur(9px)") ||
+        addEmployeeFieldAfterAdd.textFill !== "rgb(255, 255, 255)") {
+      throw new Error("Add employee field changed from charcoal glass after adding the employee: " + JSON.stringify(addEmployeeFieldAfterAdd));
+    }
     await page.locator("#employeesSearch").fill(testEmployee);
     await page.locator("#elist").getByText(testEmployee, { exact: false }).waitFor({ state: "visible", timeout: 5000 });
     await page.locator('nav button[data-t="0"]').click();
