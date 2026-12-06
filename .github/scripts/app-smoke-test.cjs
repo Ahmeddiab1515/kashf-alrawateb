@@ -128,6 +128,23 @@ const server = http.createServer((req, res) => {
     }
     const testEmployee = "Browser Smoke Employee";
     await page.locator("#newName").fill(testEmployee);
+    const addEmployeeFieldStyle = await page.locator("#newName").evaluate(el => {
+      const style = getComputedStyle(el);
+      return {
+        background: style.backgroundColor,
+        backgroundImage: style.backgroundImage,
+        borderColor: style.borderTopColor,
+        borderRadius: style.borderTopLeftRadius,
+        blur: style.backdropFilter || style.webkitBackdropFilter
+      };
+    });
+    if (addEmployeeFieldStyle.background !== "rgba(255, 255, 255, 0.055)" ||
+        !addEmployeeFieldStyle.backgroundImage.includes("linear-gradient") ||
+        addEmployeeFieldStyle.borderColor !== "rgba(34, 197, 94, 0.72)" ||
+        addEmployeeFieldStyle.borderRadius !== "13px" ||
+        addEmployeeFieldStyle.blur !== "blur(9px)") {
+      throw new Error("Add employee field lost its charcoal glass styling after typing: " + JSON.stringify(addEmployeeFieldStyle));
+    }
     await page.locator("#addEmp").click();
     await page.locator("#elist").getByText(testEmployee, { exact: false }).waitFor({ state: "visible", timeout: 5000 });
     await page.locator("#employeesSearch").fill(testEmployee);
