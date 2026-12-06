@@ -2,7 +2,7 @@
 html body main section#t0.tab .entry-field > input,
 html body main section#t0.tab .entry-field > select,
 html body main section#t0.tab #recvAmountInput,
-html body main section#t0.tab .employee-picker {
+html body main section#t0.tab .employee-picker input#emp {
   background:rgba(255,255,255,.055)!important;
   background-color:rgba(255,255,255,.055)!important;
   background-image:linear-gradient(135deg,rgba(255,255,255,.19) 0%,rgba(255,255,255,.055) 48%,rgba(34,197,94,.065) 100%)!important;
@@ -15,19 +15,6 @@ html body main section#t0.tab .employee-picker {
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
 }
-html body main section#t0.tab .employee-picker {
-  display:flex!important;
-  overflow:hidden!important;
-}
-html body main section#t0.tab .employee-picker input#emp {
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  border:0!important;
-  box-shadow:none!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-}
 html body main section#t0.tab .entry-field > input::placeholder,
 html body main section#t0.tab #recvAmountInput::placeholder {
   color:rgba(255,255,255,.68)!important;
@@ -37,7 +24,7 @@ html body main section#t0.tab #recvAmountInput::placeholder {
 html body main section#t0.tab .entry-field > input:focus,
 html body main section#t0.tab .entry-field > select:focus,
 html body main section#t0.tab #recvAmountInput:focus,
-html body main section#t0.tab .employee-picker:focus-within {
+html body main section#t0.tab .employee-picker input#emp:focus {
   border-color:rgba(187,247,208,.98)!important;
   box-shadow:inset 0 1.5px 0 rgba(255,255,255,.28),0 0 0 2px rgba(34,197,94,.16),0 4px 14px rgba(0,0,0,.22)!important;
   outline:none!important;
