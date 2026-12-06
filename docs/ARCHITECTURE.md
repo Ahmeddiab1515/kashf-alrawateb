@@ -13,7 +13,6 @@
 | 05-splash-screen.js | شاشة البداية |
 | 06-file-download-bridge.js | تنزيل الملفات |
 | 07-theme-icons.js | السمات والأيقونات |
-| 08-calculator.js | الآلة الحاسبة |
 | 09-excel-preview.js | معاينة Excel |
 | 10-archive-search.js | البحث في الأرشيف |
 | 11-password-lock.js | قفل التطبيق |
