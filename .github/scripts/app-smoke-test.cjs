@@ -85,8 +85,8 @@ const server = http.createServer((req, res) => {
     }
     await page.locator('#bgChoices button[data-bg="#064e3b"]').click();
     const greenTheme = await page.evaluate(() => ({ background: getComputedStyle(document.body).backgroundColor, theme: document.documentElement.getAttribute("data-theme") }));
-    if (greenTheme.background !== "rgb(6, 78, 59)" || greenTheme.theme !== "light") {
-      throw new Error("Green background selection failed: " + JSON.stringify(greenTheme));
+    if (greenTheme.background !== "rgb(17, 17, 17)" || greenTheme.theme !== "light") {
+      throw new Error("Light theme did not retain the unified charcoal background: " + JSON.stringify(greenTheme));
     }
     await page.locator('#bgChoices button[data-bg="#111111"]').click();
     const blackTheme = await page.evaluate(() => ({ background: getComputedStyle(document.body).backgroundColor, theme: document.documentElement.getAttribute("data-theme") }));
