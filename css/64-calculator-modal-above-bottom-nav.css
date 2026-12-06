@@ -1,0 +1,31 @@
+/* Keep the calculator dialog fully above the fixed bottom navigation. */
+#clsheet.cl{
+  position:fixed!important;
+  inset:0!important;
+  z-index:10000!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding: max(16px, env(safe-area-inset-top,0px)) 12px calc(104px + env(safe-area-inset-bottom,0px))!important;
+  box-sizing:border-box!important;
+  background:rgba(0,0,0,.68)!important;
+  -webkit-backdrop-filter:blur(7px)!important;
+  backdrop-filter:blur(7px)!important;
+}
+#clsheet .clc{
+  position:relative!important;
+  z-index:10001!important;
+  flex:0 1 auto!important;
+  width:min(92vw,420px)!important;
+  max-width:420px!important;
+  max-height:calc(100dvh - 132px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  border-radius:24px!important;
+  background:var(--card)!important;
+  opacity:1!important;
+  box-sizing:border-box!important;
+}
+@supports not (height:100dvh){
+  #clsheet .clc{max-height:calc(100vh - 132px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important}
+}
