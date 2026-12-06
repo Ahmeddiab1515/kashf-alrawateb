@@ -1,5 +1,5 @@
 /* Glossy liquid-glass styling for the two employee QR/PDF actions only. No behavior changes. */
-html body main section#t2.tab #elist .emp-details .qr-actions > button {
+html body main section#t2.tab #elist .employee-face-summary .qr-actions > button {
   -webkit-appearance:none!important;
   appearance:none!important;
   position:relative!important;
@@ -17,7 +17,7 @@ html body main section#t2.tab #elist .emp-details .qr-actions > button {
   -webkit-text-fill-color:#fff!important;
   text-shadow:0 1px 2px rgba(0,0,0,.48)!important;
 }
-html body main section#t2.tab #elist .emp-details .qr-actions > button::before {
+html body main section#t2.tab #elist .employee-face-summary .qr-actions > button::before {
   content:""!important;
   position:absolute!important;
   inset:1px 1px auto!important;
@@ -27,12 +27,12 @@ html body main section#t2.tab #elist .emp-details .qr-actions > button::before {
   pointer-events:none!important;
   z-index:-1!important;
 }
-html body main section#t2.tab #elist .emp-details .qr-actions > button:hover,
-html body main section#t2.tab #elist .emp-details .qr-actions > button:focus-visible {
+html body main section#t2.tab #elist .employee-face-summary .qr-actions > button:hover,
+html body main section#t2.tab #elist .employee-face-summary .qr-actions > button:focus-visible {
   background-color:rgba(255,255,255,.16)!important;
   border-color:rgba(187,247,208,.98)!important;
   box-shadow:inset 0 1.5px 0 rgba(255,255,255,.48),0 4px 16px rgba(0,0,0,.32),0 0 13px rgba(34,197,94,.2)!important;
 }
-html body main section#t2.tab #elist .emp-details .qr-actions > button:active {
+html body main section#t2.tab #elist .employee-face-summary .qr-actions > button:active {
   box-shadow:inset 0 2px 5px rgba(0,0,0,.22),0 1px 5px rgba(0,0,0,.2)!important;
 }
