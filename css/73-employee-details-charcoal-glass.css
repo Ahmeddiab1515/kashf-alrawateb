@@ -39,3 +39,12 @@ html body main section#t2.tab #elist .emp-details .emp-record-label {
   color:rgba(255,255,255,.82)!important;
   -webkit-text-fill-color:rgba(255,255,255,.82)!important;
 }
+
+/* Explicitly override the older black-text rule for numeric values in expanded employee details. */
+html body main section#t2.tab #elist .emp-details .emp-stat-value,
+html body main section#t2.tab #elist .emp-details .emp-record .emp-record-value,
+html body main section#t2.tab #elist .emp-details .emp-record *,
+html body main section#t2.tab #elist .emp-details .emp-stat {
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
