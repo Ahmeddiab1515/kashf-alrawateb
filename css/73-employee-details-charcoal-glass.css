@@ -1,4 +1,4 @@
-/* Employee expanded details only: charcoal liquid glass, white readable text. */
+/* Employee expanded details: one outer charcoal-glass frame with separate inner data cells. */
 html body main section#t2.tab #elist .emp-details {
   color:#fff!important;
   background:rgba(17,17,17,.78)!important;
@@ -11,16 +11,30 @@ html body main section#t2.tab #elist .emp-details {
   box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.28)!important;
   padding:12px!important;
 }
-html body main section#t2.tab #elist .emp-details,
-html body main section#t2.tab #elist .emp-details * {
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-}
-html body main section#t2.tab #elist .emp-details .emp-stat,
-html body main section#t2.tab #elist .emp-details .emp-record,
-html body main section#t2.tab #elist .emp-details .emp-record-cell,
+/* Keep layout wrappers visually open inside the single outer frame. */
 html body main section#t2.tab #elist .emp-details .emp-stats,
+html body main section#t2.tab #elist .emp-details .emp-records,
 html body main section#t2.tab #elist .emp-details .emp-record-grid,
+html body main section#t2.tab #elist .emp-details .emp-record {
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html body main section#t2.tab #elist .emp-details .emp-record {
+  padding:8px 0!important;
+  border-bottom:1px solid rgba(255,255,255,.16)!important;
+}
+html body main section#t2.tab #elist .emp-details .emp-record:last-child {
+  border-bottom:0!important;
+}
+/* Individual data cells remain separate charcoal-glass cells. */
+html body main section#t2.tab #elist .emp-details .emp-stat,
+html body main section#t2.tab #elist .emp-details .emp-record-cell,
 html body main section#t2.tab #elist .emp-details .qr-actions button {
   background:rgba(0,0,0,.38)!important;
   background-color:rgba(0,0,0,.38)!important;
@@ -29,6 +43,11 @@ html body main section#t2.tab #elist .emp-details .qr-actions button {
   backdrop-filter:blur(10px) saturate(130%)!important;
   border:1px solid rgba(34,197,94,.42)!important;
   border-radius:12px!important;
+}
+html body main section#t2.tab #elist .emp-details,
+html body main section#t2.tab #elist .emp-details * {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
 }
 html body main section#t2.tab #elist .emp-details .emp-section-title {
   color:#fff!important;
@@ -39,12 +58,9 @@ html body main section#t2.tab #elist .emp-details .emp-record-label {
   color:rgba(255,255,255,.82)!important;
   -webkit-text-fill-color:rgba(255,255,255,.82)!important;
 }
-
-/* Explicitly override the older black-text rule for numeric values in expanded employee details. */
+/* Override the older black-text rule for expanded employee detail values. */
 html body main section#t2.tab #elist .emp-details .emp-stat-value,
-html body main section#t2.tab #elist .emp-details .emp-record .emp-record-value,
-html body main section#t2.tab #elist .emp-details .emp-record *,
-html body main section#t2.tab #elist .emp-details .emp-stat {
-  color:#ffffff!important;
-  -webkit-text-fill-color:#ffffff!important;
+html body main section#t2.tab #elist .emp-details .emp-record-value {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
 }
