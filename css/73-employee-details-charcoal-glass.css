@@ -64,3 +64,10 @@ html body main section#t2.tab #elist .emp-details .emp-record-value {
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
 }
+
+/* Text color only: keep all existing backgrounds, borders, cells and layout unchanged. */
+html body main section#t2.tab #elist .emp-details,
+html body main section#t2.tab #elist .emp-details * {
+  color:#FFFFFF!important;
+  -webkit-text-fill-color:#FFFFFF!important;
+}
