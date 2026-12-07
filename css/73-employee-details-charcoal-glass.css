@@ -1,0 +1,41 @@
+/* Employee expanded details only: charcoal liquid glass, white readable text. */
+html body main section#t2.tab #elist .emp-details {
+  color:#fff!important;
+  background:rgba(17,17,17,.78)!important;
+  background-color:rgba(17,17,17,.78)!important;
+  background-image:linear-gradient(135deg,rgba(255,255,255,.09),rgba(17,17,17,.72) 58%,rgba(34,197,94,.055))!important;
+  -webkit-backdrop-filter:blur(16px) saturate(140%)!important;
+  backdrop-filter:blur(16px) saturate(140%)!important;
+  border:1px solid rgba(34,197,94,.58)!important;
+  border-radius:16px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.28)!important;
+  padding:12px!important;
+}
+html body main section#t2.tab #elist .emp-details,
+html body main section#t2.tab #elist .emp-details * {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html body main section#t2.tab #elist .emp-details .emp-stat,
+html body main section#t2.tab #elist .emp-details .emp-record,
+html body main section#t2.tab #elist .emp-details .emp-record-cell,
+html body main section#t2.tab #elist .emp-details .emp-stats,
+html body main section#t2.tab #elist .emp-details .emp-record-grid,
+html body main section#t2.tab #elist .emp-details .qr-actions button {
+  background:rgba(0,0,0,.38)!important;
+  background-color:rgba(0,0,0,.38)!important;
+  background-image:linear-gradient(135deg,rgba(255,255,255,.075),rgba(0,0,0,.34) 65%,rgba(34,197,94,.035))!important;
+  -webkit-backdrop-filter:blur(10px) saturate(130%)!important;
+  backdrop-filter:blur(10px) saturate(130%)!important;
+  border:1px solid rgba(34,197,94,.42)!important;
+  border-radius:12px!important;
+}
+html body main section#t2.tab #elist .emp-details .emp-section-title {
+  color:#fff!important;
+  border-color:rgba(34,197,94,.45)!important;
+}
+html body main section#t2.tab #elist .emp-details .emp-stat-label,
+html body main section#t2.tab #elist .emp-details .emp-record-label {
+  color:rgba(255,255,255,.82)!important;
+  -webkit-text-fill-color:rgba(255,255,255,.82)!important;
+}
