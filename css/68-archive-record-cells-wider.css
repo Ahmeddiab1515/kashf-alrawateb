@@ -23,17 +23,8 @@ html body main section#t1.tab .wrap table {
   box-sizing:border-box!important;
 }
 
-/* Identical five-column tracks apply to every row, including expanded records. */
-html body main section#t1.tab .wrap th:nth-child(1),
-html body main section#t1.tab #arch td:nth-child(1) {width:24%!important}
-html body main section#t1.tab .wrap th:nth-child(2),
-html body main section#t1.tab #arch td:nth-child(2) {width:18%!important}
-html body main section#t1.tab .wrap th:nth-child(3),
-html body main section#t1.tab #arch td:nth-child(3) {width:16%!important}
-html body main section#t1.tab .wrap th:nth-child(4),
-html body main section#t1.tab #arch td:nth-child(4) {width:16%!important}
-html body main section#t1.tab .wrap th:nth-child(5),
-html body main section#t1.tab #arch td:nth-child(5) {width:26%!important}
+/* Column widths are intentionally NOT set here: archive rows are laid out as cards (CSS grid) in 01-base-layout.css,
+   and percentage widths on grid cells made the name and value tiles narrow and broke the text. */
 
 html body main section#t1.tab .wrap th,
 html body main section#t1.tab #arch td {
@@ -123,20 +114,6 @@ html body main section#t1.tab #arch td small {
   overflow-wrap:anywhere!important;
 }
 
-/* Tablet: retain all five columns and give the employee and total columns room. */
-@media (max-width:900px) and (min-width:601px) {
-  html body main section#t1.tab .wrap th:nth-child(1),
-  html body main section#t1.tab #arch td:nth-child(1) {width:25%!important}
-  html body main section#t1.tab .wrap th:nth-child(2),
-  html body main section#t1.tab #arch td:nth-child(2) {width:17%!important}
-  html body main section#t1.tab .wrap th:nth-child(3),
-  html body main section#t1.tab #arch td:nth-child(3) {width:16%!important}
-  html body main section#t1.tab .wrap th:nth-child(4),
-  html body main section#t1.tab #arch td:nth-child(4) {width:16%!important}
-  html body main section#t1.tab .wrap th:nth-child(5),
-  html body main section#t1.tab #arch td:nth-child(5) {width:26%!important}
-}
-
 /* Phones: fit the viewport while keeping text and action buttons legible. */
 @media (max-width:600px) {
   html body main section#t1.tab .wrap table {
@@ -144,16 +121,6 @@ html body main section#t1.tab #arch td small {
     max-width:calc(100% - 4px)!important;
     border-spacing:1px 4px!important;
   }
-  html body main section#t1.tab .wrap th:nth-child(1),
-  html body main section#t1.tab #arch td:nth-child(1) {width:25%!important}
-  html body main section#t1.tab .wrap th:nth-child(2),
-  html body main section#t1.tab #arch td:nth-child(2) {width:17%!important}
-  html body main section#t1.tab .wrap th:nth-child(3),
-  html body main section#t1.tab #arch td:nth-child(3) {width:16%!important}
-  html body main section#t1.tab .wrap th:nth-child(4),
-  html body main section#t1.tab #arch td:nth-child(4) {width:16%!important}
-  html body main section#t1.tab .wrap th:nth-child(5),
-  html body main section#t1.tab #arch td:nth-child(5) {width:26%!important}
 
   html body main section#t1.tab .wrap th,
   html body main section#t1.tab #arch td,
