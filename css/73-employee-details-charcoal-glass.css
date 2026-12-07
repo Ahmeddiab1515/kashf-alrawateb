@@ -71,3 +71,10 @@ html body main section#t2.tab #elist .emp-details * {
   color:#FFFFFF!important;
   -webkit-text-fill-color:#FFFFFF!important;
 }
+
+/* Final text-only override: defeat legacy black text rules in employee details. */
+html body main section#t2.tab #elist .emp-details,
+html body main section#t2.tab #elist .emp-details *:not(svg):not(path) {
+  color:#FFFFFF!important;
+  -webkit-text-fill-color:#FFFFFF!important;
+}
