@@ -1,0 +1,14 @@
+/* App-wide white text only. Preserve all backgrounds, borders, layout and behavior. */
+html body *:not(svg):not(path):not(img):not(video):not(canvas) {
+  color:#FFFFFF!important;
+  -webkit-text-fill-color:#FFFFFF!important;
+}
+html body input::placeholder,
+html body textarea::placeholder {
+  color:rgba(255,255,255,.72)!important;
+  -webkit-text-fill-color:rgba(255,255,255,.72)!important;
+}
+html body option {
+  color:#FFFFFF!important;
+  background-color:#111111!important;
+}
