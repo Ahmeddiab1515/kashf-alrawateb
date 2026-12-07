@@ -1,5 +1,7 @@
 /* App-wide white text only. Preserve all backgrounds, borders, layout and behavior. */
-html body *:not(svg):not(path):not(img):not(video):not(canvas) {
+html body *,
+html body *::before,
+html body *::after {
   color:#FFFFFF!important;
   -webkit-text-fill-color:#FFFFFF!important;
 }
