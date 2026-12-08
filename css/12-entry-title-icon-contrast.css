@@ -1,3 +1,12 @@
-
-/* تغيير لون أيقونة القلم بجوار عنوان شاشة الإدخال فقط */
-#t0 .entry-intro .entry-mark{color:#1d4ed8!important}
+/* أيقونة القلم بجوار عنوان شاشة الإدخال: زجاج فحمي بحافة خضراء هادئة فقط. */
+html body main section#t0.tab .entry-intro .entry-mark{
+  color:#FFFFFF!important;
+  -webkit-text-fill-color:#FFFFFF!important;
+  background:rgba(17,17,17,.78)!important;
+  background-color:rgba(17,17,17,.78)!important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.105) 0%,rgba(17,17,17,.74) 58%,rgba(34,197,94,.075) 100%)!important;
+  border:1px solid rgba(134,239,172,.52)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(155%)!important;
+  backdrop-filter:blur(14px) saturate(155%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 3px 12px rgba(0,0,0,.28)!important;
+}
