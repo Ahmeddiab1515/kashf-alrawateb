@@ -1,0 +1,43 @@
+/* Scoped visual correction for the employee QR/account overlay only.
+   Keep every existing QR, password, save, PDF and close handler untouched. */
+.qr-overlay{
+  background:rgba(0,0,0,.78)!important;
+  -webkit-backdrop-filter:blur(14px)!important;
+  backdrop-filter:blur(14px)!important;
+}
+.qr-panel{
+  background:linear-gradient(145deg,rgba(35,37,37,.97),rgba(12,14,14,.97))!important;
+  border:1px solid rgba(140,205,175,.42)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(135%)!important;
+  backdrop-filter:blur(24px) saturate(135%)!important;
+}
+/* Employee name and company name are the only green text in this card. */
+.qr-panel #qrPanelBody > div[style*="background"] > div:nth-child(2),
+.qr-panel #qrPanelBody > div[style*="background"] > div:nth-child(2) *,
+.qr-panel #qrPanelBody > div[style*="background"] > div:nth-child(3),
+.qr-panel #qrPanelBody > div[style*="background"] > div:nth-child(3) *{
+  color:#22c55e!important;
+  -webkit-text-fill-color:#22c55e!important;
+}
+/* Keep the existing close action; show its control as an X. */
+.qr-panel .qr-close{
+  width:38px!important;
+  min-width:38px!important;
+  height:38px!important;
+  padding:0!important;
+  font-size:0!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.qr-panel .qr-close::after{
+  content:"×";
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-size:25px;
+  line-height:1;
+}
+.qr-panel button{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
