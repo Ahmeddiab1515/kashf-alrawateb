@@ -1,4 +1,4 @@
-/* كشف الحساب داخل شاشة الموظفين: هذه القواعد تأتي بعد تنسيقات الزجاج لضمان ظهور النص بالأسود. */
+/* كشف الحساب داخل شاشة الموظفين: هذه القواعد تأتي بعد تنسيقات الزجاج لضمان ظهور النص بالأبيض. */
 html body main section#t2.tab #elist .emp-details,
 html body main section#t2.tab #elist .emp-details *,
 html body main section#t2.tab #elist .emp-details .emp-section-title,
@@ -7,6 +7,6 @@ html body main section#t2.tab #elist .emp-details .emp-stat-label,
 html body main section#t2.tab #elist .emp-details .emp-stat-value,
 html body main section#t2.tab #elist .emp-details .emp-record,
 html body main section#t2.tab #elist .emp-details .emp-record * {
-  color:#000000!important;
-  -webkit-text-fill-color:#000000!important;
+  color:#FFFFFF!important;
+  -webkit-text-fill-color:#FFFFFF!important;
 }
