@@ -1,0 +1,33 @@
+name: Responsive layout audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/scripts/responsive-layout-audit.cjs"
+      - ".github/workflows/responsive-layout-audit.yml"
+  workflow_dispatch:
+
+jobs:
+  responsive-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: npm install --no-save --package-lock=false playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run responsive audit
+        run: node .github/scripts/responsive-layout-audit.cjs
+      - name: Upload screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-layout-audit
+          path: responsive-audit-artifacts/
+          if-no-files-found: warn
