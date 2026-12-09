@@ -133,7 +133,7 @@ const server = http.createServer((req, res) => {
       })
     );
     if (archiveStats.length !== 6 || archiveStats.some(item => {
-      const edge = item.border.match(/rgba?\\(([^)]+)\\)/);
+      const edge = item.border.match(/rgba?\(([^)]+)\)/);
       const channels = edge ? edge[1].split(",").map(value => Number.parseFloat(value.trim())) : [];
       const greenEdge = channels.length >= 3 &&
         channels[1] > channels[0] &&
