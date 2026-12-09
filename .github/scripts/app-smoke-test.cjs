@@ -122,10 +122,21 @@ const server = http.createServer((req, res) => {
     }
     if (archiveScreenBackground !== "rgb(17, 17, 17)") throw new Error("Archive screen background is not charcoal: " + archiveScreenBackground);
     const archiveStats = await page.locator('#t1 .stats > .stat').evaluateAll(cards =>
-      cards.map(card => getComputedStyle(card).backgroundColor)
+      cards.map(card => {
+        const style = getComputedStyle(card);
+        return {
+          background: style.backgroundColor,
+          blur: style.backdropFilter || style.webkitBackdropFilter,
+          border: style.borderTopColor
+        };
+      })
     );
-    if (archiveStats.length !== 6 || archiveStats.some(color => color !== "rgba(0, 0, 0, 0)")) {
-      throw new Error("Archive statistic cards still have a separate background instead of showing the charcoal screen: " + JSON.stringify(archiveStats));
+    if (archiveStats.length !== 6 || archiveStats.some(item =>
+      item.background !== "rgba(210, 255, 231, 0.106)" ||
+      !item.blur.startsWith("blur(18px)") ||
+      item.border !== "rgba(167, 243, 208, 0.88)"
+    )) {
+      throw new Error("Archive statistic cards do not match their approved liquid-glass styling: " + JSON.stringify(archiveStats));
     }
 
     // Exercise real navigation and the employee add/search workflow in an isolated browser context.
