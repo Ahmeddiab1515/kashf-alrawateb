@@ -91,10 +91,10 @@ const server = http.createServer((req, res) => {
       await page.locator("#skipOldBackup").click();
       await page.locator("#firstBackupPrompt").waitFor({ state: "hidden", timeout: 5000 });
     }
-    // The current app intentionally has three main tabs and no theme/settings tab.
-    const mainTabs = await page.locator('nav button[data-t]').evaluateAll(els => els.map(el => el.getAttribute("data-t")));
-    if (JSON.stringify(mainTabs) !== JSON.stringify(["0", "1", "2"])) {
-      throw new Error("Main navigation no longer matches the three supported app tabs: " + JSON.stringify(mainTabs));
+    // The app has three static tabs plus the settings tab added by js/04-language-and-translation.js.
+    const mainTabs = await page.locator('nav[aria-label="التنقل الرئيسي"] > button[data-t]').evaluateAll(els => els.map(el => el.getAttribute("data-t")));
+    if (JSON.stringify(mainTabs) !== JSON.stringify(["0", "1", "2", "3"])) {
+      throw new Error("Main navigation no longer matches the four supported app tabs: " + JSON.stringify(mainTabs));
     }
 
     // Verify archive statistics sit directly on the charcoal archive screen, with no gray card fill.
