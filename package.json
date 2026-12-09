@@ -1,0 +1,52 @@
+{
+  "name": "kashf-alrawateb-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Windows desktop edition of Kashf Alrawateb",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.ahmeddiab1515.kashf-alrawateb",
+    "productName": "كشف الرواتب",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/**/*",
+      "index.html",
+      "css/**/*",
+      "js/**/*",
+      "vendor/**/*",
+      "qrcode.min.js",
+      "manifest.webmanifest",
+      "sw.js"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "كشف الرواتب"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+name: Windows desktop build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - windows-app/electron-desktop-20261209
+    paths:
+      - "package.json"
+      - "desktop/**"
+      - "index.html"
+      - "css/**"
+      - "js/**"
+      - "vendor/**"
+      - "qrcode.min.js"
+      - "manifest.webmanifest"
+      - "sw.js"
+      - ".github/workflows/windows-desktop-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Windows installer and portable app
+        run: npm run dist:win -- --publish never
+
+      - name: Upload Windows packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: kashf-alrawateb-windows
+          path: |
+            release/*.exe
+            !release/*uninstaller.exe
+            !release/*.blockmap
+          if-no-files-found: error
+          retention-days: 30
