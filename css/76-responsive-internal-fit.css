@@ -1,0 +1,33 @@
+/* Responsive containment: preserve the approved visual design and existing behavior. */
+#appThemesCard{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+#appThemesCard > *,
+#appThemesCard .card,
+#appThemesCard button,
+#appThemesCard input,
+#appThemesCard select{
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+#t0 #transfer{
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+#t1 .archive-actions{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  box-sizing:border-box!important;
+}
+#t1 .archive-actions > .archive-action{
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
