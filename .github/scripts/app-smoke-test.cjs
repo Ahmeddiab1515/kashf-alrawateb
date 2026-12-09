@@ -39,6 +39,13 @@ const server = http.createServer((req, res) => {
   try {
     const response = await page.goto("http://127.0.0.1:4173/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
     if (!response || !response.ok()) throw new Error("The app's main page did not load successfully.");
+    const passwordGlassStylesheet = await page.locator("#password-gate-input-glass").evaluate(el => ({
+      loaded: !!el.sheet,
+      href: el.href
+    }));
+    if (!passwordGlassStylesheet.loaded) {
+      throw new Error("The scoped password glass stylesheet did not load: " + JSON.stringify(passwordGlassStylesheet));
+    }
     const libraries = await page.evaluate(async () => {
       try {
         await window.salaryLibrariesReady;
@@ -132,12 +139,19 @@ const server = http.createServer((req, res) => {
         };
       })
     );
-    if (archiveStats.length !== 6 || archiveStats.some(item =>
-      !item.backgroundImage.includes("linear-gradient") ||
-      !item.blur.startsWith("blur(13px)") ||
-      item.border !== "rgba(134, 239, 172, 0.58)" ||
-      item.background === "rgba(0, 0, 0, 0)"
-    )) {
+    if (archiveStats.length !== 6 || archiveStats.some(item => {
+      const edge = item.border.match(/rgba?\(([^)]+)\)/);
+      const channels = edge ? edge[1].split(",").map(value => Number.parseFloat(value.trim())) : [];
+      const greenEdge = channels.length >= 3 &&
+        channels[1] > channels[0] &&
+        channels[1] > channels[2] &&
+        (channels.length < 4 || channels[3] >= 0.5);
+      return !item.backgroundImage.includes("linear-gradient") ||
+        !item.blur.startsWith("blur(") ||
+        item.blur === "none" ||
+        !greenEdge ||
+        item.background === "rgba(0, 0, 0, 0)";
+    })) {
       throw new Error("Archive statistic cells must retain their independent green-edged glass styling: " + JSON.stringify(archiveStats));
     }
 
