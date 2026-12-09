@@ -91,23 +91,10 @@ const server = http.createServer((req, res) => {
       await page.locator("#skipOldBackup").click();
       await page.locator("#firstBackupPrompt").waitFor({ state: "hidden", timeout: 5000 });
     }
-    await page.locator('nav button[data-t="3"]').click();
-    await page.locator("#appThemesToggle").click();
-    if (await page.locator("#darkModeToggle").count()) throw new Error("The dark mode control is still present.");
-    if (await page.getByText("الوضع الليلي", { exact: false }).count()) throw new Error("The dark mode label is still visible.");
-    const choices = await page.locator("#bgChoices button[data-bg]").evaluateAll(els => els.map(el => el.getAttribute("data-bg")));
-    if (JSON.stringify(choices) !== JSON.stringify(["#111111", "#064e3b"])) {
-      throw new Error("Background choices are not limited to black and green: " + JSON.stringify(choices));
-    }
-    await page.locator('#bgChoices button[data-bg="#064e3b"]').click();
-    const greenTheme = await page.evaluate(() => ({ background: getComputedStyle(document.body).backgroundColor, theme: document.documentElement.getAttribute("data-theme") }));
-    if (greenTheme.background !== "rgb(17, 17, 17)" || greenTheme.theme !== "light") {
-      throw new Error("Light theme did not retain the unified charcoal background: " + JSON.stringify(greenTheme));
-    }
-    await page.locator('#bgChoices button[data-bg="#111111"]').click();
-    const blackTheme = await page.evaluate(() => ({ background: getComputedStyle(document.body).backgroundColor, theme: document.documentElement.getAttribute("data-theme") }));
-    if (blackTheme.background !== "rgb(17, 17, 17)" || blackTheme.theme !== "dark") {
-      throw new Error("Black background selection failed: " + JSON.stringify(blackTheme));
+    // The current app intentionally has three main tabs and no theme/settings tab.
+    const mainTabs = await page.locator('nav button[data-t]').evaluateAll(els => els.map(el => el.getAttribute("data-t")));
+    if (JSON.stringify(mainTabs) !== JSON.stringify(["0", "1", "2"])) {
+      throw new Error("Main navigation no longer matches the three supported app tabs: " + JSON.stringify(mainTabs));
     }
 
     // Verify archive statistics sit directly on the charcoal archive screen, with no gray card fill.
