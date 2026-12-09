@@ -114,9 +114,9 @@ const server = http.createServer((req, res) => {
       })
     );
     if (archiveActionGlass.length !== 3 || archiveActionGlass.some(item =>
-      !item.blur.startsWith("blur(9px)") ||
-      item.border !== "rgba(34, 197, 94, 0.72)" ||
-      (!item.backgroundImage.includes("linear-gradient") && item.background !== "rgba(255, 255, 255, 0.055)")
+      !item.blur.startsWith("blur(13px)") ||
+      item.border !== "rgba(134, 239, 172, 0.58)" ||
+      (!item.backgroundImage.includes("linear-gradient") && item.background !== "rgba(255, 255, 255, 0.045)")
     )) {
       throw new Error("Archive action cells must retain their independent green-edged glass styling: " + JSON.stringify(archiveActionGlass));
     }
