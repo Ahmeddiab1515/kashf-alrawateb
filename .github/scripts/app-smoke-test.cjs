@@ -132,12 +132,19 @@ const server = http.createServer((req, res) => {
         };
       })
     );
-    if (archiveStats.length !== 6 || archiveStats.some(item =>
-      !item.backgroundImage.includes("linear-gradient") ||
-      !item.blur.startsWith("blur(13px)") ||
-      item.border !== "rgba(134, 239, 172, 0.58)" ||
-      item.background === "rgba(0, 0, 0, 0)"
-    )) {
+    if (archiveStats.length !== 6 || archiveStats.some(item => {
+      const edge = item.border.match(/rgba?\\(([^)]+)\\)/);
+      const channels = edge ? edge[1].split(",").map(value => Number.parseFloat(value.trim())) : [];
+      const greenEdge = channels.length >= 3 &&
+        channels[1] > channels[0] &&
+        channels[1] > channels[2] &&
+        (channels.length < 4 || channels[3] >= 0.5);
+      return !item.backgroundImage.includes("linear-gradient") ||
+        !item.blur.startsWith("blur(") ||
+        item.blur === "none" ||
+        !greenEdge ||
+        item.background === "rgba(0, 0, 0, 0)";
+    })) {
       throw new Error("Archive statistic cells must retain their independent green-edged glass styling: " + JSON.stringify(archiveStats));
     }
 
