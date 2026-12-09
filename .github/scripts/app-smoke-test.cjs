@@ -39,6 +39,13 @@ const server = http.createServer((req, res) => {
   try {
     const response = await page.goto("http://127.0.0.1:4173/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
     if (!response || !response.ok()) throw new Error("The app's main page did not load successfully.");
+    const passwordGlassStylesheet = await page.locator("#password-gate-input-glass").evaluate(el => ({
+      loaded: !!el.sheet,
+      href: el.href
+    }));
+    if (!passwordGlassStylesheet.loaded) {
+      throw new Error("The scoped password glass stylesheet did not load: " + JSON.stringify(passwordGlassStylesheet));
+    }
     const libraries = await page.evaluate(async () => {
       try {
         await window.salaryLibrariesReady;
