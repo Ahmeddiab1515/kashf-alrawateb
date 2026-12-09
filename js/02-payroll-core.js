@@ -1,9 +1,9 @@
 
-var KEY="salary_preview_v1",S={emps:[],rows:[],co:"GCC"},recv="لا",recvAmount=0,openG={};
+var KEY="salary_preview_v1",S={emps:[],rows:[],co:"GCC"},recv="لا",recvAmount=0,openG={},lastSavedState=null;
 // [04] أدوات عامة والتخزين المحلي والتهيئة
 function $(i){return document.getElementById(i)}
-function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.rows)S=d}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){alert("تعذر حفظ البيانات على هذا الجهاز. تأكد من وجود مساحة تخزين متاحة ثم حاول مرة أخرى.");return false}}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.rows)S=d}catch(e){}lastSavedState=JSON.stringify(S)}
+function save(){try{var data=JSON.stringify(S);localStorage.setItem(KEY,data);lastSavedState=data;return true}catch(e){if(lastSavedState){try{var previous=JSON.parse(lastSavedState);Object.keys(S).forEach(function(k){delete S[k]});Object.keys(previous).forEach(function(k){S[k]=previous[k]})}catch(restoreError){}}alert("تعذر حفظ البيانات على هذا الجهاز. تم الاحتفاظ بآخر بيانات محفوظة، ولم يتم اعتماد التغيير الأخير. تأكد من وجود مساحة تخزين متاحة ثم حاول مرة أخرى.");return false}}
 function r2(n){return Math.round(n*100)/100}
 function dedOf(r){return r.rate>0?r2(r.rate*r.abs):r2(r.sal/30*r.abs)}
 function netOf(r){return r2(r.sal-r.adv-dedOf(r))}
@@ -155,9 +155,9 @@ function renderArch(){
       advDate.textContent="تاريخ السلفة: "+(r.advDt||"—");advDate.style.cssText="display:block;margin-top:4px;color:var(--mut);font-size:11px";c1.appendChild(advDate);
       bx.style.cssText="display:flex;gap:6px;margin-top:5px;flex-wrap:wrap;justify-content:center";
       p.className="pill"+(r.recv==="نعم"?" y":"");p.textContent=r.recv==="نعم"?"تم التسليم":r.recv==="جزئي"?"تم استلام جزء":"لم يتم التسليم";
-      p.onclick=function(){var wasPartial=r.recv==="جزئي",partialAmount=Number(r.receivedAmount)||0;if(wasPartial&&!confirm("هذا السجل مسجل كاستلام جزئي بمبلغ "+partialAmount+" "+(window.salaryCurrencySymbol?window.salaryCurrencySymbol():"درهم")+" . هل تؤكد تحويل الحالة إلى تم التسليم بالكامل؟ سيتم إنهاء تسجيل المبلغ الجزئي لهذا السجل."))return;r.recv=r.recv==="نعم"?"لا":"نعم";if(r.recv!=="جزئي")delete r.receivedAmount;save();renderAll();if(r.recv==="نعم"){var employeeRows=S.rows.filter(function(row){return nk(row.name)===nk(r.name)}),allReceived=employeeRows.length>0&&employeeRows.every(function(row){return row.recv==="نعم"}),totalDue=r2(employeeRows.reduce(function(sum,row){return sum+netForRow(row)},0));if(allReceived&&totalDue>0){confirmEmployeeClear(r.name,totalDue,function(){S.rows=S.rows.filter(function(row){return nk(row.name)!==nk(r.name)});save();renderAll()})}}};
-      var part=document.createElement("button");part.className="pill";part.textContent="استلام جزء";part.onclick=function(){var due=netForRow(r),current=Number(r.receivedAmount)||0,symbol=window.salaryCurrencySymbol?window.salaryCurrencySymbol():"د.إ",answer=prompt("اكتب المبلغ الذي تم استلامه ("+symbol+")",current?String(current):"");if(answer===null)return;var amount=Number(String(answer).replace(/,/g,"").trim());if(!isFinite(amount)||amount<=0||amount>due){alert("اكتب مبلغًا أكبر من صفر ولا يتجاوز المستحق: "+due);return}r.receivedAmount=r2(amount);r.recv=amount>=due?"نعم":"جزئي";if(r.recv==="نعم")delete r.receivedAmount;save();renderAll()};
-      d.className="x";d.textContent="حذف";d.onclick=function(){var deletedName=r.name;S.rows.splice(x.i,1);if(!S.rows.some(function(row){return nk(row.name)===nk(deletedName)})){S.emps=S.emps.filter(function(employee){return nk(employee)!==nk(deletedName)});delete openG["emp:"+nk(deletedName)]}save();renderAll()};
+      p.onclick=function(){var wasPartial=r.recv==="جزئي",partialAmount=Number(r.receivedAmount)||0;if(wasPartial&&!confirm("هذا السجل مسجل كاستلام جزئي بمبلغ "+partialAmount+" "+(window.salaryCurrencySymbol?window.salaryCurrencySymbol():"درهم")+" . هل تؤكد تحويل الحالة إلى تم التسليم بالكامل؟ سيتم إنهاء تسجيل المبلغ الجزئي لهذا السجل."))return;r.recv=r.recv==="نعم"?"لا":"نعم";if(r.recv!=="جزئي")delete r.receivedAmount;if(!save()){renderAll();return}renderAll();if(r.recv==="نعم"){var employeeRows=S.rows.filter(function(row){return nk(row.name)===nk(r.name)}),allReceived=employeeRows.length>0&&employeeRows.every(function(row){return row.recv==="نعم"}),totalDue=r2(employeeRows.reduce(function(sum,row){return sum+netForRow(row)},0));if(allReceived&&totalDue>0){confirmEmployeeClear(r.name,totalDue,function(){S.rows=S.rows.filter(function(row){return nk(row.name)!==nk(r.name)});if(!save()){renderAll();return}renderAll()})}}};
+      var part=document.createElement("button");part.className="pill";part.textContent="استلام جزء";part.onclick=function(){var due=netForRow(r),current=Number(r.receivedAmount)||0,symbol=window.salaryCurrencySymbol?window.salaryCurrencySymbol():"د.إ",answer=prompt("اكتب المبلغ الذي تم استلامه ("+symbol+")",current?String(current):"");if(answer===null)return;var amount=Number(String(answer).replace(/,/g,"").trim());if(!isFinite(amount)||amount<=0||amount>due){alert("اكتب مبلغًا أكبر من صفر ولا يتجاوز المستحق: "+due);return}r.receivedAmount=r2(amount);r.recv=amount>=due?"نعم":"جزئي";if(r.recv==="نعم")delete r.receivedAmount;if(!save()){renderAll();return}renderAll()};
+      d.className="x";d.textContent="حذف";d.onclick=function(){var deletedName=r.name;S.rows.splice(x.i,1);if(!S.rows.some(function(row){return nk(row.name)===nk(deletedName)})){S.emps=S.emps.filter(function(employee){return nk(employee)!==nk(deletedName)});delete openG["emp:"+nk(deletedName)]}if(!save()){renderAll();return}renderAll()};
       bx.appendChild(p);bx.appendChild(part);bx.appendChild(d);c1.appendChild(bx);
       [salaryForRow(r),r.adv,r.abs,netForRow(r)].forEach(function(v){td(sr,v)});tb.appendChild(sr);
     });
@@ -375,17 +375,17 @@ function exportPdf(){
   next();
 }
 $("xl").onclick=exportXlsx;$("pd").onclick=exportPdf;
-$("deleteArchive").onclick=function(){if(!S.rows.length){say("xmsg","الأرشيف فاضي");return}if(!confirm("هل أنت متأكد من حذف الأرشيف كله؟ لا يمكن التراجع عن هذا الحذف."))return;S.rows=[];save();renderArch();if(typeof renderEmps==="function")renderEmps();say("xmsg","تم حذف جميع سجلات الأرشيف. بيانات الموظفين والإعدادات محفوظة.","ok")};
+$("deleteArchive").onclick=function(){if(!S.rows.length){say("xmsg","الأرشيف فاضي");return}if(!confirm("هل أنت متأكد من حذف الأرشيف كله؟ لا يمكن التراجع عن هذا الحذف."))return;S.rows=[];if(!save()){renderAll();say("xmsg","تعذر حذف الأرشيف لأن التغيير لم يُحفظ. البيانات السابقة ما زالت موجودة.","bad");return}renderArch();if(typeof renderEmps==="function")renderEmps();say("xmsg","تم حذف جميع سجلات الأرشيف. بيانات الموظفين والإعدادات محفوظة.","ok")};
 function setRecv(v){recv=v;if(v!=="جزئي")recvAmount=0;$("yes").className="yes"+(v==="نعم"?" on":"");$("no").className="no"+(v==="لا"?" on":"");$("partRecv").className="no"+(v==="جزئي"?" on":"");$("recvAmountWrap").hidden=v!=="جزئي";if(v==="جزئي")$("recvAmountInput").focus()}
 $("yes").onclick=function(){setRecv("نعم")};$("no").onclick=function(){setRecv("لا")};$("partRecv").onclick=function(){setRecv("جزئي")};
 ["sal","adv","abs","rate"].forEach(function(i){$(i).onchange=calc});
 $("q").oninput=renderArch;
-$("co").oninput=function(){S.co=$("co").value;save();var ct=$("coTag"),cn=String(S.co||"").trim();ct.textContent=cn;ct.style.display=cn?"block":"none"};
+$("co").oninput=function(){S.co=$("co").value;if(!save())$("co").value=S.co||"GCC";var ct=$("coTag"),cn=String(S.co||"").trim();ct.textContent=cn;ct.style.display=cn?"block":"none"};
 $("addEmp").onclick=function(){
   var n=$("newName").value.trim();
   if(!n){say("emsg","اكتب اسم الموظف","bad");return}
   if(canon(n)!==n||S.emps.indexOf(n)>-1){say("emsg","الموظف موجود بالفعل","bad");return}
-  S.emps.push(n);save();$("newName").value="";renderAll();say("emsg","تمت إضافة الموظف ✓","ok");
+  S.emps.push(n);if(!save()){renderAll();return}$("newName").value="";renderAll();say("emsg","تمت إضافة الموظف ✓","ok");
 };
 // [07] التحقق من بيانات الراتب وإضافتها إلى الأرشيف
 $("transfer").onclick=function(){
@@ -398,7 +398,7 @@ $("transfer").onclick=function(){
   if(S.emps.indexOf(name)<0)S.emps.push(name);
   var savedRecv=recv==="جزئي"&&r2(partialAmount)>=r2(net)?"نعم":recv;
   S.rows.push({date:$("dt").value||today(),co:S.co,name:name,sal:parseFloat($("sal").value),adv:parseFloat($("adv").value)||0,advDt:$("advDt").value,abs:parseFloat($("abs").value)||0,rate:parseFloat($("rate").value)||0,recv:savedRecv,receivedAmount:savedRecv==="جزئي"?r2(partialAmount):0});
-  save();renderAll();
+  if(!save()){renderAll();return}renderAll();
   $("emp").value="";$("sal").value="";$("adv").value="";$("advDt").value="";$("abs").value="";$("rate").value="";$("recvAmountInput").value="";setRecv("لا");calc();
   say("msg",had?"تمت الإضافة على نفس الاسم: "+name+" ✓":"تم الحفظ في الأرشيف ✓","ok");
 };
