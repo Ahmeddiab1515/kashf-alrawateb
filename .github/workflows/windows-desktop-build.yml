@@ -36,12 +36,15 @@ jobs:
         run: npm install
 
       - name: Build Windows installer and portable app
-        run: npm run dist:win
+        run: npm run dist:win -- --publish never
 
       - name: Upload Windows packages
         uses: actions/upload-artifact@v4
         with:
           name: kashf-alrawateb-windows
-          path: release/*.exe
+          path: |
+            release/*.exe
+            !release/*uninstaller.exe
+            !release/*.blockmap
           if-no-files-found: error
           retention-days: 30
