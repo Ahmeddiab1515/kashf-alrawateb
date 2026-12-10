@@ -480,6 +480,64 @@ PAT_AR.push(
  [/^Received: (.+) AED — Deductions exceed unpaid salary by: (.+) AED — Advances: (.+)$/,"تم استلام: $1 درهم — الخصومات تجاوزت الراتب غير المستلم بمقدار: $2 درهم — السلف: $3"]
 );
 Object.assign(EN,{"جزئي":"Partial","استلام جزء":"Partial payment","المبلغ المستلم جزئيًا":"Partially received amount","اكتب المبلغ المستلم":"Enter amount received","اكتب المبلغ المستلم بشكل صحيح، ولا يتجاوز المجموع المستحق.":"Enter a valid amount that does not exceed the amount due.","تم استلام جزء":"Partially received","تم استلام: ":"Received: ","المتبقي: ":"Remaining: "});
+
+/* Additional complete English coverage for employee cards, payment states and QR/PDF dialogs. */
+Object.assign(EN,{
+"حالة الاستلام":"Payment status",
+"استلم الراتب":"Salary received",
+"استلم جزءًا من الراتب":"Partially received",
+"لم يستلم الراتب":"Salary not received",
+"الشركة: ":"Company: ",
+"اسم الموظف":"Employee name",
+"إنشاء كشف PDF جديد":"Create new PDF statement",
+"الكشوف السابقة":"Previous statements",
+"تفاصيل القيود":"Entry details",
+"الراتب المحتسب":"Calculated salary",
+"السلفة":"Advance",
+"تاريخ السلفة":"Advance date",
+"خصم الغياب":"Absence deduction",
+"الصافي المحتسب":"Calculated net pay",
+"الحالة":"Status",
+"عرض PDF":"View PDF",
+"جاري تحميل الكشوف المحفوظة…":"Loading saved statements…",
+"لا توجد كشوف PDF محفوظة لهذا العامل حتى الآن.":"No PDF statements have been saved for this employee yet.",
+"تعذر قراءة أرشيف PDF.":"Could not read the PDF archive.",
+"تعذر فتح ملف PDF.":"Could not open the PDF file.",
+"أدخل كلمة مرور التطبيق لعرض بيانات العامل.":"Enter the app password to view the employee's data.",
+"لا توجد كلمة مرور محفوظة بعد. أنشئ كلمة مرور من 4 خانات (حروف إنجليزية أو أرقام) لحماية عرض كشوف العامل.":"No password is set yet. Create a 4-character password (English letters or numbers) to protect access to the employee's statements.",
+"كلمة المرور":"Password",
+"كلمة مرور الباركود":"QR code password",
+"كلمة مرور الباركود":"QR code password",
+"placeholder":"placeholder",
+"أعد كتابة كلمة المرور":"Re-enter the password",
+"4 خانات: حروف أو أرقام":"4 characters: letters or numbers",
+"التالي: تأكيد كلمة المرور":"Next: confirm password",
+"اكتب 4 خانات من الحروف الإنجليزية أو الأرقام فقط.":"Enter exactly 4 English letters or numbers.",
+"البيانات داخل الباركود مشفّرة. بعد أي تعديل على بيانات العامل، أنشئ باركودًا جديدًا.":"The data in the QR code is encrypted. Create a new QR code after any changes to the employee's data.",
+"احتفظ بكلمة المرور وأرسلها للعامل بشكل منفصل عن صورة الباركود.":"Keep the password and send it to the employee separately from the QR code image.",
+"حفظ صورة QR":"Save QR image",
+"تأكيد كلمة المرور":"Confirm password",
+"عرض البيانات":"View data",
+"حفظ كلمة المرور وفتح الحساب":"Save password and open account",
+"كلمة المرور غير صحيحة.":"Incorrect password.",
+"كلمة المرور لازم تكون ٦ أحرف على الأقل.":"Password must be at least 6 characters.",
+"تأكيد كلمة المرور غير مطابق.":"Password confirmation does not match.",
+"تعذر التحقق من كلمة المرور.":"Could not verify the password.",
+"تعذر إعداد كلمة المرور.":"Could not set the password.",
+"هل تريد حذف بيانات الرواتب الخاصة به؟":"Do you want to delete this employee's payroll data?",
+"حفظ الصورة في الملفات":"Save image to Files",
+"جاري تجهيز الصورة...":"Preparing image...",
+"حذف بيانات الراتب":"Delete salary data",
+"الاحتفاظ بالبيانات":"Keep data",
+"تم تسليم المبلغ":"Amount delivered"
+});
+PAT.push(
+[/^تم استلام الراتب — السلف: (.+) — المبلغ: (.+) (.+)$/,"Salary received — Advances: $1 — Amount: $2 $3"],
+[/^لم يتم استلام الراتب — الخصومات تجاوزت الراتب بمقدار: (.+) (.+) — السلف: (.+)$/,"Salary not received — Deductions exceed salary by: $1 $2 — Advances: $3"],
+[/^لم يتم استلام الراتب — المبلغ المتبقي بعد الخصم: (.+) (.+) — السلف: (.+)$/,"Salary not received — Remaining amount after deductions: $1 $2 — Advances: $3"],
+[/^تم استلام: (.+) (.+) — لم يُستلم \(المتبقي\): (.+) (.+) — السلف: (.+)$/,"Received: $1 $2 — Not received (remaining): $3 $4 — Advances: $5"],
+[/^تم استلام: (.+) (.+) — المتبقي: (.+) (.+)$/,"Received: $1 $2 — Remaining: $3 $4"]
+);
 window.appTranslate=function(value){
   var text=String(value==null?"":value);
   return S.cfg&&S.cfg.lang==="en"?tr(text):toArabic(text);
