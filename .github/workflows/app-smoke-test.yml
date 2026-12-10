@@ -1,4 +1,4 @@
-name: App browser smoke test
+name: App browser smoke and responsive tests
 
 on:
   workflow_dispatch:
@@ -6,12 +6,14 @@ on:
     branches:
       - main
       - refactor/structure-safe
+      - refactor/css-cleanup-20261210
     paths:
       - "index.html"
       - "css/**"
       - "js/**"
       - ".github/workflows/app-smoke-test.yml"
       - ".github/scripts/app-smoke-test.cjs"
+      - ".github/scripts/responsive-layout-test.cjs"
   pull_request:
     branches:
       - main
@@ -21,6 +23,7 @@ on:
       - "js/**"
       - ".github/workflows/app-smoke-test.yml"
       - ".github/scripts/app-smoke-test.cjs"
+      - ".github/scripts/responsive-layout-test.cjs"
 
 jobs:
   chromium-smoke-test:
@@ -38,3 +41,12 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run browser smoke test
         run: node .github/scripts/app-smoke-test.cjs
+      - name: Run responsive viewport test
+        run: node .github/scripts/responsive-layout-test.cjs
+      - name: Upload responsive test report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-layout-test-results
+          path: test-results/
+          if-no-files-found: warn
