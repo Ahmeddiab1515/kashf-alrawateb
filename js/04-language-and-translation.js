@@ -507,8 +507,6 @@ Object.assign(EN,{
 "لا توجد كلمة مرور محفوظة بعد. أنشئ كلمة مرور من 4 خانات (حروف إنجليزية أو أرقام) لحماية عرض كشوف العامل.":"No password is set yet. Create a 4-character password (English letters or numbers) to protect access to the employee's statements.",
 "كلمة المرور":"Password",
 "كلمة مرور الباركود":"QR code password",
-"كلمة مرور الباركود":"QR code password",
-"placeholder":"placeholder",
 "أعد كتابة كلمة المرور":"Re-enter the password",
 "4 خانات: حروف أو أرقام":"4 characters: letters or numbers",
 "التالي: تأكيد كلمة المرور":"Next: confirm password",
