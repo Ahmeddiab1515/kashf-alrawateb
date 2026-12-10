@@ -77,14 +77,26 @@ const server = http.createServer((req, res) => {
           throw new Error("Main page failed to load.");
         }
 
-        await page.waitForTimeout(700);
-        const backupPrompt = page.locator("#firstBackupPrompt");
-        if (await backupPrompt.count() && await backupPrompt.isVisible().catch(() => false)) {
-          const skip = page.locator("#skipOldBackup");
-          if (await skip.count() && await skip.isVisible().catch(() => false)) {
-            await skip.click();
-            await backupPrompt.waitFor({ state: "hidden", timeout: 5000 }).catch(() => {});
+        // Wait for the real splash sequence to finish before interacting with the app.
+        // The first-backup prompt is intentionally shown after DOMContentLoaded and can
+        // overlap the splash, so checking it only once shortly after navigation is racy.
+        await page.waitForLoadState("load", { timeout: 30000 });
+        await page.locator("#splash").waitFor({ state: "detached", timeout: 15000 }).catch(async () => {
+          const splash = page.locator("#splash");
+          if (await splash.count() && await splash.isVisible().catch(() => false)) {
+            throw new Error("Splash screen did not finish before responsive checks.");
           }
+        });
+
+        const backupPrompt = page.locator("#firstBackupPrompt");
+        await backupPrompt.waitFor({ state: "visible", timeout: 2500 }).catch(() => {});
+        if (await backupPrompt.isVisible().catch(() => false)) {
+          const skip = page.locator("#skipOldBackup");
+          if (!(await skip.isVisible().catch(() => false))) {
+            throw new Error("First-backup prompt is visible but its 'Not now' button is unavailable.");
+          }
+          await skip.click();
+          await backupPrompt.waitFor({ state: "detached", timeout: 5000 });
         }
 
         const tabButtons = page.locator('nav[aria-label="التنقل الرئيسي"] > button[data-t]');
