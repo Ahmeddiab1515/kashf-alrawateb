@@ -694,4 +694,36 @@ g("emp").addEventListener("input",decForm);
 g("q").oninput=function(){renderArch()};
 apply();renderAll();
 mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","title","aria-label","alt","value"]});
+
+Object.assign(EN,{
+"كلمة مرور التطبيق":"App password",
+"كلمة مرور من ٦ أرقام لفتح التطبيق. يمكنك تغييرها من هنا في أي وقت.":"Use a six-digit password to unlock the app. You can change it here at any time.",
+"كلمة المرور الحالية":"Current password",
+"أدخل كلمة المرور الحالية":"Enter current password",
+"كلمة المرور الجديدة (٦ أرقام)":"New password (6 digits)",
+"تأكيد كلمة المرور الجديدة":"Confirm new password",
+"حفظ كلمة المرور":"Save password",
+"إلغاء الحماية":"Disable protection",
+"أنشئ كلمة مرور جديدة من ٦ أرقام لحماية التطبيق.":"Create a new six-digit password to protect the app.",
+"أدخل كلمة المرور الحالية، ثم اختر كلمة مرور جديدة من ٦ أرقام.":"Enter your current password, then choose a new six-digit password.",
+"كلمة المرور الجديدة يجب أن تكون ٦ أرقام بالضبط.":"The new password must be exactly six digits.",
+"تأكيد كلمة المرور غير مطابق.":"Password confirmation does not match.",
+"كلمة المرور الحالية غير صحيحة.":"Current password is incorrect.",
+"تم حفظ كلمة المرور الجديدة بنجاح.":"New password saved successfully.",
+"تعذر حفظ كلمة المرور. لم يتم تغييرها؛ حاول مرة أخرى.":"Could not save the password. It was not changed; try again.",
+"تعذر التحقق أو حفظ كلمة المرور على هذا المتصفح.":"Could not verify or save the password in this browser.",
+"الحماية غير مفعّلة حاليًا.":"Protection is not currently enabled.",
+"أدخل كلمة المرور الحالية أولًا.":"Enter your current password first.",
+"تم إلغاء حماية التطبيق بنجاح.":"App protection disabled successfully.",
+"تعذر إلغاء الحماية. لم يتم تغييرها.":"Could not disable protection. No changes were made.",
+"تعذر التحقق من كلمة المرور الحالية.":"Could not verify the current password.",
+"أدخل كلمة المرور المكوّنة من ٦ أرقام":"Enter your six-digit password",
+"تحقق":"Verify",
+"كلمة المرور غير صحيحة.":"Incorrect password.",
+"أدخل الأرقام الستة كاملة.":"Enter all six digits.",
+"استخدام كلمة المرور السابقة":"Use previous password",
+"كلمة المرور السابقة":"Previous password",
+"دخول":"Unlock"
+});
+
 })();
