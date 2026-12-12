@@ -105,36 +105,38 @@
       protectedBodyNodes=[];
     }
     var gate=document.createElement("div");gate.id="passwordGate";
-    gate.style.cssText="position:fixed;inset:0;z-index:2147483647;background:radial-gradient(ellipse at 50% 38%,rgba(45,212,191,.12),transparent 48%),linear-gradient(145deg,#090d0e 0%,#172324 52%,#090a0c 100%);-webkit-backdrop-filter:blur(26px) saturate(140%);backdrop-filter:blur(26px) saturate(140%);display:none;align-items:center;justify-content:center;padding:22px;direction:rtl;font-family:Tahoma,Arial,sans-serif";
-    gate.innerHTML='<form id="gateForm" autocomplete="off"><div class="otp-lock" id="lockMark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M19 29V21a13 13 0 0 1 26 0v8" stroke="#d1fae5" stroke-width="5" stroke-linecap="round" class="shackle"/><rect x="12" y="27" width="40" height="30" rx="8" fill="#164e45" stroke="#99f6e4" stroke-width="2.5"/><path d="M32 36a4.5 4.5 0 0 0-2.5 8.2V49h5v-4.8A4.5 4.5 0 0 0 32 36Z" fill="#ecfdf5"/></svg></div><h2>كشف الرواتب</h2><p class="otp-subtitle">أدخل كلمة المرور المكوّنة من ٦ أرقام</p><div class="otp-digits" id="gateDigits" dir="ltr"></div><button type="submit" class="otp-verify">تحقق</button><p id="gateMsg" role="alert" aria-live="assertive"></p><button type="button" id="legacyToggle" class="otp-legacy-toggle">استخدام كلمة المرور السابقة</button><div id="legacyWrap" hidden><input id="legacyPass" type="password" autocomplete="current-password" placeholder="كلمة المرور السابقة"><button type="button" id="legacyVerify" class="otp-verify">دخول</button></div><div class="otp-verified" id="otpVerified" hidden>✓ VERIFIED</div></form>';
+    gate.style.cssText="position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:24px 16px;direction:ltr;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#f2f5fb;background:radial-gradient(520px 360px at 78% 8%,rgba(242,176,30,.22),transparent 70%),radial-gradient(700px 500px at 10% 90%,rgba(130,136,148,.32),transparent 70%),#0c0d0f";
+    gate.innerHTML='<main class="card" id="otpCard"><svg class="lock" id="lock" viewBox="0 0 48 58" role="img" aria-label="Lock"><g class="shackle"><path d="M14 27V18a10 10 0 0 1 20 0v9" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></g><rect x="6" y="26" width="36" height="28" rx="8" fill="rgba(255,255,255,.1)" stroke="currentColor" stroke-width="2.5"/><rect x="8" y="28" width="32" height="10" rx="5" fill="rgba(255,255,255,.14)"/><circle class="key" cx="24" cy="39" r="3.6" fill="currentColor"/><rect class="key" x="22.6" y="41" width="2.8" height="7" rx="1.4" fill="currentColor"/></svg><div class="row" id="row" role="group" aria-label="6-digit code"></div><p class="msg" id="msg" role="alert"></p><button id="verify" disabled>Verify</button><div class="stamp" id="stamp">✓ VERIFIED</div><p class="resend" id="resend">Resend code in 0:20</p><button type="button" id="legacyToggle" class="legacy-toggle">Use previous password</button><div id="legacyWrap" hidden><input id="legacyPass" type="password" autocomplete="current-password" placeholder="Previous password"><button type="button" id="legacyVerify">Continue</button></div></main>';
     document.body.appendChild(gate);
-    var gateFields=[],gateDigits=document.getElementById("gateDigits");
-    for(var gi=0;gi<6;gi++){
-      var field=document.createElement("input");field.type="text";field.inputMode="numeric";field.autocomplete=gi===0?"one-time-code":"off";field.maxLength=1;field.pattern="[0-9]*";field.setAttribute("aria-label","الرقم "+(gi+1));
-      field.addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(-1);if(this.value&&this.nextElementSibling)this.nextElementSibling.focus();});
-      field.addEventListener("keydown",function(e){if(e.key==="Backspace"&&!this.value&&this.previousElementSibling)this.previousElementSibling.focus();if(e.key==="ArrowLeft"&&this.previousElementSibling)this.previousElementSibling.focus();if(e.key==="ArrowRight"&&this.nextElementSibling)this.nextElementSibling.focus();});
-      field.addEventListener("paste",function(e){var t=(e.clipboardData||window.clipboardData).getData("text").replace(/\D/g,"").slice(0,6);if(!t)return;e.preventDefault();gateFields.forEach(function(f,n){f.value=t[n]||"";});gateFields[Math.min(t.length,5)].focus();});
-      gateDigits.appendChild(field);gateFields.push(field);
+    var card=document.getElementById("otpCard"),row=document.getElementById("row"),msg=document.getElementById("msg"),btn=document.getElementById("verify"),stamp=document.getElementById("stamp"),resend=document.getElementById("resend"),lock=document.getElementById("lock");
+    var boxes=[],busy=false,reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+    for(var i=0;i<6;i++){
+      var b=document.createElement("input");b.className="box";b.maxLength=1;b.inputMode="numeric";b.autocomplete=i?"off":"one-time-code";b.setAttribute("aria-label","Digit "+(i+1));row.appendChild(b);boxes.push(b);
+      (function(b,i){
+        b.addEventListener("input",function(){b.value=b.value.replace(/\D/g,"").slice(-1);if(b.value){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");if(i<5)boxes[i+1].focus();}update();});
+        b.addEventListener("keydown",function(e){if(e.key==="Backspace"&&!b.value&&i>0){boxes[i-1].value="";boxes[i-1].focus();update();}if(e.key==="ArrowLeft"&&i>0)boxes[i-1].focus();if(e.key==="ArrowRight"&&i<5)boxes[i+1].focus();if(e.key==="Enter")submit();});
+        b.addEventListener("paste",function(e){var t=(e.clipboardData.getData("text")||"").replace(/\D/g,"").slice(0,6);if(!t)return;e.preventDefault();for(var k=0;k<6;k++)boxes[k].value=t[k]||"";boxes[Math.min(t.length,5)].focus();update();});
+      })(b,i);
     }
-    var gateForm=document.getElementById("gateForm"),gateMsg=document.getElementById("gateMsg"),gateLegacy=document.getElementById("legacyPass");
-    function gateValue(){return gateFields.map(function(f){return f.value;}).join("");}
-    function wrong(){
-      gateForm.classList.remove("otp-wrong");void gateForm.offsetWidth;gateForm.classList.add("otp-wrong");
-      gateFields.forEach(function(f){f.value="";});gateFields[0].focus();gateMsg.textContent="كلمة المرور غير صحيحة.";
+    function code(){return boxes.map(function(b){return b.value;}).join("");}
+    function update(){lock.style.setProperty("--p",code().length/6);lock.classList.toggle("typing",code().length>0);if(busy)return;msg.textContent="";card.classList.remove("bad");btn.disabled=code().length!==6;}
+    function unlock(){card.classList.add("good");lock.classList.add("open","good");boxes.forEach(function(b,i){setTimeout(function(){b.classList.add("ok");b.readOnly=true;},reduce?0:i*70);});setTimeout(function(){stamp.classList.add("show");btn.textContent="Verified";},reduce?0:500);setTimeout(function(){gate.remove();privacyCurtain.remove();releaseProtectedBody();},reduce?700:1350);}
+    function verifyValue(value){check(value).then(function(ok){if(ok){if(/^\d{6}$/.test(value)&&!cfg.passOtpV1){cfg.passOtpV1=true;save();}unlock();}else if(/^\d{6}$/.test(value)){busy=false;fail();}else{busy=false;var legacyMsg=document.getElementById("msg");legacyMsg.textContent="Wrong password. Try again.";var legacy=document.getElementById("legacyPass");if(legacy){legacy.value="";legacy.focus();}}}).catch(function(){busy=false;msg.textContent="Unable to verify the password on this browser.";btn.disabled=false;});}
+    btn.addEventListener("click",submit);
+    function submit(){if(busy||code().length!==6)return;busy=true;btn.disabled=true;boxes.forEach(function(b){b.blur();});verifyValue(code());}
+    function fail(){
+      card.classList.add("bad","shake");lock.classList.add("bad");var step=reduce?0:110;
+      boxes.forEach(function(b,i){setTimeout(function(){var r=b.getBoundingClientRect(),d=b.value;if(!reduce){var f=document.createElement("div");f.className="digit";f.textContent=d;f.style.left=r.left+r.width/2-6+"px";f.style.top=r.top+"px";document.body.appendChild(f);var dx=(Math.random()-.5)*90,rot=(Math.random()-.5)*540;f.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:"translate("+dx+"px,170px) rotate("+rot+"deg)",opacity:0}],{duration:900,easing:"cubic-bezier(.4,0,1,1)"}).onfinish=function(){f.remove();};b.animate([{transform:"rotate(0)"},{transform:"rotate(-24deg) translateY(4px)"}],{duration:260,easing:"ease-in",fill:"forwards"});}b.classList.add("fallen");},i*step);});
+      setTimeout(function(){card.classList.remove("shake");},520);
+      setTimeout(function(){msg.textContent="Wrong code. Try again.";boxes.forEach(function(b){b.getAnimations().forEach(function(a){a.cancel();});b.value="";b.classList.remove("fallen");});busy=false;lock.classList.remove("bad","typing");lock.style.setProperty("--p",0);boxes[0].focus();btn.disabled=true;},reduce?300:6*step+1300);
     }
-    function unlock(){
-      gateForm.classList.add("otp-success");
-      document.getElementById("otpVerified").hidden=false;
-      setTimeout(function(){gate.remove();privacyCurtain.remove();releaseProtectedBody();},850);
-    }
-    function verifyPassword(p){
-      check(p).then(function(ok){if(ok){if(/^\d{6}$/.test(p)&&!cfg.passOtpV1){cfg.passOtpV1=true;save();legacyToggle.style.display="none";}unlock();}else wrong();}).catch(function(){gateMsg.textContent="تعذر التحقق من كلمة المرور على هذا المتصفح.";});
-    }
-    gateForm.onsubmit=function(e){e.preventDefault();var p=gateValue();if(!/^\d{6}$/.test(p)){gateMsg.textContent="أدخل الأرقام الستة كاملة.";return;}verifyPassword(p);};
-    var legacyToggle=document.getElementById("legacyToggle");if(cfg.passOtpV1)legacyToggle.style.display="none";
-    legacyToggle.onclick=function(){var w=document.getElementById("legacyWrap");w.hidden=!w.hidden;if(!w.hidden)gateLegacy.focus();};
-    document.getElementById("legacyVerify").onclick=function(){if(!gateLegacy.value){gateMsg.textContent="أدخل كلمة المرور السابقة.";return;}verifyPassword(gateLegacy.value);};
-    gateLegacy.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();document.getElementById("legacyVerify").click();}});
-    window.addEventListener("salarySplashFinished",function(){gate.style.display="flex";setTimeout(function(){if(gateFields[0])gateFields[0].focus();},80);},{once:true});
+    lock.addEventListener("click",function(){lock.classList.remove("wig");void lock.getBoundingClientRect();lock.classList.add("wig");});
+    var seconds=19;var resendTimer=setInterval(function(){if(!document.body.contains(gate)){clearInterval(resendTimer);return;}if(seconds>0)seconds--;resend.textContent=seconds>0?"Resend code in 0:"+String(seconds).padStart(2,"0"):"Resend code";},1000);
+    var legacyToggle=document.getElementById("legacyToggle"),legacyWrap=document.getElementById("legacyWrap"),legacyPass=document.getElementById("legacyPass");
+    if(cfg.passOtpV1)legacyToggle.style.display="none";
+    legacyToggle.onclick=function(){legacyWrap.hidden=!legacyWrap.hidden;if(!legacyWrap.hidden)legacyPass.focus();};
+    document.getElementById("legacyVerify").onclick=function(){if(!legacyPass.value){msg.textContent="Enter your previous password.";return;}busy=true;verifyValue(legacyPass.value);};
+    legacyPass.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();document.getElementById("legacyVerify").click();}});
+    window.addEventListener("salarySplashFinished",function(){gate.style.display="flex";boxes[0].focus();},{once:true});
   }
 })();
