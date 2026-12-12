@@ -12,3 +12,6 @@
 /* قلب ألوان الصورة يجعل الأبيض شفافًا بصريًا فوق الخلفية الداكنة */
 #splash img{background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;filter:none !important;mix-blend-mode:normal !important}
 #splash .sp-brand{display:none !important}
+
+/* إزالة الدائرة القديمة المحيطة بالشعار من شاشة البداية */
+#splash:after{display:none!important;content:none!important;border:0!important;box-shadow:none!important}
