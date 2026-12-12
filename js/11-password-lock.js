@@ -44,7 +44,7 @@
     if(removeButton)removeButton.style.display=cfg.passHash?"":"none";
     if(current)current.value="";
     clearDigits(newDigits);clearDigits(confirmDigits);
-    message(cfg.passHash?"أدخل كلمة المرور الحالية، ثم اختر كلمة مرور جديدة من ٤ أرقام.":"أنشئ كلمة مرور جديدة من ٦ أرقام لحماية التطبيق.");
+    message(cfg.passHash?"أدخل كلمة المرور الحالية، ثم اختر كلمة مرور جديدة من ٤ أرقام.":"أنشئ كلمة مرور جديدة من ٤ أرقام لحماية التطبيق.");
   }
   saveButton.onclick=function(){
     var old=current?current.value:"",next=readDigits(newDigits),confirm=readDigits(confirmDigits);
