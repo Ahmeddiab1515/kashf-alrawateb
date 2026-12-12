@@ -1,8 +1,7 @@
 (function(){
 var d=document.getElementById("splash"),dismissed=false;
 if(!d){d=document.createElement("div");d.id="splash";document.body.appendChild(d)}
-Array.prototype.slice.call(d.querySelectorAll("img:not(.harhash-emblem):not(.harhash-wordmark)")).forEach(function(oldLogo){oldLogo.remove();});
-var extraBrand=d.querySelector(".sp-brand");if(extraBrand)extraBrand.remove();
+d.replaceChildren();
 if(!d.querySelector(".harhash-animation")){
  var link=document.createElement("link");link.rel="stylesheet";link.href="./css/76-splash-harhash-animation.css";document.head.appendChild(link);
  var stage=document.createElement("div");stage.className="harhash-animation";stage.setAttribute("role","img");stage.setAttribute("aria-label","شعار حرحش HARHASH");
