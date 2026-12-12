@@ -24,7 +24,7 @@
     var wrap=document.getElementById(id),fields=[];
     for(var i=0;i<6;i++){
       var input=document.createElement("input");
-      input.type="text";input.inputMode="numeric";input.autocomplete="one-time-code";
+      input.type="text";input.inputMode="numeric";input.autocomplete="new-password";
       input.maxLength=1;input.pattern="[0-9]*";input.setAttribute("aria-label","الرقم "+(i+1));
       input.addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(-1);if(this.value&&this.nextElementSibling)this.nextElementSibling.focus();});
       input.addEventListener("keydown",function(e){if(e.key==="Backspace"&&!this.value&&this.previousElementSibling)this.previousElementSibling.focus();if(e.key==="ArrowLeft"&&this.previousElementSibling)this.previousElementSibling.focus();if(e.key==="ArrowRight"&&this.nextElementSibling)this.nextElementSibling.focus();});
@@ -111,7 +111,7 @@
     var card=document.getElementById("otpCard"),row=document.getElementById("row"),msg=document.getElementById("msg"),btn=document.getElementById("verify"),stamp=document.getElementById("stamp"),lock=document.getElementById("lock");
     var boxes=[],busy=false,reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
     for(var i=0;i<6;i++){
-      var b=document.createElement("input");b.className="box";b.maxLength=1;b.inputMode="numeric";b.autocomplete=i?"off":"one-time-code";b.setAttribute("aria-label","Digit "+(i+1));row.appendChild(b);boxes.push(b);
+      var b=document.createElement("input");b.className="box";b.maxLength=1;b.inputMode="numeric";b.autocomplete="off";b.setAttribute("aria-label","Password digit "+(i+1));row.appendChild(b);boxes.push(b);
       (function(b,i){
         b.addEventListener("input",function(){b.value=b.value.replace(/\D/g,"").slice(-1);if(b.value){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");if(i<5)boxes[i+1].focus();}update();});
         b.addEventListener("keydown",function(e){if(e.key==="Backspace"&&!b.value&&i>0){boxes[i-1].value="";boxes[i-1].focus();update();}if(e.key==="ArrowLeft"&&i>0)boxes[i-1].focus();if(e.key==="ArrowRight"&&i<5)boxes[i+1].focus();if(e.key==="Enter")submit();});
