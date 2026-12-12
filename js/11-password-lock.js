@@ -9,8 +9,7 @@
     '<h2>كلمة مرور التطبيق</h2>' +
     '<p class="note" data-help-text>كلمة مرور من ٤ أرقام لفتح التطبيق. يمكنك تغييرها من هنا في أي وقت.</p>' +
     '<div id="pwCurrentWrap"><label for="pwCurrent">كلمة المرور الحالية</label><input id="pwCurrent" type="password" inputmode="numeric" autocomplete="current-password" maxlength="64" placeholder="أدخل كلمة المرور الحالية"></div>' +
-    '<div class="pw-setting-group"><label>كلمة المرور الجديدة (٤ أرقام)</label><div class="pw-digits" id="pwNewDigits" dir="ltr" aria-label="كلمة المرور الجديدة"></div></div>' +
-    '<div class="pw-setting-group"><label>تأكيد كلمة المرور الجديدة</label><div class="pw-digits" id="pwConfirmDigits" dir="ltr" aria-label="تأكيد كلمة المرور الجديدة"></div></div>' +
+    '<div class="pw-setting-group"><label id="pwStageLabel">كلمة المرور الجديدة (٤ أرقام)</label><div class="pw-digits" id="pwNewDigits" dir="ltr" aria-label="كلمة المرور الجديدة"></div></div>' +
     '<div class="pw-setting-actions"><button type="button" id="pwSave">حفظ كلمة المرور</button><button type="button" class="x" id="pwRemove">إلغاء الحماية</button></div>' +
     '<p id="pwMsg" class="note" role="status" aria-live="polite"></p>';
   if(settings) settings.appendChild(card);
@@ -28,28 +27,32 @@
       input.maxLength=1;input.pattern="[0-9]*";input.setAttribute("aria-label","الرقم "+(i+1));
       input.addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(-1);if(this.value&&this.nextElementSibling)this.nextElementSibling.focus();});
       input.addEventListener("keydown",function(e){if(e.key==="Backspace"&&!this.value&&this.previousElementSibling)this.previousElementSibling.focus();if(e.key==="ArrowLeft"&&this.previousElementSibling)this.previousElementSibling.focus();if(e.key==="ArrowRight"&&this.nextElementSibling)this.nextElementSibling.focus();});
-      input.addEventListener("paste",function(e){var text=(e.clipboardData||window.clipboardData).getData("text").replace(/\D/g,"").slice(0,4);if(!text)return;e.preventDefault();fields.forEach(function(f,n){f.value=text[n]||"";});fields[Math.min(text.length,3)].focus();});
+      input.addEventListener("paste",function(e){var text=(e.clipboardData||window.clipboardData).getData("text").replace(/\D/g,"").slice(0,4);if(!text)return;e.preventDefault();fields.forEach(function(f,n){f.value=text[n]||"";});fields[Math.min(text.length,3)].focus();fields[Math.min(text.length,3)].dispatchEvent(new Event("input",{bubbles:true}));});
       wrap.appendChild(input);fields.push(input);
     }
     return fields;
   }
-  var newDigits=makeDigits("pwNewDigits"),confirmDigits=makeDigits("pwConfirmDigits");
+  var newDigits=makeDigits("pwNewDigits"),passwordStage="new",pendingNewPassword="";
   function readDigits(a){return a.map(function(x){return x.value;}).join("");}
   function clearDigits(a){a.forEach(function(x){x.value="";});}
   function focusFirst(a){if(a[0])a[0].focus();}
   var current=document.getElementById("pwCurrent"),currentWrap=document.getElementById("pwCurrentWrap");
+  var stageLabel=document.getElementById("pwStageLabel");
   var saveButton=document.getElementById("pwSave"),removeButton=document.getElementById("pwRemove");
+  function setStage(stage){passwordStage=stage;clearDigits(newDigits);if(stageLabel){stageLabel.textContent=stage==="new"?"كلمة المرور الجديدة (٤ أرقام)":"تأكيد كلمة المرور الجديدة — أعد إدخالها في نفس الخانات";stageLabel.setAttribute("aria-label",stage==="new"?"كلمة المرور الجديدة":"تأكيد كلمة المرور الجديدة");}var wrap=document.getElementById("pwNewDigits");if(wrap)wrap.setAttribute("aria-label",stage==="new"?"كلمة المرور الجديدة":"تأكيد كلمة المرور الجديدة");if(saveButton)saveButton.disabled=stage!=="confirm";}
+  newDigits.forEach(function(input){input.addEventListener("input",function(){if(passwordStage==="new"&&readDigits(newDigits).length===4){pendingNewPassword=readDigits(newDigits);setStage("confirm");message("أعد إدخال كلمة المرور الجديدة في نفس الأربع خانات للتأكيد.");focusFirst(newDigits);}else if(passwordStage==="confirm"){saveButton.disabled=readDigits(newDigits).length!==4;}});});
   function refreshSettings(){
     if(currentWrap)currentWrap.style.display=cfg.passHash?"":"none";
     if(removeButton)removeButton.style.display=cfg.passHash?"":"none";
     if(current)current.value="";
-    clearDigits(newDigits);clearDigits(confirmDigits);
+    pendingNewPassword="";setStage("new");
     message(cfg.passHash?"أدخل كلمة المرور الحالية، ثم اختر كلمة مرور جديدة من ٤ أرقام.":"أنشئ كلمة مرور جديدة من ٤ أرقام لحماية التطبيق.");
   }
   saveButton.onclick=function(){
-    var old=current?current.value:"",next=readDigits(newDigits),confirm=readDigits(confirmDigits);
-    if(!/^\d{4}$/.test(next)){message("كلمة المرور الجديدة يجب أن تكون ٤ أرقام بالضبط.");focusFirst(newDigits);return;}
-    if(next!==confirm){message("تأكيد كلمة المرور غير مطابق.");clearDigits(confirmDigits);focusFirst(confirmDigits);return;}
+    var old=current?current.value:"",next=pendingNewPassword,confirm=readDigits(newDigits);
+    if(passwordStage!=="confirm"||!/^\d{4}$/.test(next)){message("أدخل كلمة المرور الجديدة أولًا في الأربع خانات.");setStage("new");focusFirst(newDigits);return;}
+    if(!/^\d{4}$/.test(confirm)){message("أعد إدخال كلمة المرور الجديدة في نفس الأربع خانات للتأكيد.");focusFirst(newDigits);return;}
+    if(next!==confirm){message("التأكيد غير مطابق. أعد إدخال كلمة المرور الجديدة في نفس الأربع خانات.");setStage("confirm");focusFirst(newDigits);return;}
     var verify=cfg.passHash?check(old):Promise.resolve(true);
     verify.then(function(ok){
       if(!ok){message("كلمة المرور الحالية غير صحيحة.");if(current){current.value="";current.focus();}return;}
