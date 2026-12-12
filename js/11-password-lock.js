@@ -55,14 +55,14 @@
       if(!ok){message("كلمة المرور الحالية غير صحيحة.");if(current){current.value="";current.focus();}return;}
       var salt=crypto.getRandomValues(new Uint8Array(16));
       return derive(next,salt).then(function(hash){
-        var previousHash=cfg.passHash,previousSalt=cfg.passSalt;
-        cfg.passSalt=bytesToHex(salt);cfg.passHash=bytesToHex(hash);
+        var previousHash=cfg.passHash,previousSalt=cfg.passSalt,previousOtp=cfg.passOtpV1;
+        cfg.passSalt=bytesToHex(salt);cfg.passHash=bytesToHex(hash);cfg.passOtpV1=true;
         try{
           save();
           var persisted=JSON.parse(localStorage.getItem(KEY)||"null");
           if(!persisted||!persisted.cfg||persisted.cfg.passHash!==cfg.passHash||persisted.cfg.passSalt!==cfg.passSalt)throw new Error("password not persisted");
           refreshSettings();message("تم حفظ كلمة المرور الجديدة بنجاح.");
-        }catch(e){if(previousHash)cfg.passHash=previousHash;else delete cfg.passHash;if(previousSalt)cfg.passSalt=previousSalt;else delete cfg.passSalt;message("تعذر حفظ كلمة المرور. لم يتم تغييرها؛ حاول مرة أخرى.");}
+        }catch(e){if(previousHash)cfg.passHash=previousHash;else delete cfg.passHash;if(previousSalt)cfg.passSalt=previousSalt;else delete cfg.passSalt;if(previousOtp===undefined)delete cfg.passOtpV1;else cfg.passOtpV1=previousOtp;message("تعذر حفظ كلمة المرور. لم يتم تغييرها؛ حاول مرة أخرى.");}
       });
     }).catch(function(){message("تعذر التحقق أو حفظ كلمة المرور على هذا المتصفح.");});
   };
@@ -72,14 +72,14 @@
     if(!old){message("أدخل كلمة المرور الحالية أولًا.");current.focus();return;}
     check(old).then(function(ok){
       if(!ok){message("كلمة المرور الحالية غير صحيحة.");current.value="";current.focus();return;}
-      var oldHash=cfg.passHash,oldSalt=cfg.passSalt;
-      delete cfg.passHash;delete cfg.passSalt;
+      var oldHash=cfg.passHash,oldSalt=cfg.passSalt,oldOtp=cfg.passOtpV1;
+      delete cfg.passHash;delete cfg.passSalt;delete cfg.passOtpV1;
       try{
         localStorage.setItem(KEY,JSON.stringify(S));
         var persisted=JSON.parse(localStorage.getItem(KEY)||"null");
         if(!persisted||!persisted.cfg||persisted.cfg.passHash||persisted.cfg.passSalt)throw new Error("password removal was not persisted");
         refreshSettings();message("تم إلغاء حماية التطبيق بنجاح.");
-      }catch(e){cfg.passHash=oldHash;cfg.passSalt=oldSalt;message("تعذر إلغاء الحماية. لم يتم تغييرها.");}
+      }catch(e){cfg.passHash=oldHash;cfg.passSalt=oldSalt;if(oldOtp!==undefined)cfg.passOtpV1=oldOtp;message("تعذر إلغاء الحماية. لم يتم تغييرها.");}
     }).catch(function(){message("تعذر التحقق من كلمة المرور الحالية.");});
   };
   refreshSettings();
@@ -128,10 +128,11 @@
       setTimeout(function(){gate.remove();privacyCurtain.remove();releaseProtectedBody();},850);
     }
     function verifyPassword(p){
-      check(p).then(function(ok){if(ok)unlock();else wrong();}).catch(function(){gateMsg.textContent="تعذر التحقق من كلمة المرور على هذا المتصفح.";});
+      check(p).then(function(ok){if(ok){if(/^\\d{6}$/.test(p)&&!cfg.passOtpV1){cfg.passOtpV1=true;save();legacyToggle.style.display="none";}unlock();}else wrong();}).catch(function(){gateMsg.textContent="تعذر التحقق من كلمة المرور على هذا المتصفح.";});
     }
     gateForm.onsubmit=function(e){e.preventDefault();var p=gateValue();if(!/^\d{6}$/.test(p)){gateMsg.textContent="أدخل الأرقام الستة كاملة.";return;}verifyPassword(p);};
-    document.getElementById("legacyToggle").onclick=function(){var w=document.getElementById("legacyWrap");w.hidden=!w.hidden;if(!w.hidden)gateLegacy.focus();};
+    var legacyToggle=document.getElementById("legacyToggle");if(cfg.passOtpV1)legacyToggle.style.display="none";
+    legacyToggle.onclick=function(){var w=document.getElementById("legacyWrap");w.hidden=!w.hidden;if(!w.hidden)gateLegacy.focus();};
     document.getElementById("legacyVerify").onclick=function(){if(!gateLegacy.value){gateMsg.textContent="أدخل كلمة المرور السابقة.";return;}verifyPassword(gateLegacy.value);};
     gateLegacy.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();document.getElementById("legacyVerify").click();}});
     window.addEventListener("salarySplashFinished",function(){gate.style.display="flex";setTimeout(function(){if(gateFields[0])gateFields[0].focus();},80);},{once:true});
