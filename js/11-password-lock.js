@@ -128,7 +128,7 @@
       setTimeout(function(){gate.remove();privacyCurtain.remove();releaseProtectedBody();},850);
     }
     function verifyPassword(p){
-      check(p).then(function(ok){if(ok){if(/^\\d{6}$/.test(p)&&!cfg.passOtpV1){cfg.passOtpV1=true;save();legacyToggle.style.display="none";}unlock();}else wrong();}).catch(function(){gateMsg.textContent="تعذر التحقق من كلمة المرور على هذا المتصفح.";});
+      check(p).then(function(ok){if(ok){if(/^\d{6}$/.test(p)&&!cfg.passOtpV1){cfg.passOtpV1=true;save();legacyToggle.style.display="none";}unlock();}else wrong();}).catch(function(){gateMsg.textContent="تعذر التحقق من كلمة المرور على هذا المتصفح.";});
     }
     gateForm.onsubmit=function(e){e.preventDefault();var p=gateValue();if(!/^\d{6}$/.test(p)){gateMsg.textContent="أدخل الأرقام الستة كاملة.";return;}verifyPassword(p);};
     var legacyToggle=document.getElementById("legacyToggle");if(cfg.passOtpV1)legacyToggle.style.display="none";
