@@ -14,16 +14,22 @@
     "#t2 .voice-search-button:disabled{opacity:.55;cursor:wait}",
     "#t2 .voice-search-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}",
     "#t2 .voice-search-button.is-recording{background:rgba(220,38,38,.18);border-color:rgba(248,113,113,.75);color:#fca5a5;animation:voicePulse 1.2s ease-in-out infinite}",
-    "#t2 #voiceSearchStatus{display:block;min-height:16px;margin:5px 4px 0;color:rgba(255,255,255,.72);font-size:11px;line-height:1.5}",
+    "#t2 #voiceSearchStatus{display:flex;align-items:center;gap:8px;min-height:28px;width:max-content;max-width:100%;box-sizing:border-box;margin:7px 2px 0;padding:5px 11px;border:1px solid rgba(255,255,255,.13);border-radius:999px;background:rgba(255,255,255,.055);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,.82);font-size:11px;line-height:1.4;transition:background .2s,border-color .2s}",
+    "#t2 #voiceSearchStatus.is-listening{border-color:rgba(248,113,113,.55);background:rgba(127,29,29,.22);color:#fecaca;font-weight:700}",
+    "#t2 #voiceSearchStatus.is-listening:before{content:'';width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#fb5555;box-shadow:0 0 0 0 rgba(248,113,113,.55);animation:voiceDotPulse 1s ease-out infinite}",
+    "#t2 #voiceSearchStatus.is-listening:after{content:'▂▅▇▅▂';letter-spacing:1px;color:#fca5a5;font-size:10px;animation:voiceWave .7s ease-in-out infinite alternate}",
     "@keyframes voicePulse{50%{box-shadow:0 0 0 5px rgba(220,38,38,.12)}}",
-    "@media(prefers-reduced-motion:reduce){#t2 .voice-search-button.is-recording{animation:none}}"
+    "@keyframes voiceDotPulse{70%{box-shadow:0 0 0 6px rgba(248,113,113,0)}}",
+    "@keyframes voiceWave{to{opacity:.45;transform:scaleY(.75)}}",
+    "@media(prefers-reduced-motion:reduce){#t2 .voice-search-button.is-recording,#t2 #voiceSearchStatus.is-listening:before,#t2 #voiceSearchStatus.is-listening:after{animation:none}}"
   ].join("\n");
   document.head.appendChild(style);
 
   function setStatus(message, isError) {
     if (!status) return;
     status.textContent = message || "";
-    status.style.color = isError ? "#fca5a5" : "rgba(255,255,255,.72)";
+    status.classList.toggle("is-listening", !!message && message.indexOf("بيسمعك دلوقتي") !== -1);
+    status.style.color = isError ? "#fca5a5" : "";
   }
   function setButton(recording, disabled) {
     if (!button) return;
@@ -121,7 +127,7 @@
     };
     recorder.start();
     setButton(true, false);
-    setStatus("بتكلم دلوقتي… اضغط الميكروفون للإيقاف (الحد الأقصى 8 ثوانٍ).");
+    setStatus("بيسمعك دلوقتي… اتكلم واضغط الميكروفون للإيقاف (حتى 8 ثوانٍ).");
     stopTimer = setTimeout(function () { if (recorder && recorder.state === "recording") recorder.stop(); }, 8000);
   }
   async function handleClick() {
@@ -150,7 +156,7 @@
     button.className = "voice-search-button";
     button.setAttribute("aria-label", "البحث بالصوت دون إنترنت");
     button.title = "البحث بالصوت";
-    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M9 21.5h6"/></svg>';
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M9 21.5h6"/></svg>';
     status = document.createElement("small");
     status.id = "voiceSearchStatus";
     status.setAttribute("role", "status");
