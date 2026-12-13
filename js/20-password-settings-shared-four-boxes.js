@@ -70,7 +70,7 @@
       }).catch(function(){say("تعذر إنشاء كلمة المرور على هذا المتصفح.");});
     }
   };
-  function restore(old){["passHash","passSalt","passOtpV1","passLength"].forEach(function(k){if(old[k]===undefined)delete cfg[k];else cfg[k]=old[k];});}
+  function restore(old){cfg=S.cfg=S.cfg||{};["passHash","passSalt","passOtpV1","passLength"].forEach(function(k){if(old[k]===undefined)delete cfg[k];else cfg[k]=old[k];});}
   cancel.onclick=function(){
     if(stage!=="current"||!cfg.passHash){say("أدخل كلمة المرور الحالية أولًا.");return;}
     var value=read();if(!/^\d{4}$/.test(value)){say("أدخل كلمة المرور الحالية المكوّنة من ٤ أرقام.");focusFirst();return;}
