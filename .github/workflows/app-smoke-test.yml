@@ -23,7 +23,6 @@ on:
       - "sw.js"
       - ".github/workflows/app-smoke-test.yml"
       - ".github/scripts/app-smoke-test.cjs"
-      - ".github/scripts/offline-voice-search-smoke.cjs"
 
 jobs:
   chromium-smoke-test:
