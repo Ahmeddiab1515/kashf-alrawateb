@@ -21,7 +21,7 @@
     digitStyle=document.createElement("style");
     digitStyle.id="pwSharedDigitClarityStyle";
     digitStyle.textContent=
-      '#pwSharedDigits input{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:40px!important;font-weight:600!important;font-style:normal!important;font-variant:normal!important;font-feature-settings:normal!important;line-height:1!important;letter-spacing:0!important;text-align:center!important;text-shadow:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;transform:none!important;animation:none!important;-webkit-appearance:none!important;appearance:none!important;box-sizing:border-box!important;-webkit-font-smoothing:antialiased!important;text-rendering:geometricPrecision!important;}'+
+      '#passwordSettingsCard #pwSharedDigits input{font-family:Arial,Helvetica,sans-serif!important;font-size:26px!important;font-weight:700!important;font-style:normal!important;font-variant:normal!important;font-feature-settings:normal!important;line-height:48px!important;letter-spacing:0!important;text-align:center!important;text-shadow:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;transform:none!important;animation:none!important;-webkit-appearance:none!important;appearance:none!important;box-sizing:border-box!important;-webkit-font-smoothing:antialiased!important;text-rendering:geometricPrecision!important;}'+
       '#pwSharedDigits input::first-letter{text-shadow:none!important;}'+
       '#pwSharedDigits{font-variant-numeric:lining-nums tabular-nums!important;}';
     document.head.appendChild(digitStyle);
