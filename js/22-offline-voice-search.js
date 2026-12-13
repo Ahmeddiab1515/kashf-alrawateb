@@ -28,6 +28,7 @@
   function setStatus(message, isError) {
     if (!status) return;
     status.textContent = message || "";
+    status.hidden = !message;
     status.classList.toggle("is-listening", !!message && message.indexOf("بيسمعك دلوقتي") !== -1);
     status.style.color = isError ? "#fca5a5" : "";
   }
@@ -121,7 +122,8 @@
       var blob = new Blob(chunks, { type: recorder.mimeType || "audio/mp4" });
       releaseMicrophone();
       setButton(false, true);
-      try { await transcribe(blob); }
+      setStatus("انتهى التسجيل، جاري تجهيز الصوت والبحث…");
+      try { await loadModel(); await transcribe(blob); }
       catch (error) { setStatus(error.message || "تعذر التعرف على الصوت.", true); }
       finally { busy = false; setButton(false, false); }
     };
@@ -131,12 +133,12 @@
     stopTimer = setTimeout(function () { if (recorder && recorder.state === "recording") recorder.stop(); }, 8000);
   }
   async function handleClick() {
-    if (busy) return;
     if (recorder && recorder.state === "recording") { recorder.stop(); return; }
+    if (busy) return;
     busy = true;
     setButton(false, true);
+    setStatus("جاري طلب إذن الميكروفون…");
     try {
-      await loadModel();
       await startRecording();
       busy = false;
     } catch (error) {
@@ -148,21 +150,11 @@
   }
   function init() {
     input = document.getElementById("employeesSearch");
-    var container = input && input.closest(".employees-search");
-    if (!container || document.getElementById("employeesVoiceSearch")) return;
-    button = document.createElement("button");
-    button.type = "button";
-    button.id = "employeesVoiceSearch";
-    button.className = "voice-search-button";
-    button.setAttribute("aria-label", "البحث بالصوت دون إنترنت");
-    button.title = "البحث بالصوت";
+    button = document.getElementById("employeesVoiceSearch");
+    status = document.getElementById("voiceSearchStatus");
+    if (!input || !button || !status || button.dataset.voiceBound === "1") return;
+    button.dataset.voiceBound = "1";
     button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M9 21.5h6"/></svg>';
-    status = document.createElement("small");
-    status.id = "voiceSearchStatus";
-    status.setAttribute("role", "status");
-    status.setAttribute("aria-live", "polite");
-    container.insertAdjacentElement("afterend", status);
-    container.appendChild(button);
     button.addEventListener("click", handleClick);
     window.__offlineVoiceSearchReady = true;
     window.__offlineVoiceSearchModel = MODEL_ID;
