@@ -16,6 +16,16 @@
   var settings=document.getElementById("t3");
   if(!settings)return;
   settings.appendChild(card);
+  var digitStyle=document.getElementById("pwSharedDigitClarityStyle");
+  if(!digitStyle){
+    digitStyle=document.createElement("style");
+    digitStyle.id="pwSharedDigitClarityStyle";
+    digitStyle.textContent=
+      '#pwSharedDigits input{font-family:Arial,Helvetica,sans-serif!important;font-size:36px!important;font-weight:700!important;font-style:normal!important;font-variant-numeric:lining-nums tabular-nums!important;font-feature-settings:"lnum" 1,"tnum" 1!important;line-height:1!important;letter-spacing:0!important;text-align:center!important;text-shadow:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;transform:none!important;animation:none!important;-webkit-appearance:none!important;appearance:none!important;box-sizing:border-box!important;}'+
+      '#pwSharedDigits input::first-letter{text-shadow:none!important;}'+
+      '#pwSharedDigits{font-variant-numeric:lining-nums tabular-nums!important;}';
+    document.head.appendChild(digitStyle);
+  }
   var fields=[],wrap=document.getElementById("pwSharedDigits"),label=document.getElementById("pwSharedStageLabel");
   var primary=document.getElementById("pwSharedPrimary"),cancel=document.getElementById("pwSharedCancel"),msg=document.getElementById("pwSharedMsg");
   var stage=cfg.passHash?"current":"new",pending="";
