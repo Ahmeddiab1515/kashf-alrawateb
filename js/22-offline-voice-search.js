@@ -14,6 +14,7 @@
     "#t2 .voice-search-button:disabled{opacity:.55;cursor:wait}",
     "#t2 .voice-search-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}",
     "#t2 .voice-search-button.is-recording{background:rgba(220,38,38,.18);border-color:rgba(248,113,113,.75);color:#fca5a5;animation:voicePulse 1.2s ease-in-out infinite}",
+    "#t2 #voiceSearchStatus[hidden]{display:none}",
     "#t2 #voiceSearchStatus{display:flex;align-items:center;gap:8px;min-height:28px;width:max-content;max-width:100%;box-sizing:border-box;margin:7px 2px 0;padding:5px 11px;border:1px solid rgba(255,255,255,.13);border-radius:999px;background:rgba(255,255,255,.055);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,.82);font-size:11px;line-height:1.4;transition:background .2s,border-color .2s}",
     "#t2 #voiceSearchStatus.is-listening{border-color:rgba(248,113,113,.55);background:rgba(127,29,29,.22);color:#fecaca;font-weight:700}",
     "#t2 #voiceSearchStatus.is-listening:before{content:'';width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#fb5555;box-shadow:0 0 0 0 rgba(248,113,113,.55);animation:voiceDotPulse 1s ease-out infinite}",
