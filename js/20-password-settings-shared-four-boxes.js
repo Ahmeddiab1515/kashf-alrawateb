@@ -45,7 +45,8 @@
   function bytesToHex(a){return Array.from(new Uint8Array(a)).map(function(b){return b.toString(16).padStart(2,"0")}).join("");}
   function hexToBytes(h){var a=new Uint8Array(h.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a;}
   function derive(p,s){return crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveBits"]).then(function(k){return crypto.subtle.deriveBits({name:"PBKDF2",salt:s,iterations:180000,hash:"SHA-256"},k,256)});}
-  function check(p){if(!cfg.passHash)return Promise.resolve(false);return derive(p,hexToBytes(cfg.passSalt)).then(function(h){return bytesToHex(h)===cfg.passHash;});}
+  function currentCfg(){cfg=S.cfg=S.cfg||{};return cfg;}
+  function check(p){var live=currentCfg();if(!live.passHash||!live.passSalt)return Promise.resolve(false);return derive(p,hexToBytes(live.passSalt)).then(function(h){return bytesToHex(h)===live.passHash;});}
   function verifyCurrent(value,callback){check(value).then(function(ok){if(ok)callback();else{say("كلمة المرور الحالية غير صحيحة.");clear();focusFirst();}}).catch(function(){say("تعذر التحقق من كلمة المرور على هذا المتصفح.");});}
   primary.onclick=function(){
     var value=read();
@@ -71,17 +72,31 @@
     }
   };
   function restore(old){cfg=S.cfg=S.cfg||{};["passHash","passSalt","passOtpV1","passLength"].forEach(function(k){if(old[k]===undefined)delete cfg[k];else cfg[k]=old[k];});}
-  cancel.onclick=function(){
-    if(stage!=="current"||!cfg.passHash){say("أدخل كلمة المرور الحالية أولًا.");return;}
-    var value=read();if(!/^\d{4}$/.test(value)){say("أدخل كلمة المرور الحالية المكوّنة من ٤ أرقام.");focusFirst();return;}
-    verifyCurrent(value,function(){
-      var previous={passHash:cfg.passHash,passSalt:cfg.passSalt,passOtpV1:cfg.passOtpV1,passLength:cfg.passLength};
-      delete cfg.passHash;delete cfg.passSalt;delete cfg.passOtpV1;delete cfg.passLength;
-      if(!save()){restore(previous);say("تعذر إلغاء الحماية. لم يتم تغييرها.");return;}
+  cancel.addEventListener("click",function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    var live=currentCfg();
+    if(stage!=="current"||!live.passHash){say("أدخل كلمة المرور الحالية أولًا.");return;}
+    var value=read();
+    if(!/^\\d{4}$/.test(value)){say("أدخل كلمة المرور الحالية المكوّنة من ٤ أرقام.");focusFirst();return;}
+    say("جارٍ التحقق من كلمة المرور وإلغاء الحماية...");
+    check(value).then(function(ok){
+      if(!ok){say("كلمة المرور الحالية غير صحيحة.");clear();focusFirst();return;}
+      var previous={passHash:live.passHash,passSalt:live.passSalt,passOtpV1:live.passOtpV1,passLength:live.passLength};
+      delete live.passHash;delete live.passSalt;delete live.passOtpV1;delete live.passLength;
+      var saved=save();
       var stored=JSON.parse(localStorage.getItem(KEY)||"null");
-      if(!stored||!stored.cfg||stored.cfg.passHash||stored.cfg.passSalt){restore(previous);say("تعذر التأكد من إلغاء الحماية.");return;}
-      pending="";setStage("new","تم إلغاء حماية التطبيق. يمكنك إنشاء كلمة مرور جديدة من الأربع خانات.");
+      if(saved===false||!stored||!stored.cfg||stored.cfg.passHash||stored.cfg.passSalt){
+        restore(previous);
+        save();
+        say("تعذر إلغاء الحماية وحفظ التغيير. لم يتم إلغاء كلمة المرور.");
+        return;
+      }
+      pending="";
+      setStage("new","تم إلغاء حماية التطبيق بنجاح. لم تعد كلمة المرور مطلوبة عند فتح التطبيق.");
+    }).catch(function(){
+      say("تعذر التحقق أو حفظ الإلغاء على هذا المتصفح. لم يتم تغيير كلمة المرور.");
     });
-  };
+  });
   setStage(stage);
 })();
