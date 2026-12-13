@@ -16,10 +16,6 @@
       observer.observe(settings,{childList:true,subtree:false});
       document.addEventListener("visibilitychange",moveAppInfoToEnd);
     }
-    var voiceScript=document.createElement("script");
-    voiceScript.src="./js/22-offline-voice-search.js?v=1";
-    voiceScript.defer=true;
-    document.body.appendChild(voiceScript);
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start,{once:true});
   else start();
