@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var MODEL_ID = "onnx-community/whisper-tiny";
-  var TRANSFORMERS_URL = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2";
+  var TRANSFORMERS_URL = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2/+esm";
   var input, button, status, transcriber, recorder, stream, chunks = [], stopTimer = null, busy = false;
 
   var style = document.createElement("style");
