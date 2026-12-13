@@ -37,9 +37,9 @@
     var f=document.createElement("input");
     f.type="text";f.inputMode="numeric";f.autocomplete="off";f.maxLength=1;f.pattern="[0-9]*";
     f.setAttribute("aria-label","الرقم "+(i+1));
-    f.addEventListener("input",function(){this.value=this.value.replace(/\\D/g,"").slice(-1);if(this.value&&this.nextElementSibling)this.nextElementSibling.focus();});
+    f.addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(-1);if(this.value&&this.nextElementSibling)this.nextElementSibling.focus();});
     f.addEventListener("keydown",function(e){if(e.key==="Backspace"&&!this.value&&this.previousElementSibling)this.previousElementSibling.focus();if(e.key==="ArrowLeft"&&this.previousElementSibling)this.previousElementSibling.focus();if(e.key==="ArrowRight"&&this.nextElementSibling)this.nextElementSibling.focus();if(e.key==="Enter")primary.click();});
-    f.addEventListener("paste",function(e){var t=(e.clipboardData||window.clipboardData).getData("text").replace(/\\D/g,"").slice(0,4);if(!t)return;e.preventDefault();fields.forEach(function(x,n){x.value=t[n]||"";});fields[Math.min(t.length,3)].focus();});
+    f.addEventListener("paste",function(e){var t=(e.clipboardData||window.clipboardData).getData("text").replace(/\D/g,"").slice(0,4);if(!t)return;e.preventDefault();fields.forEach(function(x,n){x.value=t[n]||"";});fields[Math.min(t.length,3)].focus();});
     wrap.appendChild(f);fields.push(f);
   }
   function bytesToHex(a){return Array.from(new Uint8Array(a)).map(function(b){return b.toString(16).padStart(2,"0")}).join("");}
@@ -49,7 +49,7 @@
   function verifyCurrent(value,callback){check(value).then(function(ok){if(ok)callback();else{say("كلمة المرور الحالية غير صحيحة.");clear();focusFirst();}}).catch(function(){say("تعذر التحقق من كلمة المرور على هذا المتصفح.");});}
   primary.onclick=function(){
     var value=read();
-    if(!/^\\d{4}$/.test(value)){say("أدخل ٤ أرقام في الخانات.");focusFirst();return;}
+    if(!/^\d{4}$/.test(value)){say("أدخل ٤ أرقام في الخانات.");focusFirst();return;}
     if(stage==="current"){
       verifyCurrent(value,function(){pending="";setStage("new","تم التحقق. أدخل كلمة المرور الجديدة من ٤ أرقام.");});
       return;
@@ -73,7 +73,7 @@
   function restore(old){["passHash","passSalt","passOtpV1","passLength"].forEach(function(k){if(old[k]===undefined)delete cfg[k];else cfg[k]=old[k];});}
   cancel.onclick=function(){
     if(stage!=="current"||!cfg.passHash){say("أدخل كلمة المرور الحالية أولًا.");return;}
-    var value=read();if(!/^\\d{4}$/.test(value)){say("أدخل كلمة المرور الحالية المكوّنة من ٤ أرقام.");focusFirst();return;}
+    var value=read();if(!/^\d{4}$/.test(value)){say("أدخل كلمة المرور الحالية المكوّنة من ٤ أرقام.");focusFirst();return;}
     verifyCurrent(value,function(){
       var previous={passHash:cfg.passHash,passSalt:cfg.passSalt,passOtpV1:cfg.passOtpV1,passLength:cfg.passLength};
       delete cfg.passHash;delete cfg.passSalt;delete cfg.passOtpV1;delete cfg.passLength;
