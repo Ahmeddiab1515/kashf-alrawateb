@@ -1,17 +1,12 @@
-/* Offline shell: logo assets are required locally; remaining shell assets are best-effort cached. */
-const CACHE = "kashf-alrawateb-shell-v120";
+/* Offline shell with cached voice-search runtime and local Whisper model support. */
+const CACHE = "kashf-alrawateb-shell-v121";
 const LOGO_SHELL = [
-  "./",
-  "./index.html",
-  "./assets/harhash-emblem.svg",
-  "./assets/harhash-wordmark.svg",
+  "./","./index.html","./assets/harhash-emblem.svg","./assets/harhash-wordmark.svg",
   "./css/76-splash-harhash-animation.css"
 ];
 const SHELL = [
-  "./manifest.webmanifest",
-  "./qrcode.min.js",
-  "./node_modules/xlsx/dist/xlsx.full.min.js",
-  "./node_modules/html2canvas/dist/html2canvas.min.js",
+  "./manifest.webmanifest","./qrcode.min.js",
+  "./node_modules/xlsx/dist/xlsx.full.min.js","./node_modules/html2canvas/dist/html2canvas.min.js",
   "./node_modules/jspdf/dist/jspdf.umd.min.js",
   "./css/01-base-layout.css","./css/02-base-theme.css","./css/03-company-header-center-style.css",
   "./css/04-entry-page-layout.css","./css/05-liquid-glass-payroll-nav.css","./css/06-app-unified-accessible-green-theme.css",
@@ -36,14 +31,13 @@ const SHELL = [
   "./js/05-splash-screen.js","./js/06-file-download-bridge.js","./js/07-theme-icons.js","./js/09-excel-preview.js",
   "./js/10-archive-search.js","./js/11-password-lock.js","./js/12-pwa-registration.js","./js/13-employee-barcode-pdf.js",
   "./js/14-manual-backup-restore.js","./js/15-first-backup-prompt.js","./js/16-app-information.js","./js/17-currency-settings.js",
-  "./js/18-employees-live-summary.js","./js/19-header-qr.js","./js/20-password-settings-shared-four-boxes.js","./js/21-app-info-last-in-settings.js"
+  "./js/18-employees-live-summary.js","./js/19-header-qr.js","./js/20-password-settings-shared-four-boxes.js",
+  "./js/21-app-info-last-in-settings.js","./js/22-offline-voice-search.js"
 ];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    // These files are essential for the logo to appear without a connection.
     await cache.addAll(LOGO_SHELL);
-    // A missing optional library must not prevent the offline logo cache from installing.
     await Promise.all(SHELL.map(url => cache.add(url).catch(() => undefined)));
     await self.skipWaiting();
   })());
@@ -55,7 +49,21 @@ self.addEventListener("activate", event => {
 });
 self.addEventListener("fetch", event => {
   const request = event.request;
-  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  const externalRuntime = url.origin !== self.location.origin &&
+    (request.destination === "script" || /\.wasm$/i.test(url.pathname));
+  if (externalRuntime) {
+    event.respondWith(caches.open(CACHE).then(async cache => {
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      const response = await fetch(request);
+      if (response && response.ok) await cache.put(request, response.clone());
+      return response;
+    }).catch(() => caches.match(request)));
+    return;
+  }
+  if (url.origin !== self.location.origin) return;
   if (request.mode === "navigate") {
     event.respondWith(fetch(request).then(response => {
       if (response && response.ok) caches.open(CACHE).then(cache => cache.put("./index.html", response.clone()));

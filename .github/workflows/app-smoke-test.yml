@@ -10,8 +10,10 @@ on:
       - "index.html"
       - "css/**"
       - "js/**"
+      - "sw.js"
       - ".github/workflows/app-smoke-test.yml"
       - ".github/scripts/app-smoke-test.cjs"
+      - ".github/scripts/offline-voice-search-smoke.cjs"
   pull_request:
     branches:
       - main
@@ -19,8 +21,10 @@ on:
       - "index.html"
       - "css/**"
       - "js/**"
+      - "sw.js"
       - ".github/workflows/app-smoke-test.yml"
       - ".github/scripts/app-smoke-test.cjs"
+      - ".github/scripts/offline-voice-search-smoke.cjs"
 
 jobs:
   chromium-smoke-test:
@@ -38,3 +42,5 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run browser smoke test
         run: node .github/scripts/app-smoke-test.cjs
+      - name: Run offline voice-search UI smoke test
+        run: node .github/scripts/offline-voice-search-smoke.cjs
