@@ -1,5 +1,5 @@
-/* Offline shell with cached voice-search runtime and local Whisper model support. */
-const CACHE = "kashf-alrawateb-shell-v124";
+/* Offline app shell cache. */
+const CACHE = "kashf-alrawateb-shell-v125";
 const LOGO_SHELL = [
   "./","./index.html","./assets/harhash-emblem.svg","./assets/harhash-wordmark.svg",
   "./css/76-splash-harhash-animation.css"
@@ -32,7 +32,7 @@ const SHELL = [
   "./js/10-archive-search.js","./js/11-password-lock.js","./js/12-pwa-registration.js","./js/13-employee-barcode-pdf.js",
   "./js/14-manual-backup-restore.js","./js/15-first-backup-prompt.js","./js/16-app-information.js","./js/17-currency-settings.js",
   "./js/18-employees-live-summary.js","./js/19-header-qr.js","./js/20-password-settings-shared-four-boxes.js",
-  "./js/21-app-info-last-in-settings.js","./js/22-offline-voice-search.js"
+  "./js/21-app-info-last-in-settings.js"
 ];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
@@ -51,18 +51,6 @@ self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-  const externalRuntime = url.origin !== self.location.origin &&
-    (request.destination === "script" || /\.wasm$/i.test(url.pathname));
-  if (externalRuntime) {
-    event.respondWith(caches.open(CACHE).then(async cache => {
-      const cached = await cache.match(request);
-      if (cached) return cached;
-      const response = await fetch(request);
-      if (response && response.ok) await cache.put(request, response.clone());
-      return response;
-    }).catch(() => caches.match(request)));
-    return;
-  }
   if (url.origin !== self.location.origin) return;
   if (request.mode === "navigate") {
     event.respondWith(fetch(request).then(response => {
