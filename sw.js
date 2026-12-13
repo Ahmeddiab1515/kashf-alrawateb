@@ -1,5 +1,5 @@
 /* Offline shell with cached voice-search runtime and local Whisper model support. */
-const CACHE = "kashf-alrawateb-shell-v123";
+const CACHE = "kashf-alrawateb-shell-v124";
 const LOGO_SHELL = [
   "./","./index.html","./assets/harhash-emblem.svg","./assets/harhash-wordmark.svg",
   "./css/76-splash-harhash-animation.css"
