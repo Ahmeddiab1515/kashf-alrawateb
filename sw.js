@@ -1,5 +1,5 @@
 /* Same-origin offline shell for the payroll app. Keep this list in sync with index.html assets. */
-const CACHE = "kashf-alrawateb-shell-v118";
+const CACHE = "kashf-alrawateb-shell-v119";
 const SHELL = [
   "./",
   "./index.html",
@@ -85,7 +85,8 @@ const SHELL = [
   "./js/17-currency-settings.js",
   "./js/18-employees-live-summary.js",
   "./js/19-header-qr.js",
-  "./js/20-password-settings-shared-four-boxes.js"
+  "./js/20-password-settings-shared-four-boxes.js",
+  "./js/21-app-info-last-in-settings.js"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
