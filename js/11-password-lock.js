@@ -109,7 +109,7 @@
     }
     var gate=document.createElement("div");gate.id="passwordGate";
     gate.style.cssText="position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:24px 16px;direction:ltr;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#f2f5fb;background:radial-gradient(520px 360px at 78% 8%,rgba(242,176,30,.22),transparent 70%),radial-gradient(700px 500px at 10% 90%,rgba(130,136,148,.32),transparent 70%),#0c0d0f";
-    gate.innerHTML='<main class="card" id="otpCard"><svg class="lock" id="lock" viewBox="0 0 48 58" role="img" aria-label="Lock"><g class="shackle"><path d="M14 27V18a10 10 0 0 1 20 0v9" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></g><rect x="6" y="26" width="36" height="28" rx="8" fill="rgba(255,255,255,.1)" stroke="currentColor" stroke-width="2.5"/><rect x="8" y="28" width="32" height="10" rx="5" fill="rgba(255,255,255,.14)"/><circle class="key" cx="24" cy="39" r="3.6" fill="currentColor"/><rect class="key" x="22.6" y="41" width="2.8" height="7" rx="1.4" fill="currentColor"/></svg><div class="row" id="row" role="group" aria-label="4-digit app password"></div><p class="msg" id="msg" role="alert"></p><button id="verify" disabled>Unlock</button><div class="stamp" id="stamp">✓ VERIFIED</div><p class="resend" id="resend">Enter your app password</p><button type="button" id="legacyToggle" class="legacy-toggle">Use previous password</button><div id="legacyWrap" hidden><input id="legacyPass" type="password" autocomplete="current-password" placeholder="Previous password"><button type="button" id="legacyVerify">Continue</button></div></main>';
+    gate.innerHTML='<main class="card" id="otpCard"><svg class="lock" id="lock" viewBox="0 0 48 58" role="img" aria-label="Lock"><g class="shackle"><path d="M14 27V18a10 10 0 0 1 20 0v9" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></g><rect x="6" y="26" width="36" height="28" rx="8" fill="rgba(255,255,255,.1)" stroke="currentColor" stroke-width="2.5"/><rect x="8" y="28" width="32" height="10" rx="5" fill="rgba(255,255,255,.14)"/><circle class="key" cx="24" cy="39" r="3.6" fill="currentColor"/><rect class="key" x="22.6" y="41" width="2.8" height="7" rx="1.4" fill="currentColor"/></svg><div class="row" id="row" role="group" aria-label="4-digit app password"></div><p class="msg" id="msg" role="alert"></p><button id="verify" disabled>Unlock</button><div class="stamp" id="stamp">✓ VERIFIED</div><p class="resend" id="resend">Enter your app password</p><button type="button" id="legacyToggle" class="legacy-toggle">Use previous password</button><button type="button" id="forgotPassword" class="legacy-toggle" style="margin-top:12px">نسيت كلمة المرور؟ إعادة تعيين</button><div id="legacyWrap" hidden><input id="legacyPass" type="password" autocomplete="current-password" placeholder="Previous password"><button type="button" id="legacyVerify">Continue</button></div></main>';
     document.body.appendChild(gate);
     var card=document.getElementById("otpCard"),row=document.getElementById("row"),msg=document.getElementById("msg"),btn=document.getElementById("verify"),stamp=document.getElementById("stamp"),lock=document.getElementById("lock");
     var boxes=[],busy=false,reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -139,6 +139,23 @@
     if(cfg.passLength===4)legacyToggle.style.display="none";
     legacyToggle.onclick=function(){legacyWrap.hidden=!legacyWrap.hidden;if(!legacyWrap.hidden)legacyPass.focus();};
     document.getElementById("legacyVerify").onclick=function(){if(!legacyPass.value){msg.textContent="Enter your previous password.";return;}busy=true;verifyValue(legacyPass.value);};
+    var forgotPassword=document.getElementById("forgotPassword");
+    if(forgotPassword)forgotPassword.onclick=function(){
+      if(!window.confirm("سيتم حذف كلمة المرور الحالية فقط، ولن تُحذف بيانات الرواتب. بعد الدخول افتح الإعدادات وأنشئ كلمة مرور جديدة. هل تريد المتابعة؟"))return;
+      var oldHash=cfg.passHash,oldSalt=cfg.passSalt,oldOtp=cfg.passOtpV1,oldLength=cfg.passLength;
+      delete cfg.passHash;delete cfg.passSalt;delete cfg.passOtpV1;delete cfg.passLength;
+      try{
+        save();
+        var persisted=JSON.parse(localStorage.getItem(KEY)||"null");
+        if(!persisted||!persisted.cfg||persisted.cfg.passHash||persisted.cfg.passSalt)throw new Error("password reset was not persisted");
+        msg.textContent="تمت إعادة التعيين. افتح الإعدادات لإنشاء كلمة مرور جديدة.";
+        gate.remove();privacyCurtain.remove();releaseProtectedBody();
+      }catch(e){
+        if(oldHash)cfg.passHash=oldHash;if(oldSalt)cfg.passSalt=oldSalt;
+        if(oldOtp!==undefined)cfg.passOtpV1=oldOtp;if(oldLength!==undefined)cfg.passLength=oldLength;
+        msg.textContent="تعذر إعادة التعيين. لم يتم تغيير كلمة المرور.";
+      }
+    };
     legacyPass.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();document.getElementById("legacyVerify").click();}});
     window.addEventListener("salarySplashFinished",function(){gate.style.display="flex";boxes[0].focus();},{once:true});
   }
