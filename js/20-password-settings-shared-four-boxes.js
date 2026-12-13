@@ -21,7 +21,7 @@
     digitStyle=document.createElement("style");
     digitStyle.id="pwSharedDigitClarityStyle";
     digitStyle.textContent=
-      '#pwSharedDigits input{font-family:Arial,Helvetica,sans-serif!important;font-size:36px!important;font-weight:700!important;font-style:normal!important;font-variant-numeric:lining-nums tabular-nums!important;font-feature-settings:"lnum" 1,"tnum" 1!important;line-height:1!important;letter-spacing:0!important;text-align:center!important;text-shadow:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;transform:none!important;animation:none!important;-webkit-appearance:none!important;appearance:none!important;box-sizing:border-box!important;}'+
+      '#pwSharedDigits input{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:40px!important;font-weight:600!important;font-style:normal!important;font-variant:normal!important;font-feature-settings:normal!important;line-height:1!important;letter-spacing:0!important;text-align:center!important;text-shadow:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;transform:none!important;animation:none!important;-webkit-appearance:none!important;appearance:none!important;box-sizing:border-box!important;-webkit-font-smoothing:antialiased!important;text-rendering:geometricPrecision!important;}'+
       '#pwSharedDigits input::first-letter{text-shadow:none!important;}'+
       '#pwSharedDigits{font-variant-numeric:lining-nums tabular-nums!important;}';
     document.head.appendChild(digitStyle);
@@ -88,7 +88,7 @@
     var live=currentCfg();
     if(stage!=="current"||!live.passHash){say("أدخل كلمة المرور الحالية أولًا.");return;}
     var value=read();
-    if(!/^\\d{4}$/.test(value)){say("أدخل كلمة المرور الحالية المكوّنة من ٤ أرقام.");focusFirst();return;}
+    if(!/^\d{4}$/.test(value)){say("أدخل كلمة المرور الحالية المكوّنة من ٤ أرقام.");focusFirst();return;}
     say("جارٍ التحقق من كلمة المرور وإلغاء الحماية...");
     check(value).then(function(ok){
       if(!ok){say("كلمة المرور الحالية غير صحيحة.");clear();focusFirst();return;}
