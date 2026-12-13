@@ -14,6 +14,7 @@
     "#t2 .voice-search-button:disabled{opacity:.55;cursor:wait}",
     "#t2 .voice-search-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}",
     "#t2 .voice-search-button.is-recording{background:rgba(220,38,38,.18);border-color:rgba(248,113,113,.75);color:#fca5a5;animation:voicePulse 1.2s ease-in-out infinite}",
+    "#t2 #voiceSearchStatus[hidden]{display:none}",
     "#t2 #voiceSearchStatus{display:flex;align-items:center;gap:8px;min-height:28px;width:max-content;max-width:100%;box-sizing:border-box;margin:7px 2px 0;padding:5px 11px;border:1px solid rgba(255,255,255,.13);border-radius:999px;background:rgba(255,255,255,.055);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,.82);font-size:11px;line-height:1.4;transition:background .2s,border-color .2s}",
     "#t2 #voiceSearchStatus.is-listening{border-color:rgba(248,113,113,.55);background:rgba(127,29,29,.22);color:#fecaca;font-weight:700}",
     "#t2 #voiceSearchStatus.is-listening:before{content:'';width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#fb5555;box-shadow:0 0 0 0 rgba(248,113,113,.55);animation:voiceDotPulse 1s ease-out infinite}",
@@ -28,6 +29,7 @@
   function setStatus(message, isError) {
     if (!status) return;
     status.textContent = message || "";
+    status.hidden = !message;
     status.classList.toggle("is-listening", !!message && message.indexOf("بيسمعك دلوقتي") !== -1);
     status.style.color = isError ? "#fca5a5" : "";
   }
@@ -121,7 +123,8 @@
       var blob = new Blob(chunks, { type: recorder.mimeType || "audio/mp4" });
       releaseMicrophone();
       setButton(false, true);
-      try { await transcribe(blob); }
+      setStatus("انتهى التسجيل، جاري تجهيز الصوت والبحث…");
+      try { await loadModel(); await transcribe(blob); }
       catch (error) { setStatus(error.message || "تعذر التعرف على الصوت.", true); }
       finally { busy = false; setButton(false, false); }
     };
@@ -131,12 +134,12 @@
     stopTimer = setTimeout(function () { if (recorder && recorder.state === "recording") recorder.stop(); }, 8000);
   }
   async function handleClick() {
-    if (busy) return;
     if (recorder && recorder.state === "recording") { recorder.stop(); return; }
+    if (busy) return;
     busy = true;
     setButton(false, true);
+    setStatus("جاري طلب إذن الميكروفون…");
     try {
-      await loadModel();
       await startRecording();
       busy = false;
     } catch (error) {
@@ -148,21 +151,11 @@
   }
   function init() {
     input = document.getElementById("employeesSearch");
-    var container = input && input.closest(".employees-search");
-    if (!container || document.getElementById("employeesVoiceSearch")) return;
-    button = document.createElement("button");
-    button.type = "button";
-    button.id = "employeesVoiceSearch";
-    button.className = "voice-search-button";
-    button.setAttribute("aria-label", "البحث بالصوت دون إنترنت");
-    button.title = "البحث بالصوت";
+    button = document.getElementById("employeesVoiceSearch");
+    status = document.getElementById("voiceSearchStatus");
+    if (!input || !button || !status || button.dataset.voiceBound === "1") return;
+    button.dataset.voiceBound = "1";
     button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M9 21.5h6"/></svg>';
-    status = document.createElement("small");
-    status.id = "voiceSearchStatus";
-    status.setAttribute("role", "status");
-    status.setAttribute("aria-live", "polite");
-    container.insertAdjacentElement("afterend", status);
-    container.appendChild(button);
     button.addEventListener("click", handleClick);
     window.__offlineVoiceSearchReady = true;
     window.__offlineVoiceSearchModel = MODEL_ID;
